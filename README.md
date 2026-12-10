@@ -1,4 +1,4 @@
-# 🎯 Claude Partner Certifications Preparation Hub: Claude Certified Developer Professional (ccdv-p) & Claude Certified Architect Professional (ccar-p) study hub  
+# 🎯 Claude Partner Preparation Hub: Certified Developer Professional (ccdv-p) & Certified Architect Professional (ccar-p) materials
 
 > **⚠️ Important Note:** This is **NOT** a generic Claude, prompt engineering, or Anthropic API macro-repo. 
 > This repository is dedicated **exclusively** to preparing for Anthropic's two Professional certifications: **ccdv-p** (Developer) and **ccar-p** (Architect). 
