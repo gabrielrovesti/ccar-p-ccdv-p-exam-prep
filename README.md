@@ -42,7 +42,4 @@ The repository is split into two main directories, one for each certification. E
 3. Start with **01** (Official guide and domains), move to **02** (Deep dives), study the Cheat sheets, and finally test yourself with **04** (Practice Exams).
 
 ## ⚠️ Disclaimer
-This is an unofficial repository created for personal study purposes. Materials are generated/used via NotebookLM and online sources. Anthropic, ccdv-p, and ccar-p are trademarks of their respective owners. No questions here are an illegal exam dump; they are simulations that faithfully follow the official blueprint.
-
-## 🤝 Contributing
-If you find errors or want to add notes, feel free to open an Issue or a Pull Request.
+This is an unofficial repository created for personal study purposes. Materials are generated/used via NotebookLM and re-elaborating different online sources. Anthropic, ccdv-p, and ccar-p are trademarks of their respective owners. No questions here are an illegal exam dump of any preparation portal nor they assume to be formally correct; they are simulations that faithfully follow the official blueprint updated from December 7th onwards.
