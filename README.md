@@ -43,3 +43,10 @@ The repository is split into two main directories, one for each certification. E
 
 ## ⚠️ Disclaimer
 This is an unofficial repository created for personal study purposes. Materials are generated/used via NotebookLM and re-elaborating different online sources. Anthropic, ccdv-p, and ccar-p are trademarks of their respective owners. No questions here are an illegal exam dump of any preparation portal nor they assume to be formally correct; they are simulations that faithfully follow the official blueprint updated from December 7th onwards.
+
+---
+
+## Websites I used to prepare
+
+- CertSafari Free Questions per Topic (really good) - [link](https://www.certsafari.com/anthropic)
+- TimoLabs Mock Tests (free available plus paid mocks present in website, really good too) - [link](https://www.certsafari.com/anthropic)
