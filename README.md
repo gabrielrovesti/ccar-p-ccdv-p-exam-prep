@@ -50,3 +50,4 @@ This is an unofficial repository created for personal study purposes. Materials 
 
 - CertSafari Free Questions per Topic (really good) - [link](https://www.certsafari.com/anthropic)
 - TimoLabs Mock Tests (free available plus paid mocks present in website, really good too) - [link](https://www.certsafari.com/anthropic)
+- AICertificates's exam simulations [link](https://aicertificates.study/developers)
