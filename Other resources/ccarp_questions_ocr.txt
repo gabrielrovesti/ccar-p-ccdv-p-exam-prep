@@ -1,0 +1,2721 @@
+
+======================================================================
+### FILE: Screenshot 2026-12-21 115258.png
+======================================================================
+Question 15 of 50
+
+(Medel eron Migration )
+
+A bank's loan-pre-approval assistant runs on a model scheduled for retirement in nine
+weeks. The candidate model shows a fifteen percent drop in accuracy on rejection-
+reason correctness, a compliance-sensitive metric. Prompt re-tuning has not yet been
+attempted. Which response best fits the timeline?
+
+© Comect!
+(Great job! Review the explanations below.
+
+A) Switch to a smaller model ter in the same family before the deadline, and use the savings to staff a
+
+(© Betenation
+
+‘¢ 8) Keep production on the current model until retirement, time-box prompt tuning ofthe °
+‘candidate against target scores, and set ago or no-go gate leaving weeks for a fallback.
+
+© Beplanation ~
+
+‘© Promote the candidate behind a feature flag toa small share of traffic, and have compliance
+reviewers flag rejection-reason errors for fixes before the retirement date.
+
+(© Betenation
+
+) Pin the current model version in configuration and keep serving from it past the retirement date,
+“while prompt tuning of the candidate continues in parallel.
+
+(© eaptanation -)
+
+======================================================================
+### FILE: Screenshot 2026-12-21 115454.png
+======================================================================
+Allegal-tech team uses a system prompt for contract summaries that says: “Never
+include opinions. Always include every clause. Keep summaries brief.” Outputs are
+sometimes a single paragraph that omits termination terms and sometimes a very long
+clause list. Which two revisions fix the diagnosed problem? Choose two.
+
+© Comect!
+(Great job! Review the explanations below.
+
+A) Define an output template with labelled sections, giving the model a fixed line to write when a
+
+~ aus ype doesnot appearin the contact. °
+© Explanation .
+8) Set a priority order, giving payment, termination and liability clauses full coverage and ©
+
+‘compressing the other causes to one-line entries.
+
+© Beplanation v
+
+(© Delete the brevity and no-opinion rules, giving the model a free hand to pick summary length and
+‘style according to the contract's complexity.
+
+(© explanation .)
+
+DD) Restate the three original rules in bold at the end of the prompt, giving the final copy more weight
+‘than the earlier wording.
+
+(© eaptanation -)
+
+5) Incease| max_tokens | and leave the prompt wording 35, gving the model enough room to finish
+Jong summaries and reach te termination terms.
+
+(© explanation
+
+======================================================================
+### FILE: Screenshot 2026-12-21 120610.png
+======================================================================
+3.2: Authentication and Authorization Posture )
+
+An agent built on the Messages API calls a partner shipping API. Developers placed the
+partner API key in the system prompt so Claude can pass it as an |api_key | argument in
+each tool call. A pen test extracted the key through a prompt injection hidden in a
+retrieved web page. How should the architect redesign credential handling?
+
+@ Correct!
+Great job! Review the explanations below.
+
+A) Keep the key in a secrets manager, fetch it at session start, and place it in the first user turn in XML
+
+request, and remove the key field from the tool schema.
+
+tage thet Gude stl ot to repent
+[© Explanation v)
+4 DKerp the ey naseucts manager hoe the etd el xeaoradd tothe pater G
+
+© Explanation y
+
+(©) Keep the key in a secrets manager, oad it into the system prompt at startup, tell Claude to withhold
+it, and filter final responses for the key pattern.
+
+| © Explanation v
+
+) Keep the key in a secrets manager, put a base64-encoded copy in the system prompt, and have
+‘Claude pass it as api_key for the handler to decode.
+
+[© Explanation 2)
+
+======================================================================
+### FILE: certsafari-free-questions (1).png
+======================================================================
+Question 2 of 50
+An SDK service uses a | pretooluse | hook to call an internal policy service before every (a
+ash) command. During a policy-service outage the callback threw an error, and the team
+
+found the commands still executed. Choose two changes that make the guard fail
+closed.
+
+@ Incorrect
+Review the explanations to understand the correct answer.
+
+‘Set onfatlure: "block" onthe hook matches so calback that throws or falls validation
+‘stops that tool call from running.
+
+© Explanation 2
+
+5) Remove the try/catchthatretums| {3 | fom the clack, so the thrown err surfaces asa hook
+‘eilure rather than an empty result.
+
+© Beplanation .
+
+()Set|pennisstoniode: “dontask” on the session soa fled hook calbackleads to denial of
+‘that Bash command rather than a permission prompt.
+
+© Bxplanation 9
+zy P) Move the policy check toa | FostToolUse hook, so trun after the pot service responds
+‘and can hatt later commands in the run,
+© xplanation 2
+
+E)Return| {*async": True} from the callback, so the policy lookup finishes in the background and
+‘the agent run is not held up.
+
+© Bxplanation 9
+
+======================================================================
+### FILE: certsafari-free-questions (100).png
+======================================================================
+(22 Agent SDK and Claude Code Configuration)
+
+A team runs the Agent SDK in a throwaway container with | permissiowtode: “bypasspermiss
+ions” to avoid stalls. Security now requires that the agent can never write under | secret
+s/) in the working directory and can never run | git push |. Choose two.
+
+@ Incorrect
+Review the explanations to understand the correct answer.
+
+‘AY Add a CLAUDEsmd rule against editing under| secrets/ | and running | git push | loaded through
+settingsources: ["project™] inthe query() options.
+
+© Explanation 2
+
+5) Pass| disallovedTools: ["Edit(/secrets/**)", “sash(git push *)"]}inthe| query()|
+‘options to deny edits under secrets/ and | git push commands.
+
+© Explanation 2
+_ Pass allowedrools: ["iead", “6rep", "Sleb"]|inthe| query) |optionstokeepets
+
+under | secrets/ |and/ git push commands from being approved.
+
+© xplanation 2
+
+1D) Implement a | cantseToo! | callback in the | query() | options that rejects edits under | secrets/
+‘and | git push commands before the call runs.
+
+© xplanation 2
+
+‘Registera|Prerosluse|hook inthe) query() options hat etums permissionecision: ©
+“deny” | for edits under| secrets/ | and| git push commands.
+
+© Explanation 2
+
+======================================================================
+### FILE: certsafari-free-questions (101).png
+======================================================================
+‘Twelve instances of an enrichment service each run a local limiter, and an interactive
+chat feature shares the same organization limits. Throughput data shows 429s with | ret
+1y-after appearing whenever the nightly enrichment job runs, and interactive p95
+latency spikes at those times. Choose two controls that address this pattern.
+
+@ Incorrect
+Review the explanations to understand the correct answer.
+
+‘Have the night enrichment job ye to chat through alowerprity queue, ormoveitioa
+
+© Explanation 2
+
+8) Raise each instance’ locate ceiling tothe organization mit and have twat out|retry-2
+‘Fter |before retrying.
+
+© Explanation 2
+
+Q Give each of the twelve instances its own API key in the organization, so a 429 on one key i retried
+
+‘on another key.
+© Bxplanation 9
+zy P).Cep| mx tokens on interactive requests a tighter value and leave the nightyjob onits
+‘current local limiters.
+
+© xplanation 2
+
+Put one Redis-backed token bucket in front of the twelve instances, with its rate set below the
+
+© Explanation 2
+
+======================================================================
+### FILE: certsafari-free-questions (102).png
+======================================================================
+agent-authored pull requests after a quick skim because "Claude already checked it”
+Leadership wants the control that keeps a human accountable for every change
+Teaching | main . Which control should the platform team put in place?
+
+@ Incorrect
+Review the explanations to understand the correct answer.
+
+A) Set the team’s default Claude Code permission mode to plan so the agent drafts changes and.
+engineers apply them by hand.
+
+© xplanation 2
+
+8) Enable branch protection on mai tha requires one approving review ftom a code owner who
+id not author the pull request.
+
+© Explanation 2
+
+(© Enable a required status check on main that runs a separate Claude review session and blocks
+‘the merge until it approves.
+
+© xplanation 2
+
+) Add a pull request template that requires authors to tick a checklist confirming they read each line of
+agent-written code.
+
+© Bxplanation 9
+
+Ask the Exam coach
+
+======================================================================
+### FILE: certsafari-free-questions (103).png
+======================================================================
+Question 2 of 50
+(71: Packaging and Disbwting aude Code Worktows )
+
+After a month on one team, a workflow plugin is ready for wider rollout. The platform
+team wants a pilot group to receive each new plugin version first. while the rest of the
+organization stays on the last verified version until the pilot results are reviewed. Which
+distribution design supports this?
+
+@ Incorrect
+Review the explanations to understand the correct answer.
+
+'A) Run one marketplace that sts the plugin once, and have each pilot member pin a newer release
+string in| enabledPlugins in their own personal ~/.claude/settings. json file.
+
+© Bpplanation .
+
+8B) Run two marketplaces at different git refs, and ship one managed settings file naming both, with a
+peer-user targeting key that sends pilot members to the newer one.
+
+© Bplanation 2
+
+{Run one marketplace with|autoUpdate enabled in managed settings, and have pilot members,
+start new sessions sooner to pull each release ahead of the others.
+
+© Explanation ¥
+
+1D) Run two marketplaces that list the plugin at different git refs, and give each group a managed
+‘settings file in which extraknownmiarketplaces names its own marketplace.
+
+J
+
+© Explanation 9
+
+======================================================================
+### FILE: certsafari-free-questions (104).png
+======================================================================
+(Cau: Tes Delegation Between Caude and Humans )
+
+Ina legal due-diligence project, attorneys must find change-of-control, exclusivity and
+indemnity provisions across 4,000 supplier contracts before a deal closes. The firm
+advises the client on risk allocation. Choose two assignments that fit the work.
+
+Correct!
+
+Great job! Review the explanations below.
+
+A) Claude builds clause tables with citations from the contracts, and attorneys judge how each
+clause shifts risk and decide what to advise the client.
+
+(2)
+
+© Explanation 2
+
+B) Claude only formats the final report, and attorneys read the 4,000 contracts end to end and mark the
+relevant clauses by hand before the deal closes.
+
+© Explanation g
+
+©) Claude extracts and classifies the clauses, and attorneys review the flagged contracts plus a o
+random sample of unflagged ones to estimate what was missed.
+
+© Explanation .
+
+D) Claude assesses how each clause shifts risk and drafts the advice to the client, and attorneys check
+the citations and formatting before it is sent on.
+
+© Explanation 2
+
+£) Claude extracts and classifies the clauses, and attorneys review the flagged contracts only; the
+unflagged ones are treated as clean and are not opened before closing.
+
+======================================================================
+### FILE: certsafari-free-questions (105).png
+======================================================================
+A research agent on the Messages API runs one long session of about 60 web-fetch and
+
+file-read tool calls. Automatic clearing of old tool results is already on. The oldest
+results are huge and rarely needed verbatim again, but their findings must remain
+available for an accuracy-critical final report. and a few small results from an
+authoritative reference lookup are cited throughout. Choose two additions.
+
+© Comect!
+(Great job! Review the explanations below.
+
+5) Keep the complete history on the client and resend it unchanged each tur, so Claude can reread
+‘dleared results when drafting the report.
+
+© xplanation 2
+__ 9 air cearing with persistent nots tore thatthe agent writes key findings toas old resuts
+
+‘approach removal, then reads back.
+
+© Explanation 2
+
+D) Start clearing at a much smaller context size, so bulky fetch results are removed sooner and the
+
+‘window stays small all session long.
+
+© xplanation 2
+
+5 Exempt the smal authoritative lookup tol rom carn, sts alls and rests tay wile bulky
+‘etch results are still removed.
+
+© Explanation 2
+
+======================================================================
+### FILE: certsafari-free-questions (106).png
+======================================================================
+12: End-to-End Architecture Evaluation )
+
+A company’s pipeline accepts customer-uploaded PDFs, has one Claude agent
+summarize them, and gives that same agent a read tool for the internal ticket database
+and a tool that sends email to any address. A document contains hidden text
+instructing the agent to email recent tickets to an outside address. Which component
+fails first under this trust condition?
+
+Review the explanations to understand the correct answer.
+
+| Incorrect |
+
+A) The PDF parsing stage, because extracting hidden text layers adds work beyond what the
+summarization workers can process.
+
+® Explanation v
+
+@ 2) The ticket database read tool, because the summarizer's query load exceeds the connection o)
+limits configured for the primary database.
+
+® Explanation v
+
+©) The summary output validator, because its length and format checks cannot confirm that the
+summary content is accurate.
+
+® Explanation v
+
+D) The emaitsending tool, because it gives the document-reading agent a way to deliver internal)
+data to arbitrary external recipients.
+
+© Explanation v
+
+======================================================================
+### FILE: certsafari-free-questions (107).png
+======================================================================
+A team runs a multi-turn agent on Claude Opus 5.5 with thinking enabled and passes
+previous assistant turns back unchanged, with no context editing configured. Their
+token monitoring shows that long sessions fill the context window faster than the
+visible text and tool results alone explain, even though the earlier reasoning was
+already billed as output when first generated. Which conclusion should guide their
+context and cost planning for long sessions?
+
+@ Incorrect
+Review the explanations to understand the correct answer.
+
+|A) Earlier reasoning is removed before each request is processed, so growth comes only rom visible text
+‘and tool results, and the budget can ignore it.
+
+© Bxplanation 9
+«» 8) Eater reasoning is ket only forthe latest oo-use re, so growth is bounded by necycle
+‘and older turns can be left out of the budget.
+© xplanation 2
+{Eater easonng stays inte history and counts asinput on later requests, sothe window and
+‘the cost budget must account for carrying it.
+© Explanation 2
+
+D) Earlier reasoning is kept but billed once as output and left out of the window count, so itcan be
+ignored when planning context space.
+
+© Explanation 9
+
+======================================================================
+### FILE: certsafari-free-questions (108).png
+======================================================================
+Question 7 of 50
+
+‘An underwriting firm's regulator mandates fixed review stages with sign-off gates, yet
+the evidence-gathering stage involves searching an unpredictable number of
+documents and web sources. Choose two statements that justify a hybrid of a workflow
+ide it.
+
+with an agent i
+
+Select 2 answers
+
+r >
+A) Only the evidence stage runs as a read-only agent loop with a step cap, since that is the one stage
+whose number of searches cannot be known in advance.
+
+_._ B) The evidence stage is a prompt chain with a preset number of search calls, since a fixed call count is
+simpler to review and sign off.
+
+_ ©) One orchestrating agent runs the whole review in a single loop, since stage order and gates can be
+‘written into its system prompt as instructions.
+
+( >)
+D) Application code sequences the stages and enforces the sign-off gates, since the required order must
+hold whatever the model decides to do.
+
+E) The stages are packaged as separate Skills with sign-off checklists, since the model can load
+whichever Skill fits the case at that point.
+
+======================================================================
+### FILE: certsafari-free-questions (109).png
+======================================================================
+‘Question 7 of 50
+
+‘An underwriting firm's regulator mandates fixed review stages with sign-off gates, yet
+the evidence-gathering stage involves searching an unpredictable number of
+documents and web sources. Choose two statements that justify a hybrid of a workflow
+with an agent inside it
+
+© Comect!
+(Great job! Review the explanations below.
+
+_ MOniy the evidence stage runs asa read-only agent loop witha step cap, since that isthe ne
+‘stage whose number of searches cannot be known in advance.
+
+© Beplanation ¥
+
+8B) The evidence stage is a prompt chain with a preset numberof search calls, since a fixed call count is,
+‘simpler to review and sign off.
+
+© Bxplanation 9
+
+(© One orchestrating agent runs the whole review in a single loop, since stage order and gates can be
+‘written into its system prompt as instructions.
+
+© xplanation 2
+
+) Application code sequences the stages and enforces the sign-af gates, since the requied order ©
+‘must hold whatever the model decides to do.
+
+© Beplanation ¥
+
+The stages are packaged as separate Skils with sign-off checklists, since the model can load
+“whichever Skill fits the case at that point.
+
+© Bxplanation 9
+
+======================================================================
+### FILE: certsafari-free-questions (110).png
+======================================================================
+Question 8 of 50
+(Gi teas vege Tol Consguaton )
+A.C! pipeline runs an Agent SDK agent that only reads source files and runs the
+
+project's unit-test command. The security lead wai
+
+@ Incorrect
+Review the explanations to understand the correct answer.
+
+‘A Alow file reacing plus shel ru limited to the unittest command, and run inthe mode that
+‘denies tool calls missing from the allow list instead of asking for approval, so the job never hangs.
+
+© Explanation 2
+
+B) Allow file reading plus a shell rule limited to the unit-test command, and run in the mode that
+© pre-approves fle edit and filesystem commands inthe working directory instead of asking, othe @
+job never hangs.
+
+© xplanation 2
+
+© Allow file reading plus the full shel, add deny rules for file deletion and network downloads, and run
+in the mode that denies tool calls missing from the allow list instead of asking for approval, so the job
+never hangs.
+
+© xplanation 2
+
+) Allow file reading plus a shell rule limited to the unit-test command, and run in the mode that skips
+permission checks and lets tool calls proceed instead of asking for approval, so the job never hangs.
+
+© Bxplanation 9
+
+======================================================================
+### FILE: certsafari-free-questions (111).png
+======================================================================
+Question 1 oF 50,
+
+A legal-tech company serves many law firms from one Claude-based research assistant
+that uses retrieval. Each firm's contract forbids any cross-client leakage. Which two
+controls most directly evidence tenant isolation? Choose two.
+
+© Comect!
+(Great job! Review the explanations below.
+
+‘A) Expose a| tenant_id | parameter on the search tool, with Claude filing itn from the session context
+‘and each call logged for auait review.
+
+(© eaptanation .)
+
+5) Keep one shared API key and put the firm name in each request's metadata, with usage and logs
+‘exported per firm for audit attribution.
+
+(© extention Y
+
+(© Tag each document with its firm in the index metadata, with a system prompt telling Claude to use
+‘only passages that match the current firm.
+
+(© eaptanation .)
+
+) Have the orchestrator attach a tenant iter and scoped data credentials to each retrieval cal,
+\with the tenant value outside the mode!'s control.
+
+© Beplanation v
+
+1 Give each firm ts own Claude workspace and AP key, wth retention settings, geo restrictions,
+‘and spend configured and tracked per tenant.
+
+© Explanation 2
+
+======================================================================
+### FILE: certsafari-free-questions (112).png
+======================================================================
+Question 2 of 50
+(Ge trans Pema Saecion)
+
+An insurer's claims team must push every submission through the same four steps:
+extract fields, validate them against policy data, draft a determination letter, and log
+the result for audit. Auditors require the step order to be identical on every run, and
+volume is high with tight cost limits. As the solution architect, which pattern should you
+select?
+
+Incorrect
+Review the explanations to understand the correct answer.
+
+4) Prompt chaining: application code calls Claude once per step ina defined sequence, checking
+‘each output before passing it to the next call.
+
+© Explanation v
+
+©) Paraieization: the extraction, validation and drfting cals run concurrently per clim, and code
+‘combines their outputs before logging.
+
+(© anation 5)
+
+(©) Autonomous agent: Claude runs a tool loop with extract, validate, draft and log tools, following a
+‘sequence laid out in its system prompt.
+
+(© explanation L
+
+D) Orchestrator-workers: a lead model plans the subtasks for each claim and delegates them to worker
+‘alls, then code logs the final result.
+
+{ © explanation ¥
+
+======================================================================
+### FILE: certsafari-free-questions (113).png
+======================================================================
+Question 1 of 50
+When ranking agent deployments by data-exfiltration exposure, which combination of
+conditions makes up the “lethal trifecta” that flags a deployment as high risk?
+
+Correct!
+Great job! Review the explanations below.
+
+A) Access to private data, exposure to untrusted content, and the ability to communicate with ©
+external destinations.
+
+© Explanation 2
+
+B) Access to private data, the ability to communicate externally, and permission to modify files on the
+local file system.
+
+(A ie
+(© Explanation v
+
+©) Access to private data, exposure to untrusted content, and persistent memory carried across separate
+
+| © Explanation v
+
+D) Exposure to untrusted content, autonomous multi-step execution, and the ability to run code in a
+sandbox.
+
+7
+( © Exptanstion v
+
+‘Ask the Exam coach ¥
+
+======================================================================
+### FILE: certsafari-free-questions (114).png
+======================================================================
+(34: Instrumentation and Monitoring Gaps _)
+platform team runs nightly headless Claude Code jobs that feed a finance reporting
+pipeline. Twice, an MCP server was unreachable at start-up, so the jobs ran without its
+tools and produced thinner reports, and no alert fired until the report owner
+complained. The team wants to detect this condition itself, not infer it from output
+quality. Which two measures should the architect put in place? Choose two.
+
+@ Incorrect
+Review the explanations to understand the correct answer.
+
+‘A) Enable OpenTelemetry export in the MCP server process and alert on the start-up error events it
+‘sends to the collector when it fails to come up for ajob.
+
+(© explanation .)
+
+8) fxport Claude Code usage metrics to the OTLP collector and alert when job's outputtoken
+‘count or lines of code fall well below its traling average for that job.
+
+(© eaptanation -)
+
+Q Enable prompt logging in Claude Code telemetry and alert when a job's logged prompts contain text
+‘saying that an MCP server or tool is currently unavailable,
+
+(© explanation
+
+D) Adda prefight step othe job that checks or the tolsit expects fom the MCP server and fas
+‘the run before the reporting stage stats if one is missing.
+
+© Explanation 2
+
+5 Export Ciauce Code telemetry logs othe OTLP collector and alert when connection evens show
+‘a configured MCP server filed to connect during a job run.
+
+© Beplanation ~
+
+0 se If 3 nae
+
+======================================================================
+### FILE: certsafari-free-questions (115).png
+======================================================================
+Anthropic Claude Certified Architect - Professional (CCAR) - December 7 onwards WEES
+
+Question 7 of 50
+
+(7 ontea Compstion nd Token zonomics)
+
+Annightly job on the Messages API classifies 200,000 support tickets, each request
+starting with the same 8,000-token rubric followed by the ticket text. Results are
+
+needed within a day, not in real time, and the team wants the lowest input spend
+without trimming the rubric. Which approach fits?
+
+@ Incorrect
+Review the explanations to understand the correct answer.
+
+A) Submit the tickets as one Message Batches job with no cache breakpoint on the rubric block, placed
+first and followed by the ticket text in each request.
+
+(© Betenation
+
+8B) Submit the tickets as one Message Batches job with a default five-minute cache breakpoint on the
+rubric block, placed first and followed by the ticket text in each request.
+
+{ © Explanation y)
+©) Submit the tickets as one Message Batches job with a one-hour cache breakpoint on the rubric °
+block, placed fist and followed by the ticket text in each request
+© bxplanation 9
+
+D) Send the tickets as synchronous requests witha one-hour cache breakpoint onthe rubric Block,
+placed first and followed by the ticket text in each request.
+
+(© eaptanation T)
+
+Ask the Exam coach
+
+======================================================================
+### FILE: certsafari-free-questions (116).png
+======================================================================
+A procurement agent built on the Agent SDK creates purchase orders through a create_
+po tool. Finance wants a human decision for orders above a spend limit or naming a
+vendor that is not yet onboarded. Routine reorders from approved vendors must not
+wait for anyone. How should the gate be specified?
+
+O A) Send each create_po call to a reviewer queue, and give reviewers a fast-lane view of approved-
+vendor reorders so those orders clear within minutes.
+
+O B) Let create_po execute, then run a nightly job that flags orders over the limit or from new vendors
+so finance can cancel them before the vendor ships.
+
+O C) Check each create_po all's amount and vendor against the spend limit and onboarded-vendor list
+
+in application code, and send only breaching calls to a reviewer.
+
+fe) D) Instruct the agent in its system prompt to request reviewer sign-off before create_po when the
+
+amount exceeds the limit or the vendor is new, and otherwise proceed.
+
+======================================================================
+### FILE: certsafari-free-questions (117).png
+======================================================================
+Question 8 of 50
+A procurement agent built on the Agent SDK creates purchase orders through a | create_
+po | tool. Finance wants a human decision for orders above a spend limit or naming a
+vendor that is not yet onboarded. Routine reorders from approved vendors must not
+wait for anyone. How should the gate be specified?
+
+© Comect!
+(Great job! Review the explanations below.
+
+‘A)Send each| create_po | call to a reviewer queue, and give reviewers a fast-lane view of approved.
+‘vendor reorders so those orders clear within minutes.
+
+(© Betenation ¥
+
+B) Let| create_po execute, then run a nightly job that flags orders over the limit or from new vendors
+‘s0 finance can cancel them before the vendor ships.
+
+(© extention ¥)
+
+{9 Check each create_po| callsamount and vendor against the spen iit and onboarded-
+
+© vendor list in application code, and send only breaching calls to a reviewer.
+
+© Explanation 2
+
+D) Instruct the agent in its system prompt to request reviewer sign-off before|create_po| when the
+amount exceeds the limit or the vendor is new, and otherwise proceed.
+
+(© eaptanation »)
+
+Ask the Exam coach
+
+® Report
+
+======================================================================
+### FILE: certsafari-free-questions (118).png
+======================================================================
+Question 2 of 50
+
+(477 Mode! Version Migration
+
+An insurance company runs Claude through Amazon Bedrock. A project manager
+proposes building the migration plan from the retirement date listed for the same
+model on Anthropic’s own deprecations page. Choose two steps that correct this plan.
+
+@® Incorrect
+Review the explanations to understand the correct answer.
+
+__AVRan the regression suite on the replacement model using the identifier Bedrock exposes for,
+‘then record the results in the migration plan.
+
+© Explanation .
+
+‘model, then schedule the migration by that report.
+
+B) Export the usage CSV from the Claude Console to find which workloads still call the deprecated e|
+
+| © Beplanation v)
+
+©) Wait for Anthropic's deprecation notification email to the organization, then build the migration plan
+around the retirement date it announces.
+
+(© Explonation v)
+
+D) Take the retirement date from Anthropic's deprecations page and move it two weeks earlier, then
+build the migration plan around that new date.
+
+| © Explanation v
+
+E) Look up the mode!’ lifecycle status and retirement date in the Bedrock model tables, then build
+‘the migration plan around that date.
+
+© Explanation v
+
+======================================================================
+### FILE: certsafari-free-questions (119).png
+======================================================================
+Question 3 of 50
+(Ce)
+
+A bank's Claude assistant drafts replies to customer emails on the Messages API. A pilot
+shows the single-pass design reaches 94% of drafts accepted, above the 93% target the
+business set. An evaluator-optimizer loop would lift acceptance to 95% but would
+double cost per reply, and the cost ceiling leaves little room. What should the architect
+recommend?
+
+© Comect!
+(Great job! Review the explanations below.
+
+«¢ A) launch the single-pass design a piloted and menitr acceptance in production, ang review
+
+Joop only ifthe business later raises its goal.
+
+© Explanation 2
+
+8) Move the single-pass design to the largest mode! tier and re-run the pilot, expecting a stronger
+‘mode! to raise acceptance without the loop's cost multiplier.
+
+(© eaptanation -)
+
+(© Launch the evaluator-optimizer loop and ask finance for a higher per-reply budget, keeping a margin
+‘above the goal in case acceptance dips in production.
+
+(© explanation
+
+) Postpone launch and keep refining prompts and models until drafts reach 98% acceptance, treating
+‘te pilot figure as too thin a margin for a bank.
+
+(© eaptanation -)
+
+2% Ask the Exam coach ¥
+
+======================================================================
+### FILE: certsafari-free-questions (120).png
+======================================================================
+Question 4 of 50
+After an outage, a manager asks who is accountable for a bug in a function Claude
+Code generated and a teammate approved in review. Which statement correctly
+describes accountability in a sound Al-assisted development process?
+
+‘AY The pipeline owners are accountable once the automated checks pass, since those gates now stand in
+for a manual sign-off on the change.
+
+(© eaptanation v)
+
+8) The enginer who directed Caudle Code and the reviewer who approved the merge remain
+‘accountable, since a model cannot be held responsible for code.
+
+© Explanation 2
+
+‘© The vendor that built the model is primarily accountable, since the defective logic came from its
+‘model output and not from a team decision.
+
+(© eaptanation v)
+
+D) The internal platform team that manages the Claude Code rollout is accountable, since the defect
+‘came from agent-authored code and not hand-written code.
+
+(© explanation
+
+======================================================================
+### FILE: certsafari-free-questions (121).png
+======================================================================
+Question 5 of 50
+SE ===a=>)
+
+An Agent SDK application must summarize arbitrary web pages and then file a ticket
+and update a billing record based on the findings. The architect wants the raw page
+
+content to be unable to influence the tools that write to those systems. Which design
+best achieves that?
+
+© Correct!
+Great job! Review the explanations below.
+
+‘A) Run a sanitizer that removes HTML tags, comments and hidden elements from each page, then let
+the same agent read the cleaned text and call the write tools
+
+(© Explanation y
+
+8B) Have a fetching agent write a plain-language summary of each page, then pass that summary in full
+to.a separate agent that holds the write tools.
+
+(© Eeptention 9
+
+(© Have a tool-less model read each page and return fields in a fixed schema, validate them in ©
+‘code, then pass only those values to the agent that holds the write tools
+
+© Explanation @
+
+D) Keep one agent with fetch and write tools, wrap each page in delimiter tags, and have the system.
+
+(© explanation y
+
+======================================================================
+### FILE: certsafari-free-questions (122).png
+======================================================================
+Question 6 0 50
+(7icPacacing and Dsitting Cade Code Wekfows )
+
+Several teams adopt the organization's workflow plugin. One team needs an extra
+subagent and approval for its own test commands, and asks to fork the plugin so it can
+edit the plugin directly. The platform team wants the shared safety hooks to stay
+identical everywhere. What should they advise?
+
+@ Correct!
+Great job! Review the explanations below.
+
+A) Fork the plugin inside the marketplace and put the team’s subagent and test-command rules in the
+‘ork; the team merges each new platform release into it once it ships.
+
+{© Bpplanation v
+
+5) Add the team's subagent and test commands to the shared plugin and release a new version; other
+repositories opt out of the extra pieces through their own settings.
+
+(© exptanation v
+
+© Edit the installed copy in the local plugin cache on each team machine and put the extra subagent
+‘and test commands there; the edits then load when the next session starts.
+
+(© explanation ¥
+
+D) Leave the plugin as published and put the team's subagent and test-command allow ules inits
+repository’s | -claude/ files; managed deny rules still apply on top of those.
+
+© Explanation ¥
+
+# Ask the Exam coach
+
+======================================================================
+### FILE: certsafari-free-questions (123).png
+======================================================================
+Question 3 of 50
+(2 Retrieval and Knowledge Grounding Scale)
+
+Yarrow Freight runs a customer-facing assistant that answers shipment-policy and
+customs questions from a retrieval index of tariff notices and carrier contracts. A
+product owner asks that the answer Ul show users a confidence indicator, because
+dispatchers sometimes act on wrong answers without noticing. The prototype instructs
+the model to append “Confidence: 0-100" to each answer. An audit against 400 answers
+reviewed by customs specialists shows the reported values cluster at 85-95 for both
+correct and incorrect answers, so the indicator cannot separate them. The team has
+tried sampling and averaging the self-reported numbers, which did not help. The
+specialists’ correctness verdicts are available as a labeled set, and the retrieval pipeline
+already logs which passages were fetched and which were cited. What is the best basis
+for the signal?
+
+© Comect!
+(Great job! Review the explanations below.
+
+A) Compute the displayed score by sampling the answer five times and averaging the self-reported
+‘numbers, then bucketing into low, medium and high.
+
+(© eaptanation L
+
+5) Compute the displayed score rom retrieval relevance, tation coverage of dims and source)
+‘agreement, with cutoffs set on labeled outcomes.
+
+© Beplanation ¥
+
+‘© Compute the displayed score by rescaling the self-reported numbers to percentile ranks over past
+_answets, spreading them across 0 to 100.
+
+(© Betenation -)
+
+1D) Compute the displayed score by measuring how long a justification the model writes for its
+‘confidence, mapping longer text to higher scores.
+
+(© eaptanation .)
+
+======================================================================
+### FILE: certsafari-free-questions (124).png
+======================================================================
+A support agent on the Messages API is given 14 per-endpoint tool definitions for a
+ticketing system plus 60 tools from three MCP servers. Traces show the tool definitions
+consume a large share of every request's input tokens, while most conversations use
+fewer than five tools. Which change best reduces the footprint without removing any
+capability?
+
+fe) A) Move the tool schemas into the system prompt as XML with a_ cache_control breakpoint, so
+repeat requests read that block at the cached-token rate.
+
+O B) Replace the 74 tool definitions with one execute tool that takes an endpoint name and a JSON
+body, so the request carries a single small schema.
+
+C) Set defer_loading on the rarely used tools and add the tool search tool, so Claude fetches a
+schema only when a conversation needs that tool.
+
+O D) Cut each tool description to one sentence and strip the property descriptions from the input
+
+schemas, so the definitions stay loaded at a smaller size.
+
+======================================================================
+### FILE: certsafari-free-questions (125).png
+======================================================================
+Question 7 of 50
+
+(Gi teas vege Tol Consguaton )
+
+A support agent on the Messages API is given 14 per-endpoint tool definitions for a
+ticketing system plus 60 tools from three MCP servers. Traces show the tool definitions
+consume a large share of every request's input tokens, while most conversations use
+fewer than five tools. Which change best reduces the footprint without removing any
+capability?
+
+© Comect!
+(Great job! Review the explanations below.
+
+'A) Move the tool schemas into the system prompt as XML with a | cache_control | breakpoint, so
+repeat requests read that block at the cached-token rate.
+
+(© extention
+
+') Replace the 74 tool definitions with one| execute | tool that takes an endpoint name and a JSON
+bbody, so the request caries a single small schema.
+
+(© eaptanation LS
+
+(9 Set|defer_toading on therarey used tools and a the tol search tool, so Caudefelches a
+‘schema only when a conversation needs that tool.
+
+© Explanation 2
+
+) Cut each tool description to one sentence and strip the property descriptions from the input
+‘schemas, so the definitions stay loaded at a smaller size.
+
+2 Ask the Exam coach
+
+======================================================================
+### FILE: certsafari-free-questions (126).png
+======================================================================
+Question 8 of 50
+
+Acconsumer chat feature on the Messages API shows a p50 wait of 5.8 seconds before
+users see any text. Answers average about 700 output tokens, and the shared prompt
+prefix already achieves a 94% cache hit rate. The quality floor says every answer must
+keep its required policy citations. Choose two changes that reduce the wait without
+violating that floor.
+
+Select 2 answers
+
+A) Enable streaming on the request, so tokens reach the client as they are generated and the reply text
+
+OB unchanged.
+
+_ B) Lower max_tokens to 300 on chat requests, so each reply stops generating after about 300 tokens
+instead of the usual length.
+
+© Move the shared prefix to the 1-hour cache TTL, so the cached prefix stays available longer and more
+requests reuse it.
+
+_.. D) Send chat turns through the Message Batches API, so generation runs in a separate queue at a lower
+per-token price.
+
+E) Tell the model to answer in fewer sentences, and verify on the eval set that the citations are still in the
+replies.
+
+======================================================================
+### FILE: certsafari-free-questions (127).png
+======================================================================
+Musson sors
+(ee cost and tency Optimization )
+
+‘Aconsumer chat feature on the Messages API shows a p50 wait of 5.8 seconds before
+users see any text. Answers average about 700 output tokens, and the shared prompt
+Prefix already achieves a 94% cache hit rate. The quality floor says every answer must
+keep its required policy citations. Choose two changes that reduce the wait without
+
+© Comect!
+(Great job! Review the explanations below.
+
+‘Enable streaming onthe request, so tokens reach the cent as they are generated andthe reply
+‘text is unchanged.
+
+© Explanation 2
+
+8B) Lower | max_tokens | to 300 on chat requests, so each reply stops generating after about 300 tokens
+instead of the usual length.
+
+(© eaptanation -)
+
+(© Move the shared prefix to the 1-hour cache TTL, so the cached prefix stays available longer and more
+
+5 Tell the model fo answer in fewer sentences, and verify onthe eval st thatthe citations are till)
+inthe replies.
+
+© Beplanation ~
+
+======================================================================
+### FILE: certsafari-free-questions (128).png
+======================================================================
+Question 10f 50
+ee)
+
+‘An HR team exposes its employee system to a Claude Agent SDK agent through a
+remote MCP server. The server calls the HR API with one shared service account that
+can read every employee record. Employees from different departments use the agent.
+and a security review shows any user can prompt it into returning records they are not
+entitled to see. What should the architect specify?
+
+Correct!
+(Great job! Review the explanations below.
+
+«= AVAdd Mice Onuth authorization so each user grants a delegated token, and callie HR APL with
+‘that token so the HR system applies the user's own access rights.
+
+© Explanation 2
+
+8) Add per-user department lists to the system prompt, and have Claude decline requests that name a
+‘department outside the caller's ist before it calls the HR tools.
+
+(© eptonation 2)
+
+(Q Store the service account secret in a secrets manager and rotate it daily, and have the MCP server
+‘etch the current value whenever a new session starts.
+
+D) Limit the service account to read-only scopes, and have the MCP server redact sensitive fields from
+HE responses using a fixed patter lst before the model sees them.
+
+(© eptonation ‘)
+
+======================================================================
+### FILE: certsafari-free-questions (129).png
+======================================================================
+Question 2 of 50
+( [5 neta Coro for Campane Obigatons )
+
+A software firm holds a ZDR arrangement for its Claude API organization, and its
+developers use Claude Code with pay-as-you-go API keys from that Commercial
+‘organization. The platform team has just enabled Claude Code metrics logging for
+adoption dashboards. The contract promises that no developer prompts are retained.
+What should the architect do to keep the obligation evidenced?
+
+@ Incorrect
+Review the explanations to understand the correct answer.
+
+|A) Keep developers on Commercial-organization API keys, and either turn metrics logging off or
+‘document productivity data as an exception to the ZDR terms.
+
+©
+
+© Explanation 2
+
+8) Move developers to Claude Teams seats, and document that the firm's ZDR arrangement covers the
+‘Teams product interfaces as well as its API keys.
+
+(© eaptanation -)
+
+‘© Move developers to personal consumer accounts, and document that the ZDR arrangement extends
+‘o their prompts through the firm's Commercial organization.
+
+(© explanation
+
+«9 ©) Keep developers on API keys and leave mets logging on, recording the telemetry as covered
+by ZDR with no exception noted in the compliance file.
+
+(© eaptanation .)
+
+2 Ask the Exam coach
+
+======================================================================
+### FILE: certsafari-free-questions (130).png
+======================================================================
+(45: Root-Cause Isolation from Logs and Traces )
+
+You are the architect reviewing an invoice-extraction service on the Claude Messages
+API. About 6% of requests fail JSON parsing because the output ends mid-string. In the
+traces for those requests, stop reason is |max tokens . the request sets | max tokens to
+1024, and every failing document has more than 40 line items. The prompt. retrieval.
+tools and model are identical to the passing requests. Which TWO actions address the
+root cause? Choose two.
+
+© Correct!
+Great job! Review the explanations below.
+
+‘A) Reduce retrieval to the top two passages per request, and trim the system prompt so the input leaves
+‘more room in the context window for output.
+
+© Raise | max_tokens|to cover the longest expected invce JSON, and enable streaming on the
+request so long generations do not hit a request timeout.
+
+© Beplanation v
+
+1) Set| temperature |t0.0 on the extraction cal, and pin a dated mode! snapshot so the generated
+JSON is reproducible fom run to run.
+
+(© explanation
+
+5 Alt on responses whose) stop_reason is|max_tokens inthe race pipeline and scorethem
+‘as failed eval cases so partial JSON is not parsed as valid.
+
+© Explanation 2
+
+======================================================================
+### FILE: certsafari-free-questions (131).png
+======================================================================
+Assales team uses the Messages API to draft outreach emails. The system prompt says
+only: “Write persuasive emails. Use the customer's data.” Reviewers report drafts that
+promise discounts that do not exist in the supplied CRM and pricing block, and drafts
+that range from two lines to a full page. Which two revisions fix the diagnosed problem
+without over-constraining? Choose two.
+
+Correct!
+Great job! Review the explanations below.
+
+A) Drop the pricing block from the input, forbid discount and offer language in drafts, and refer
+‘customers to a sales rep for terms.
+
+® Explanation 2)
+
+__ 8) Restrict price and discount claims to figures found inthe pricing block, and omit them from the
+draft when the block lists none.
+
+© Explanation .
+
+© Set temperature to 0 and keep the prompt wording, and rely on the more deterministic sampling to
+‘stabilize offers and email length.
+
+© Explanation 2)
+
+4g D)Seta length range and » layout of subject ine, short body and one call to action, and let tone
+follow the customer segment.
+
+© Explanation
+
+E) Append a rule to the prompt for each bad draft caught in review, and mark the rules IMPORTANT in
+‘capitals so the model weighs them,
+
+(© Explanation G
+
+======================================================================
+### FILE: certsafari-free-questions (132).png
+======================================================================
+Question 5 of 50
+(Games ba noe Bataion)
+
+A team has a document-classification workflow spread across six services. Each service
+‘embeds its own copy of the prompt text and a hardcoded model identifier.
+Requirements: swap model versions without outages and roll back a bad prompt
+change within minutes. Choose two changes that best satisfy the maintainability
+requirement.
+
+© Comect!
+(Great job! Review the explanations below.
+
+'A) Replace the pinned model identifiers with the provider's latest-model alias, and have the services pick
+‘up new releases at runtime
+
+© Move the prompt and mode! identifier into a config file inside each service's own repo, versioned and
+
+deployed with that service
+(© explanation .)
+e BRET OTST TSE STS SEE ESHEETS TEES ATS EE SA lo}
+Production only when scores hold
+© explanation .
+
+5) Move the prompts and mode! identifies into one shared versioned configuration stove read by
+‘the six services at runtime
+
+© Beplanation ~
+
+======================================================================
+### FILE: certsafari-free-questions (133).png
+======================================================================
+A sales-ops agent built on the Agent SDK updates CRM records on behalf of hundreds
+of reps. A security review found the prototype uses one admin API key in the agent's
+environment. so any rep could change records they do not own. Which two changes
+address the security constraint? Choose two.
+
+© Comect!
+(Great job! Review the explanations below.
+
+A) Route the agent's CRM cals through remote MCP server that runs an OAuth flow perrepand
+presents that rep's own access token to the CRM.
+
+© Explanation 2
+
+5) Add a system prompt rule naming the requesting rep and telling the model to update only records
+‘that rep owns and to refuse other record IDs.
+
+(© explanation 1)
+
+(© Have the MCP server forward the rep's incoming bearer token unchanged to the CRM and to the
+‘other downstream APIs that the tool call
+
+(© exptnation ~)
+
+) Replace the admin key with a second shared key that has read-write scope on the full CRM, rotated
+nightly by a scheduled secrets-manager job.
+
+5 Hold each rep's aces token inthe server side integration lye kept out of the prompt and out
+of the too! results returned to the model.
+
+© Explanation 2
+
+======================================================================
+### FILE: certsafari-free-questions (134).png
+======================================================================
+‘Question 7 of 50
+
+(Ziemoser Ter saecion )
+
+‘A product owner asks you to pick the model tier for a new claims-extraction pipeline
+and insists on the most capable tier ‘to be safe.’ Latency and per-claim cost budgets
+exist. but no quality measurements do. As the architect. which step should come first
+before any tier is committed?
+
+© Comect!
+(Great job! Review the explanations below.
+
+‘A) Read each tiers published model descriptions, then pick the one whose stated strengths match
+‘extraction work and fit the latency and per-claim cost budgets.
+
+(© Betenation
+
+') Compare the tiers on published leaderboard scores for document-understanding tasks, then choose
+‘the top scorer within the latency and per-claim cost budgets.
+
+| © explanation 2)
+
+‘© Pilot the most capable tier on live claims, then read reviewer escalations and support tickets to judge
+‘whether a cheaper tier would have been enough.
+
+(© explanation 5
+
+«¢ P)Buld a lbeted set of representative aims with expected extractions, then run thetiesfom
+‘cheapest upward and adopt the first that meets the target.
+
+© Beplanation ~
+
+======================================================================
+### FILE: certsafari-free-questions (135).png
+======================================================================
+Question 8 of 50
+A.C! pipeline runs an Agent SDK agent that only reads source files and runs the
+project's unit-test command. The security lead wants the narrowest setup that runs with
+nobody present to approve prompts, and rejects any design that depends on predicting
+which commands are dangerous. Which configuration should the architect propose?
+
+© Comect!
+(Great job! Review the explanations below.
+
+A) Allow file reading plus the fll shell, add deny rules for file deletion and network downloads, and run,
+in the mode that denies tool calls missing from the allow list instead of asking for approval, so the job
+never hangs.
+
+(© extention Y
+
+5) Allow file reading plus a shell rule imited to the unit-test command, and run in the mode that pre-
+‘approves file edits and filesystem commands in the working directory instead of asking, so the job never
+hangs.
+
+(© exptnation
+
+(Ao fe reading pus sell ule limited to the unittest command, and unin the mode that
+‘denies tool calls missing from the allow list instead of asking for approval, so the job never hangs.
+
+© Bpplanation v
+
+D) Allow file reading plus a shell rule limited to the unittest command, and run in the mode that skips
+permission checks and lets tool calls proceed instead of asking for approval, so the job never hangs.
+
+(© exptnation Y
+
+======================================================================
+### FILE: certsafari-free-questions (136).png
+======================================================================
+Question 9 of 50
+A contract-review team under a ZDR arrangement wants to try a newer top-tier model
+that is a Covered Model requiring 30-day data retention. Several other workloads in the
+organization must stay under ZDR. What is the correct sequence of decisions?
+
+@ Incorrect
+Review the explanations to understand the correct answer
+
+‘A)Run the tral through the Batch API firs, since batch jobs on any model tier are covered by the ZDR
+‘arrangement forthe whole organization.
+
+(© extention 2)
+
+8) Check the modes retention requirement fist fitneeds 30-day retention enableitforone
+dedicated workspace and keep other workspaces on ZDR.
+
+© Explanation 2
+
+© Enable 30-day retention for the whole organization firs, then move the contract-review ®
+‘workload to the new model beside every other workload there.
+
+iC Explanation a
+
+) Switch contract review to the new model in the Default Workspace, then ask the account team for an.
+‘exception if an auditor raises retention.
+
+(© expanation
+
+2 Ask the Exam coach
+
+======================================================================
+### FILE: certsafari-free-questions (137).png
+======================================================================
+Question 10 of 50
+
+(tpaaora tar pines )
+
+An engineer built a Claude agent that calls the company’s billing API. The tool
+credential lives in that engineer's personal developer account, and the agent is being
+handed to an operations team. Which element is missing from the handoff package
+that would block safe operation?
+
+© Correct!
+Great job! Review the explanations below.
+
+@  */Amigration plan that moves the key into a team-owned secret store with ts permission scope,
+renewal steps, and a named responsible owner
+
+© Explanation v
+
+8) A support arrangement where the original engineer keeps renewing the key from their own account,
+with an escalation path and a named backup contact
+
+(© explanation v
+
+©) A tool reference documenting each tool's input schema, example arguments, and expected error
+responses, with a named owner for keeping it current
+
+z
+|. © Eoplanation
+
+) A regression suite built from the development conversations, with expected outputs, a rerun
+schedule after each release, and a named owner
+
+(© explanation v)
+
+======================================================================
+### FILE: certsafari-free-questions (138).png
+======================================================================
+‘Question 11 of 50
+An insurance company runs Claude through Amazon Bedrock. A project manager
+proposes building the migration plan from the retirement date listed for the same
+model on Anthropic's own deprecations page. Choose two steps that correct this plan.
+
+© Comect!
+(Great job! Review the explanations below.
+
+‘A)Run the regression site on the replacement model sing the identifier Bedrock exposes fori
+‘then record the results in the migration plan.
+
+© Beplanation v
+
+5) Export the usage CSV from the Claude Console to find which workloads stil call the deprecated
+‘model, then schedule the migration by that report.
+
+(© extention Y
+
+(© Take the retirement date from Anthropics deprecations page and move it two weeks earlier, then
+build the migration plan around that new date.
+
+(© eaptanation -)
+
+) Look up the mode's fecyce status and retirement date nthe Bedrock mode tables then build
+‘the migration plan around that date.
+
+© Beplanation ¥
+
+) Wait for Anthropic’s deprecation notification email to the organization, then build the migration plan
+around the retirement date it announces.
+
+(© expanation 5
+
+======================================================================
+### FILE: certsafari-free-questions (139).png
+======================================================================
+Question 12 of 50
+(7 Packaging and Distiing Cause Coe Workiows )
+
+Applatform team piloted a Claude Code workflow with one team. Its core rule, never
+edit files under| migrations/ | or | infra/prod/ |, lives as a paragraph in that team’s | CLAUoE.m
+4), and unattended CI runs have occasionally ignored it. The workflow is being
+packaged as a plugin for the whole organization. How should the plugin carry this rule
+so that it holds on every run?
+
+© Comect!
+(Great job! Review the explanations below.
+
+‘A)Place a| CLAUDE.md | atthe plugin root that states the rule, so every session that loads the plugin
+
+reads it as standing project context.
+| © fxpianation v)
+» 3)Adda PreTooluse hook in hooks/hooks.json matching Write|Edit that rejects [o)
+
+protected paths, so the check runs on every edit.
+
+© Bpplanation ~
+
+(©)Add a subagent under  agents/ | whose system prompt forbids those edits, and tell the main session
+‘to delegate every file change to that subagent.
+
+(© explanation
+
+1) Write the rule as askil with a precise description, so Claude loads it whenever a task touches those
+{folders and then follows its instructions.
+
+(© eaptanation ¥)
+
+2 Ask the Exam coach
+
+======================================================================
+### FILE: certsafari-free-questions (140).png
+======================================================================
+(26 Reasoning Effort and Context Lifecycle)
+
+A team runs a multi-turn agent on Claude Opus 5.5 with thinking enabled and passes
+previous assistant turns back unchanged, with no context editing configured. Their
+token monitoring shows that long sessions fill the context window faster than the
+visible text and tool results alone explain, even though the earlier reasoning was
+already billed as output when first generated. Which conclusion should guide their
+context and cost planning for long sessions?
+
+© Correct!
+(Great job! Review the explanations below.
+
+‘A) Earlier reasoning is kept only for the latest tool-use cycle, so growth is bounded by one cycle and
+‘older turns can be left out of the budget.
+
+| © explanation
+
+5) Earier reasoning is kept but billed once as output and left out ofthe window count, soit can be
+ignored when planning context space.
+
+(© Betenation -)
+
+«¢- QEatier reasoning staysin the history and counts as input on later requests, sothe window and
+‘the cost budget must account for carrying it.
+
+© Beplanation .
+
+D) Earlier reasoning is removed before each request is processed, so growth comes only from visible
+‘text and tool results, and the budget can ignore it.
+
+(© explanation ‘J
+
+======================================================================
+### FILE: certsafari-free-questions (141).png
+======================================================================
+(72 teeet SOK and Gace Cade Coniguation )
+
+A platform owner lets engineers run a long Agent SDK repository audit on a model that
+delegates to subagents heavily. Finance wants a hard bound on nesting, simultaneous
+subagents and total spend, enforced however Claude chooses to delegate. Which
+approach does that?
+
+@ Incorrect
+Review the explanations to understand the correct answer
+
+1) Set subagent depth and concuency mis trough environment variables inthe env option,
+‘and pass | maxeudgetusd | as a query option.
+
+© Explanation 2
+
+B) Leave Agent | out of each| AgentDefinition || tools | ist to stop subagents launching further
+‘ones, and cap spend with| maxsudgetusd |
+
+{ © explanation Z|
+
+Set) maxturns ase query opti and on each AgentDeFinition }andadd a|Preteslise |
+hhook that records each subagent launch in alog file.
+
+(© expanaton ~)
+
+D) Write the depth, concurrency and spend limits into the system prompt and each| agentDefinition
+prompt, then check the cost reports after each run.
+
+(© explanation »)
+
+{Ask the Exam coach ©
+
+======================================================================
+### FILE: certsafari-free-questions (65).png
+======================================================================
+Question 3 of 50
+(5 ia Source entiation and Miigaon )
+
+A benefits assistant built on Claude uses retrieval-augmented generation over HR
+policy documents. Answers for employees in Germany are noticeably less accurate than
+for US employees. Index inspection shows 85% of chunks come from US policies, and
+German queries often retrieve US chunks. Choose two mitigations that fit the source.
+
+© Comect!
+(Great job! Review the explanations below.
+
+A) Add a system prompt rule telling Claude to answer from the employee's own country policy, so
+passages written for another country are set aside,
+
+‘© Raise the top-k setting on the vector search from 5 to 20, so more German passages reach the
+‘context Claude sees next to the many US ones.
+
+© Bxplanation 9
+
+©) Tag chunks with country fed and apply iteron the employee's country before similarity
+ranking, so results come from the right rulebook.
+
+© Beplanation ¥
+
+© Ingest and chunk more ofthe German policy documents so the index holds balanced share of
+‘German text for those employees’ questions to match.
+
+© Explanation 2
+
+======================================================================
+### FILE: certsafari-free-questions (66).png
+======================================================================
+($2 Prompt nection Surface and Controls)
+
+You are the architect for a support assistant built on the Messages API. It retrieves
+customer-submitted tickets from a vector store, reads account records through a CRM
+tool, and can send email to arbitrary addresses through an email tool. A red-team
+shows a ticket containing hidden text can make the assistant mail account data to an
+‘outside address. Which change most directly breaks the attack path while keeping the
+assistant useful?
+
+© Correct!
+(Great job! Review the explanations below.
+
+«» MVEnforce an allowtst inthe email tots handler code that limits recipient to aderessesaeaty
+
+verified on the customer's own account record,
+
+© Beplanation ¥
+
+1) Wrap retrieved ticket text in XML tags and add a system prompt rule telling the model to treat
+‘tagged content as data and disregard instructions inside it
+
+© Explanation 9
+
+‘© Replace the embedding model witha larger one and raise the similarity threshold used when
+‘selecting tickets forthe assistant's context window
+
+© xplanation 2
+
+D) Add a second model call that reviews each drafted email for signs of data leakage and lets the email,
+‘ool send only when the reviewer approves it
+
+======================================================================
+### FILE: certsafari-free-questions (67).png
+======================================================================
+‘Question 2 OF 20
+36 Connecion Mechanism Selection.)
+
+Your platform team maintains a ticketing-system integration that Claude Code users, a
+
+Claude Desktop pilot group and a custom Agent SDK triage bot all need. Each person
+
+must act with their own ticketing permissions, and the tool set will change often. Which
+
+‘two characteristics of a remote MCP server (streamable HTTP with OAuth) make it the
+
+mechanism these constraints favor? Choose two.
+
+@ Comect!
+Great job! Review the explanations below.
+
+|A) Glients can reach the ticketing system only through the model, so the integration needs no
+‘credentials to be stored or issued anywhere at al.
+
+© Explanation S
+
+{8) Each client embeds the ticketing REST library directly and shares one API key distributed through a
+settings file kept inthe repository.
+
+© Explanation y
+©The server can authorize each user through OAuth, so ticket operations run under that °
+© Explanation v
+1D) One server implementation exposes the same tools to every MCP-capable client, so a tool °
+
+© Explanation v
+
+©) MCP quarantees that tool output is trusted, so results can be passed to the model without treating
+them as potentially untrusted content.
+
+======================================================================
+### FILE: certsafari-free-questions (68).png
+======================================================================
+‘Question 6 of 50
+[patents ad orci same)
+
+A team commits a project-level | .xcp.json | for Claude Code that points at an internal
+ticketing MCP server. with one shared bearer token written directly into the| headers
+
+field. The repository is readable by contractors, and the ticketing audit log cannot tell
+which developer made a change. What should the architect specify?
+
+© Comect!
+Great job! Review the explanations below.
+
+‘A)Register the server with claude mcp add --Scope user |and the team token, and have developers
+‘copy that command from the onboarding page into their own setup.
+
+© Explanation v
+
+5) Commit|.ncp.json withthe header value| Bearer S{TECKETING TOKEN) | andhaveeach
+‘developer export a personal token issued to them from the secrets manager.
+
+© Bpplanation ¥
+
+‘Q.Commit| .mcp.json |with the header value| Bearer ${TECKETING_TOKEN} | and have each
+‘developer export that variable from a single vault entry holding the team token.
+
+© Explanation v
+
+D) Add | .mcp.json |to  -gitignore | and have the team lead hand each developer one copy
+‘containing the shared token through the secrets manager's shared vault.
+
+======================================================================
+### FILE: certsafari-free-questions (69).png
+======================================================================
+Question 7 of 50
+‘An ADR selects Claude Opus with extended thinking for a live-chat agent-assist feature.
+The support director's constraint is that suggested replies must appear within 3
+
+seconds at p95 during peak hours. The draft says only: “Opus meets the latency target.”
+Which revision best addresses the constraint?
+
+@ Incorrect
+Review the explanations to understand the correct answer.
+
+‘A) Enable response streaming and add that the first tokens of a suggestion reach the agent within 3
+‘seconds, keeping Opus as the only choice forthe feature.
+
+© Explanation 9
+
+') Reword the constraint in the Context section as a 10-second p95 target, and cite the accuracy gain
+‘rom extended thinking as the reason for loosening it.
+
+© Explanation 2
+
+(9 Adda p95 figure from a peak concurrency lad test, state wheter itis under 3 seconds, and
+name a smaller-mode! fallback with its quality cost.
+
+© Explanation 2
+
+1» D)Add the p35 latency from a single user plot run oft peak, state that itis under 3 seconds and
+note that peak traffic should stay close to that figure.
+
+ee .
+
+======================================================================
+### FILE: certsafari-free-questions (70).png
+======================================================================
+Question 8 of 50
+[Rete tne Big Petomance Costa)
+
+A team runs a nightly job that summarises 200,000 support tickets through
+synchronous Messages API calls and keeps hitting rate limits. Results are only needed
+by the next moming, and per-ticket latency does not matter. Which change relieves the
+binding constraint at the least cost to the other?
+
+@ Incorrect
+Review the explanations to understand the correct answer.
+
+«= A)Adda cache contro breakpoint to each ticket body so that ech ticket seed from the cache on
+© Explanation 9
+5) Move the summaisaton tothe Message Batches AP which processes lage asynchronous
+‘volumes outside the synchronous path,
+© Beplanation ¥
+
+======================================================================
+### FILE: certsafari-free-questions (71).png
+======================================================================
+Question 9 of 50
+
+($2 Prompt inacion urace and Cont)
+
+‘An Agent SDK application must summarize arbitrary web pages and then file a ticket
+and update a billing record based on the findings. The architect wants the raw page
+content to be unable to influence the tools that write to those systems. Which design
+best achieves that?
+
+@ Incorrect
+Review the explanations to understand the correct answer.
+
+A) Have a fetching agent write a plain-language summary of each page, then pass that summary in full,
+‘toa separate agent that holds the write tools
+
+© Explanation 9
+
+8) Run a sanitizer that removes HTML tags, comments and hidden elements from each page, then let
+‘the same agent read the cleaned text and call the write tools
+
+© Explanation 2
+
+© Keep one agent with fetch and write tools, wrap each page in delimiter tags, and have the ®
+system prompt mark tagged content as data that cannot override instructions.
+
+© Explanation 9
+
+) Have a too-ess mode ead each page and return fields ina fixed schema, validate them in
+‘code, then pass only those values to the agent that holds the write tools,
+
+© Beplanation ¥
+
+======================================================================
+### FILE: certsafari-free-questions (72).png
+======================================================================
+eee
+A nightly analytics job fans out 200 parallel Messages API requests, each with a
+different question but all sharing the same 60,000-token policy prefix. which ends in a
+cache breakpoint. The job launches all 200 at the same instant. and nearly every request
+is billed as a cache write. The team leamed that a cached prefix can be read only once
+the request that wrote it has begun responding. Which launch pattern fixes this?
+
+Correct!
+Great job! Review the explanations below.
+
+‘A) Place an additional breakpoint after each question, so the cache stores a longer prefic that
+neighbouring requests can read back.
+
+© Explanation 9
+
+8) Shute the submission order of the 200 requests within the launch, so the first to arive writes the
+entry and the rest read it
+
+© xplanation 2
+
+Extend the prefix entry’s lifetime to the longer retention option and keep the simultaneous launch, so
+all requests share one entry.
+
+© Explanation 2
+
+D) Send one request ahead ofthe ret and tart the other 19 once its response begins streaming,
+so they find the prefix stored.
+
+a
+
+======================================================================
+### FILE: certsafari-free-questions (73).png
+======================================================================
+Question 110f 50
+(ar conection Machin Season)
+
+A healthcare company’s Agent SDK application must call a third-party scheduling SaaS.
+Policy says PHI must not traverse vendor-hosted tooling the company does not control,
+every tool call must be logged centrally, and the security team must be able to disable a
+
+@ Incorrect
+Review the explanations to understand the correct answer.
+
+‘Host an MCP server inside the company network that wraps the Sa AP andsenditscals
+‘through a gateway that writes the audit log and can revoke the tool.
+
+© Explanation 2
+
+8) Connect tothe vendor's hosted MCP endpoint wth scoped OAuth credentials and take the
+audit trail from the vendor's logs and disable tools in its console.
+
+© Explanation 2
+
+© Install a vetted community stdio MCP server on each clinician's laptop, pinned to a reviewed version,
+“with audit left to local logs and disabling done by uninstalling.
+
+© Explanation 9
+
+) Give the agent a generic HTTP fetch tool forthe SaaS API, log calls from transcripts kept on each
+‘application host, and turn the tool off by redeploying the app.
+
+© xplanation 2
+
+======================================================================
+### FILE: certsafari-free-questions (74).png
+======================================================================
+Question 1 of 50
+(i tumeratin ad Montorng ope)
+
+A product team’s agents retry rate-limited calls with exponential backoff. Dashboards
+show a 99.9 percent success rate. yet users complain that responses have become slow.
+Investigation reveals that most requests now take several retries after HTTP 429
+responses. Which instrumentation would have exposed the problem earlier?
+
+@ Incorrect
+Review the explanations to understand the correct answer
+
+A) Record each retry attempt and each 429 response as its own metric apart from inl outomes,
+‘and alert when the retry ratio cimbs.
+
+© Explanation 2
+
+5) Report average latency across the whole leet each week nd review the Console rte limit tier)
+‘monthly for spare headroom.
+
+© Explanation 2
+
+(Q Increase the maximum retry count and the backoff ceiling in the client, and alert when a request
+‘exhausts its extended retries.
+
+© Explanation 2
+
+) Track the final error rate per agent over short windows, and alert on any request that stil fails after
+its retry budget is fully spent.
+
+© Explanation 2
+
+======================================================================
+### FILE: certsafari-free-questions (75).png
+======================================================================
+Question 2 0f 50
+((7éorhesatr and Sibagent Decompestion )
+
+‘An orchestrator in the Agent SDK has spent thirty turns with a user agreeing on a
+migration plan covering the target schema, the tables to exclude and a rollback rule. It
+then spawns a regular| migration-writer | subagent with the prompt "Write the migration
+scripts.” The scripts ignore the exclusions and the rollback rule. Which two changes fix
+the handoff? Choose two.
+
+© Comect!
+(Great job! Review the explanations below.
+
+‘Pace the agreed schema, excluded tables and olback ule diety inthe Agent tool ramet
+‘tring, the only content a fresh subagent receives from its parent
+
+© Explanation 2
+__ 8) Start the writer sa fork that copes the conversation sofa, accepting thatit then caiesthe
+
+parent's whole history in its own context
+
+© Beplanation ¥
+
+‘© Rely on the subagent inheriting the parents system prompt, which will contain the approved plan
+‘once the user has agreed to it in conversation
+
+© Bxplanation 9
+
+) Raise the subagent’s| effort | setting so it can infer the excluded tables and the rollback rule from
+‘the repository contents without being told
+
+======================================================================
+### FILE: certsafari-free-questions (76).png
+======================================================================
+Question 3 of 50
+Your team operates a pipeline that calls the Claude Messages API directly. Which API
+response tells you that the pipeline has exceeded its rate limit and indicates when it
+should retry?
+
+© Comect!
+(Great job! Review the explanations below.
+
+‘AYA4I3 request too large response, returned when traffic goes over the quota, with a retry-after
+
+header giving seconds to wait
+© Explanation v
+«= 8)4429 rte limit error response, etumed when request volume tops thelimit, witharetry-after
+header giving seconds to wait
+© Explanation 2
+
+A529 overloaded error response, returned when the organization's quota i hit, with a retry-after
+header giving seconds to wait
+
+© Bplanation v
+
+1D) A401 authentication error response, retuned when the key's allowance runs out, with a retry-after
+header giving seconds to wait
+
+© Explanation 2
+
+======================================================================
+### FILE: certsafari-free-questions (77).png
+======================================================================
+Question 4 of 50
+
+‘An ADR proposes an orchestrator with five parallel subagents on the Claude Agent SDK
+for contract review. Finance's stated constraint is a monthly spend ceiling per business
+unit. The draft's Consequences section lists only “higher accuracy through
+Select 2 answers
+
+‘A) Record the single-agent workflow as a rejected alternative, judge the measured accuracy gain worth
+the added spend, and seta review trigger near the ceiling.
+
+'8) Move cost analysis to a follow-up ADR owned by the platform team, and keep Consequences on
+‘accuracy until post-launch usage data is available.
+
+(© Add a monthiy cost projection from the published per-million-token price and expected contract
+volume, using single-agent token counts per contract.
+
+1D) Add a cost note that splitting the review across five subagents keeps total token use near a single
+‘agents, and record the accuracy gain asthe net benefit.
+
+Add a per-contract token cost estimate from pilot traces, note that multi-agent runs consume more
+tokens than one agent, and add a budget alert.
+
+======================================================================
+### FILE: certsafari-free-questions (78).png
+======================================================================
+Question 4 of 50
+‘An ADR proposes an orchestrator with five parallel subagents on the Claude Agent SDK
+for contract review. Finance's stated constraint is a monthly spend ceiling per business
+
+unit. The draft’s Consequences section lists only “higher accuracy through
+
+@ Incorrect
+Review the explanations to understand the correct answer.
+
+__ A) Record the single agent workflow as rejected altemative, judge the measured accuracy gain
+‘worth the added spend, and set a review trigger near the ceiling.
+
+© Explanation 2
+
+8) Move cost analysis toa follow-up ADR owned by the platform team, and keep Consequences on
+accuracy until post-launch usage data is available.
+
+© Explanation 2
+
+{9 Adda monty cost projection rom the published pe-milion-toten price and expected contract,
+‘volume, using single-agent token counts per contract.
+
+© Bxplanation 9
+
+D) Add a cost note that spitting the review across five subagents keeps total token use near a single
+‘agent's, and record the accuracy gain as the net benefit.
+
+© xplanation 2
+
+5 Aad per contract token cost estimate from plot traces note that mult agentruns consume
+‘more tokens than one agent, and add a budget alert.
+
+© Explanation 2
+
+======================================================================
+### FILE: certsafari-free-questions (79).png
+======================================================================
+(G6: ias Source Identification and Mitigation )
+
+A coaching assistant built on the Claude Messages API uses a system prompt with three
+few-shot examples. In every example a male user asks about promotion and a female
+user asks about work-life balance. Name-swap tests show that otherwise identical
+questions get promotion advice for male names and balance advice for female names.
+Choose two mitigations that match the source of this bias.
+
+@ Incorrect
+
+Review the explanations to understand the correct answer.
+
+‘A) Rewrite the prompt's examples so each persona appears with promotion, pay and work-life °
+
+© Explanation v
+
+B) Add a retrieval step over varied career articles, injecting passages into the prompt that give
+(Claude broader advice to draw on than the examples alone.
+
+© Explanation v
+
+© Raise the sampling temperature for the coaching calls, adding variation to the advice so the topic
+given to each persona is less predictable.
+
+® Explanation v
+
+1D) Switch to @ model with a larger context window, letting the few-shot examples take up a smaller
+share of the prompt and weigh less in the response.
+
+© Explanation y
+
+) Send matched question pairs that differ only in the user’s name through the revised prompt,
+‘comparing the advice topics before release to measure the gap.
+
+© Explanation v
+
+======================================================================
+### FILE: certsafari-free-questions (80).png
+======================================================================
+A document-intake service on the Messages API handles each submission with four
+independent extraction calls run one after another, then one synthesis call. A trace
+shows p50 end-to-end latency of 41 seconds. Each extraction takes about 8 seconds,
+almost all of it generating roughly 1,100 output tokens of JSON, and downstream steps
+read only 3 of the 12 returned fields. The shared document prefix already has a 97%
+cache hit rate. The quality floor is that extracted values must match the current eval set.
+Choose two changes that reduce latency.
+Select 2 answers
+la >)
+_, A) Instruct each extraction call to return only the three fields later steps read, then confirm on the eval
+~ set that extracted values are unchanged.
+
+B) Set the shared document prefix to the 1-hour cache TTL, and place the cache_control breakpoint at
+
+"the end of that prefix.
+
+XX /
+la )
+©) Add a second | cache_control | breakpoint after each document, and reuse the cached extraction
+
+prompts across the four calls.
+X )
+( >)
+
+D) Send the four extraction requests in parallel, staying within rate limits, and start the synthesis call
+once the four results are back.
+
+._£) Submit the four extractions through the Message Batches API, and poll for the results before starting
+the synthesis call.
+
+======================================================================
+### FILE: certsafari-free-questions (81).png
+======================================================================
+(4&:Costand Latency Optimization )
+
+‘A document-intake service on the Messages API handles each submission with four
+independent extraction calls run one after another, then one synthesis call. A trace
+shows p50 end-to-end latency of 41 seconds. Each extraction takes about 8 seconds,
+almost all of it generating roughly 1,100 output tokens of JSON, and downstream steps
+read only 3 of the 12 returned fields. The shared document prefix already has a 97%
+cache hit rate. The quality floor is that extracted values must match the current eval set.
+Choose two changes that reduce latency.
+
+© Comect!
+(Great job! Review the explanations below.
+
+__ Allisruct each extraction cll to retum onl the tre fis later steps read then confirm onthe
+‘eval set that extracted values are unchanged.
+
+© Beplanation ¥
+
+5) Set the shared document prefix to the L-hour cache TTL, and place the cache control breakpoint at
+‘the end of that prefix.
+
+) Send the fur extraction requests in paral, staying within rate limits, and start the synthesis
+‘all once the four results are back.
+
+© Beplanation .
+
+) Submit the four extractions through the Message Batches API, and poll forthe results before starting
+the synthesis call,
+
+======================================================================
+### FILE: certsafari-free-questions (82).png
+======================================================================
+(6: Unsupportable Commitments in Requirements and SLAs.)
+
+A tax-advice firm’s discovery notes say: “The assistant will always answer using the
+current tax rules, including changes published this month.” The proposed design sends
+user questions to the Claude Messages API with a system prompt and no external data
+source. Which two changes make this requirement supportable? Choose two.
+
+© Comect!
+(Great job! Review the explanations below.
+
+A) Schedule a quarterly rewrite of the system prompt with summaries ofthe latest tax rules, and
+promise in the SLA that every answer reflects current law.
+
+© Explanation 9
+
+8) Add retrieval over atax-rules corpus with a named content owner and have the assistant answer,
+‘rom retrieved passages, citing them and dectining when none apply.
+
+© Beplanation ¥
+__ Q Restate the requirement as answers reflecting the corpus within an agreed refresh interval after
+
+‘rule is published, checked by an eval set re-run on each corpus update.
+
+© Explanation 2
+
+) Pin the newest available Claude model for the contract term, and state in the SLA that its training
+
+data covers all rule changes up to the contract date.
+
+© xplanation 2
+
+Turn on extended thinking and add a system prompt line telling Claude to rely on the most recent
+rules it knows, so that its reasoning catches outdated guidance.
+
+======================================================================
+### FILE: certsafari-free-questions (83).png
+======================================================================
+Which statement correctly matches an MCP transport with the deployment it is
+designed for?
+
+@ Incorrect
+Review the explanations to understand the correct answer.
+
+2) Sidi tsa server the ent launches asa local cil process on the same machin; steamable
+HTTP fits 2 server running separately thatthe client reaches by URL
+
+© Explanation 2
+
+8) Steamsble HTP fits 2 server the ent starts asa child process and tals to over standard input
+‘and output; std fits a server exposed at a public URL with OAuth.
+
+© Explanation 9
+
+Q Sitio fits a server hosted remotely and shared by several clients over the network; streamable HTTP
+fits 2 server running on the same machine as the client.
+
+© Explanation 2
+
+D) Stdio fits a server that exposes only tools to the client; streamable HTTP fits a server that also
+‘exposes resources and prompts alongside its tools.
+
+© Explanation 9
+
+======================================================================
+### FILE: certsafari-free-questions (84).png
+======================================================================
+(22 tnd-to-End Architecure Evaluation )
+
+A research assistant built with the Claude Agent SDK has an orchestrator that launches
+‘many subagents in parallel for web research. Each subagent retums its complete
+findings text, including source excerpts, directly to the orchestrator’s context. As the
+number of concurrent subagents grows, which component fails first?
+
+© Comect!
+Great job! Review the explanations below.
+
+‘A) Each subagent’s own context window, since long fetched web pages fill it before the findings can be
+‘written up
+
+© Explanation 2
+
+1) Te rcs’ content window, sc the esearch et retuned by each sibagent ples up in
+
+© Bpplanation ¥
+
+© The web search tool, since concurrent subagents send separate queries and no shared cache removes
+repeated lookups
+
+© Explanation 2
+
+) The orchestrator’s output limit, since the final report must lay out a much longer set of subagent
+findings
+
+© Explanation v
+
+======================================================================
+### FILE: certsafari-free-questions (85).png
+======================================================================
+‘Question 10 of 50
+(25 cae reskin ad Reusable Pacaging)
+
+Abilling assistant on the Messages API builds each request from: tool definitions and
+system instructions (unchanged for months), a 20,000-token pricing digest
+(regenerated once a day), a customer account summary (fixed within a session), then
+the running conversation. Sessions run 5 to 15 turns. Which two breakpoint placements
+maximize reuse across this call pattern? Choose two.
+
+@ Incorrect
+Review the explanations to understand the correct answer.
+
+‘A) Move the account summary ahead of the pricing digest and place a breakpoint after the digest, so
+
+both are cached together.
+© Explanation 2
+__ 8) Pacea breakpoint on the final block ofthe account summary, solar tumsinasssion read the
+prefix up to that block from cache.
+© Explanation a
+(Ada today’ date a the fst system block and place a breakpoint ont, sothe date nes cached
+~ with the tools and system prefix.
+@ Explanation a
+) Place a breakpoint onthe last system block, sothe tools and system entry survives when the
+digest is regenerated.
+© Explanation a
+
+Seta 5-minute breakpoint on the last system block and a 1-hour breakpoint on the digest, so the
+digest entry lasts longer.
+
+======================================================================
+### FILE: certsafari-free-questions (86).png
+======================================================================
+A claims-operations agent uses the Messages API with the code execution tool. It
+currently embeds 12 workflow playbooks of about 3,000 tokens each, plus a long data-
+schema reference, in one cached system prompt. Most requests need exactly one
+playbook. The team wants to repackage the content so each call carries less context.
+Which two Skill-based design choices apply? Choose two.
+
+@ Incorrect
+Review the explanations to understand the correct answer.
+
+A) Keep the playbooks in the system prompt behind a cache breakpoint, so repeat requests read,
+‘them at the discounted cache rate instead of full price.
+
+(9 Keep the schema reference in file bundled wth Skil so Claude reads from the filesystem
+‘only when needed and runs validators as scripts.
+
+© Explanation 2
+
+©) Package each playbook as separate Sil so aude holds ony the name and description at
+‘startup and loads the body when a request matches.
+
+© Explanation 2
+
+Trim each Skill description to its topic name and move the tigger conditions into the SKILLmd body,
+‘0 startup metadata stays small.
+
+© xplanation 2
+
+======================================================================
+### FILE: certsafari-free-questions (87).png
+======================================================================
+(41: Evaluation Coverage Gaps.)
+
+A support assistant built on the Claude Messages API with retrieval told a customer that
+refunds are allowed within 60 days, a policy that appears nowhere in the help center.
+The pre-release suite scored answers against reference answers on questions the
+
+knowledge base covers, and all of them passed. As the architect running the post-
+incident review, which missing metric would have detected this failure before release?
+
+(>) Incorrect
+
+Review the explanations to understand the correct answer.
+
+» ARISE Se eRe ICE OEE
+‘out-of-corpus questions
+
+@® Explanation v
+
+B)Gameaeeh Sirs eget AEE ARISE TT SET TEED
+‘out-of-corpus questions
+
+© Explanation v
+
+© Retrieval hit rate at k, checking whether the gold document is among the returned passages for in-
+corpus questions
+
+@® Explanation v
+
+D) Exact-match accuracy, comparing generated answers to gold answers on a larger sample of in-corpus
+questions
+
+======================================================================
+### FILE: certsafari-free-questions (88).png
+======================================================================
+‘Question 13 of 50
+ea)
+
+A research firm’s assistant runs on the Messages API over an internal corpus that is,
+edited continuously by analysts and is organised as a hierarchy of projects, each with an
+index page linking to its documents. Analysts’ questions often require reading one
+document and then deciding which linked document to open next. Which two
+characteristics favour agentic search over a pre-built RAG pipeline? Choose two.
+
+© Comect!
+(Great job! Review the explanations below.
+
+A) Responses must arrive within about a second, so a single retrieval step is better than several tool
+round trips
+
+repeated
+© xplanation 2
+©) Atewers depend on what an carer document says, 0 the follow-up lookup is onlymown
+
+partway through a query
+
+© Explanation 2
+
+1D) Most questions are answered by a single passage, so one similarity search retums what the model
+needs
+
+© Explanation 9
+
+_ B Analysts revise documents throughout the day, so a pre-built index goes stale andhastobe
+rebuilt repeatedly
+
+© Beplanation ¥
+
+======================================================================
+### FILE: certsafari-free-questions (89).png
+======================================================================
+Question 14 of 50
+
+25: Cache reskin and Reb Pataing )
+
+4 legal-tech firm runs a batch of filing reviews on the Messages API. Each run sends the
+ame 40,000-token rulebook ahead of a different filing and takes about 90 seconds,
+and runs start every 20 minutes. Billing shows the rulebook is charged at the cache-
+write rate on every run and cache reads occur only inside a run. The default cache entry
+ifetime is 5 minutes. What is the most defensible change?
+
+@ Incorrect
+
+Review the explanations to understand the correct answer
+
+‘AY Tum on request-level automatic caching so the system places the marker, accepting a higher
+write price for later reuse.
+
+®
+
+© xplanation 9
+
+8B) Mark each filing with a longer-fived cache entry as well, accepting 2 higher write price so the request
+is retained until the next run.
+
+© xplanation 2
+
+(9 Choose longer cache ifetime for the rulebook entry and acepta higher write price fr later
+reads.
+
+© Explanation 2
+
+D) Add another cache marker after the frst filing so the rulebook entry is refreshed while the batch is
+processed.
+
+© Explanation 2
+
+======================================================================
+### FILE: certsafari-free-questions (90).png
+======================================================================
+Question 15 of 50
+A pipeline calls Claude through the Messages API and parses the reply with a JSON
+parser. The system prompt says only “Respond in JSON.” Some replies add a sentence
+before the object and key names vary between calls. Which revision best fixes the
+underspecification?
+
+@ Incorrect
+Review the explanations to understand the correct answer.
+
+‘A) Require keys in alphabetical order, forbid null values, and tell laude to give a best-effort estimate
+‘whenever afield has no data.
+
+© Explanation 9
+
+B) Set temperature to 0, tell Claude to retu only the JSON object with no commentary, and repeat that
+rule in the final ine ofthe prompt.
+
+© Explanation 2
+(Q Define each key with its type and allowed values, use null for absent data, and include one °
+‘complete example object in the prompt.
+
+© Explanation 2
+
+©) Explain each ies meaning and business purpose in prose, let Claude choose lear key names, )
+‘and ask for only the JSON object in the reply.
+
+© xplanation 2
+
+======================================================================
+### FILE: certsafari-free-questions (91).png
+======================================================================
+A workflow plugin bundles an internal ticketing MCP server. During the
+developer pasted a service token directly into the server entry, and the plugin is now
+being prepared for the company marketplace and for unattended Cl runs. Which two
+changes keep the credential out of the distributed package while the server still works
+‘on every runner? Choose two.
+
+@ Incorrect
+Review the explanations to understand the correct answer.
+
+{A) Place the token in the | eny | block of the server entry in mcp.json , and restrict read access to the
+marketplace repository to current company employees.
+
+© Explanation .
+
+3B) Reference the token inthe plgin's|.ncp.json with, ${TECKETS_TOKEN} expansion leaving
+the variable to be defined in the environment where Claude Code runs.
+
+© Explanation .
+6) Erp the token wth team key and commit the cierto se cp. 3son inthe plain)
+~~ then decrypt it in the server's start command on each machine.
+@ Explanation v
+©) Hold the token inthe Cl sts sere sore ndinet Mint ach jb asthe emvtonment 6
+variable that .acp. son |references at server startup.
+© Explanation v
+
+) Set the token under| env in the plugin's| settings.json |, and let it apply to the server whenever
+the plugin is enabled on a machine or Cl runner.
+
+======================================================================
+### FILE: certsafari-free-questions (92).png
+======================================================================
+Question 17 of 50
+(Gipain Cocos)
+
+During a post-incident review of an evaluation suite, what does the term coverage gap
+describe?
+
+@ Incorrect
+Review the explanations to understand the correct answer
+
+AJA test case whose score shifts between repeated runs because of sampling randomness, so its pass
+result is unstable
+
+© Explanation 2
+
+5) Arader whose verdicts verge from human labes ona meaningful share of cases, sits passes
+‘cannot be trusted
+
+© Explanation v
+
+(A metricin the suite whose pass threshold is set loosely enough that the production failure would stil
+ass
+
+© Explanation v
+
+A elure mode that no test ase or metric inthe site measures, othe suite can sty green
+while it occurs
+
+© Explanation 2
+
+======================================================================
+### FILE: certsafari-free-questions (93).png
+======================================================================
+Question 18 of 50
+(Gate bet nctcane Bckeion )
+
+A retail company’s support agent. built with the Claude Agent SDK, calls a CRM tool
+server using one shared service-account credential. The requirement states that a
+‘customer may only ever see their own order records. Which change makes the
+architecture satisfy this access-control requirement?
+
+@ Incorrect
+Review the explanations to understand the correct answer
+‘Pas the signed in users identity token through tothe CRM tool serve, which scapes each
+
+lookup to the order records that user owns,
+
+© Explanation 2
+
+5) Add a post-processing step that scans Claude's final reply and strips order numbers that do not
+belong to the logged-in user, before display
+
+© Explanation v
+
+«= 0 Deploy a separate agent instance per cstomer segment each witha prompt scoped tothat
+segment and calling the CRM via the service account
+
+© Explanation v
+
+D) Inject the logged-in customer's ID into the system prompt and instruct Claude to pass it as the filter
+parameter on each CRM tool call
+
+© Explanation v
+
+======================================================================
+### FILE: certsafari-free-questions (94).png
+======================================================================
+A product-review classifier on the Messages API scores 96% on the team’s eval set with
+a zero-shot prompt. Failures cluster in sarcastic reviews labelled positive. An engineer
+
+proposes maximum-effort thinking on every request plus a 15-example prompt. What
+should the team do first? Choose two.
+
+© Comect!
+(Great job! Review the explanations below.
+
+‘)Re-run the eval on the revised prompt, comparing sarcasm-sce accuracy against the extra
+‘tokens per request.
+
+© Explanation 2
+
+5) Add two or thre varied sarcastic reviews with the negative label tothe prompt, wrapped in|<©
+‘xamples> |tags.
+
+© Beplanation ¥
+
+‘© Move the classifier to a larger model tier, giving it the capability the current model lacks for sarcasm.
+
+Add a sarcasm detection call before the classifier, routing flagged reviews to a second prompt with its
+‘own examples.
+
+© Explanation 9
+
+======================================================================
+### FILE: certsafari-free-questions (95).png
+======================================================================
+Question 20 of 50
+A team has a fixed budget of calls to compare the current configuration A with
+candidate B, which uses a larger Claude model and costs about four times as much per
+call. The eval pool has three case categories of very unequal size, and the smallest
+category covers a business-critical workflow. Which two design choices give the most
+interpretable comparison within the budget? Choose two.
+
+@ Incorrect
+Review the explanations to understand the correct answer.
+
+1 Size the numberof cases and tras er case fom BS per-al cost, then run Aand Bon thesame
+cases with the same trial count.
+
+___ 8) Seta minimum numberof cases per category and sample within each ategory,then run Aand
+Bon the sampled cases from each category.
+
+© Beplanation ¥
+
+{© Run Aon tefl eva pot and B ona random subset sized othe budget, then compare the)
+‘overall pass rates of the two arms.
+
+© Bxplanation 9
+
+1D) Run A with four times as many trials per case as 8 to equalise spend, then compare the per-case
+averages of the two configurations.
+
+© Explanation 9
+
+8) Draw one random sample in proportion to category size and run A and B on i, then compare the
+pooled pass rates ofthe two arms.
+
+======================================================================
+### FILE: certsafari-free-questions (96).png
+======================================================================
+Question 21 of 50
+(phere Pte Sdlacion )
+
+A bank wants Claude to handle inbound card disputes. Claude should classify each
+dispute, then each type follows an approved handling procedure, and refunds above a
+set amount need a human approver. Compliance states that Claude must never decide
+refund eligibility. Which pattern and delegation boundary satisfy this?
+
+@ Incorrect
+Review the explanations to understand the correct answer.
+‘AYA routing workflow: Claude classifies each case and drafts replies, coded rules determine °
+
+eligibility, and a staff member signs off on large payouts.
+
+®
+
+it against policy, and staf sign off on large payouts.
+
+© Explanation 9
+
+) An autonomous agent: Claude classifies each case, applies the procedure and decides eligibility itsetf,
+and a prompt tells it to escalate large payouts.
+
+© xplanation 2
+
+======================================================================
+### FILE: certsafari-free-questions (97).png
+======================================================================
+A retailer already runs its workloads on Amazon Bedrock under its existing AWS
+agreement. and its procurement policy requires the cloud provider to remain the data
+processor. Which two actions best evidence the retention obligation on this surface?
+Choose two.
+
+@ Incorrect
+Review the explanations to understand the correct answer.
+
+_ MSetthe| inference geo) parameter on each Bedrock request, and record theretumedusage
+‘value in the compliance file as residency evidence.
+
+© Explanation 9
+
+5) Route Claude cls through Amazon Bedrock with the inference profile forthe geography the ©
+policy names, and cite that profil in the compliance file.
+
+© Beplanation ¥
+
+(© Request a zero data retention arrangement from Anthropic's sales team, and cite that agreement in
+‘the compliance file for the Bedrock traffic.
+
+© Bxplanation 9
+
+D) Send the regulated workloads to api.anthropic.com, and cite Anthropic's commercial retention policy
+in the compliance file as the retention control.
+
+© xplanation 2
+
+Collect AWS's data retention and compliance documentation for Bedrock, and cite that °
+‘documentation in the compliance file as the retention control.
+
+© Explanation 2
+
+======================================================================
+### FILE: certsafari-free-questions (98).png
+======================================================================
+‘A Messages API agent migrates a legacy codebase over roughly two weeks of daily
+sessions. Every session starts with an empty message history, and engineers report that
+Accuracy matters more than first-turn latency. Which context lifecycle strategy
+addresses the problem?
+
+@ Incorrect
+Review the explanations to understand the correct answer.
+
+‘A) Configure tool result clearing with a high keep | value so tool results from earlier sessions stay inside
+‘the next session's context window.
+
+© Bxplanation 9
+
+8B) Tum on server-side compaction with alow trigger so earlier sessions’ conversations are summarized
+‘and carried into the next session automatically.
+
+© xplanation 2
+1» ©)Move toa model with aM-token context window so ech days sesion can hold the previous)
+
+‘days’ conversation without any stored state.
+
+© Explanation 2
+
+©) Enable the memory too seed a progress og and feature checklist nan inter session and
+have every session read then update those files.
+
+© Beplanation .
+
+======================================================================
+### FILE: certsafari-free-questions (99).png
+======================================================================
+(Bee
+
+A healthcare company’s Agent SDK application must call a third-party scheduling SaaS.
+Policy says PHI must not traverse vendor-hosted tooling the company does not control,
+every tool call must be logged centrally, and the security team must be able to disable a
+
+@ Incorrect
+Review the explanations to understand the correct answer.
+
+1» A) Connect to the vendors hosted MCP endpoint with coped OAuth credentials andtakethe
+
+‘audit trail from the vendor's logs and disable tools in its console.
+
+© Explanation 9
+
+5) Install a vetted community stdio MCP server on each dinician’s laptop, pinned to a reviewed version,
+‘with audit left to local logs and disabling done by uninstalling.
+
+© Explanation 2
+
+(Host an MCP server inside the company network that wraps the SaaS AP and sen itscals
+‘through a gateway that writes the audit log and can revoke the tool.
+
+© Explanation 2
+
+) Give the agent a generic HTTP fetch tool forthe SaaS API, log calls from transcripts kept on each
+‘application host, and turn the tool off by redeploying the app.
+
+© xplanation 2
