@@ -1,56 +1,62 @@
-# Claude Certified Developer – Professional (CCDV-P) Certification Prep Repository
+# Claude Certified Developer — Professional (CCDV-P)
 
-Welcome to the ultimate preparation repository for the **Claude Certified Developer – Professional (CCDV-P)** credential. This repository synthesizes official Anthropic blueprint guidelines, detailed domain modules, operational cheatsheets, and complete 70-question mock exams.
+Study materials for the **Claude Certified Developer — Professional (CCDV-P)** certification, organized into an exam guide, eight domain modules, concise study aids, and practice exams.
 
 ---
 
-## 📌 Exam Quick Facts
+## Repository map
 
-- **Exam Name:** Claude Certified Developer – Professional (CCDV-P)
-- **Total Questions:** 70 (60 scored questions, 10 unscored experimental items)
-- **Time Limit:** 120 minutes
-- **Passing Score:** 720 / 1000
-- **Format:** Scenario-based multiple-choice (Pearson VUE / Online Proctored)
-- **Target Role:** Senior Engineers, AI Architects, and SREs operating production LLM systems.
+```text
+ccdv-p/
+├── 01_official_guide/
+├── 02_domain_modules/
+├── 03_study_aids_&_cheatsheet/
+└── 04_practice_exams/
+```
 
 ---
 
 ## 📂 Repository Structure & Navigation
 
-### 📁 `01_official_guide/`
-Official credential details, exam format, logistics, policies, and domain weightings.
-- `Claude_Certified_Developer_Professional_Exam_Guide.md`: Complete blueprint summary and official guidelines.
-- `EXAM_LOGISTICS_&_DOMAINS.md`: Strategic advice, timing rules, scoring methodology, and domain breakdown.
+### 1. Exam guide
 
-### 📁 `02_domain_modules/`
-In-depth study modules covering all 8 operational domains tested on the exam:
-1. `Domain_1_Advanced_Agent_Architecture.md` (17%) - Orchestration, durable execution, context management, prompt caching.
-2. `Domain_2_Production_Integration_&_Reliability.md` (20%) - Knowledge grounding, hybrid search/reranking, rate limits, circuit breakers.
-3. `Domain_3_Observability_&_Production_Monitoring.md` (12%) - Distributed tracing, TTFT/TPOT metrics, telemetry, drift detection.
-4. `Domain_4_Advanced_Debugging_&_Incident_Response.md` (10%) - Trace localization, root cause isolation, live incident mitigation protocols.
-5. `Domain_5_Evaluation_Engineering_&_QA.md` (12%) - LLM-as-a-judge calibration, golden datasets, bias mitigation, online/offline metrics.
-6. `Domain_6_Runtime_Guardrails_&_Security.md` (11%) - Indirect prompt injection, sandboxing, identity federation, red-teaming.
-7. `Domain_7_Cost_&_Latency_Optimization.md` (8%) - Cost-per-task formulas, prompt caching strategy, model routing rules.
-8. `Domain_8_Agent_Fleet_Operations.md` (10%) - Parallel agent git worktrees, AI code review calibration, event-driven operations.
+[`01_official_guide/EXAM_LOGISTICS_&_DOMAINS.md`](./01_official_guide/EXAM_LOGISTICS_&_DOMAINS.md) contains the logistics, domain overview, and study structure.
 
-### 📁 `03_study_aids_&_cheatsheet/`
-Fast reference guides and diagnostic matrices for test-day review.
-- `CCDV-P_Master_CheatSheet.md`: Diagnostic decision matrix, error codes, rate limits, pricing rules, security boundaries.
-- `Study_Notes_&_Key_Takeaways.md`: Strategic mindset shift, production pitfalls, and trap answer patterns to avoid.
+### 2. Domain modules
 
-### 📁 `04_practice_exams/`
-Complete exam practice materials matching the official exam weightings.
-- `70_Question_Full_Mock_Exam_with_Answers.md`: Full 70-question timed practice test with balanced answer key and granular explanations.
-- `Practice_Questions_Bank_25Q.md`: 25 scenario-based practice questions mapped to exam blueprints.
-- `Mock_Exam_Suite.md`: Comprehensive diagnostic practice test suite and scoring rubric.
+[`02_domain_modules/`](./02_domain_modules/) contains eight modules:
+
+- [`Domain_1_Advanced_Agent_Architecture.md`](./02_domain_modules/Domain_1_Advanced_Agent_Architecture.md)
+- [`Domain_2_Production_Integration_&_Reliability.md`](./02_domain_modules/Domain_2_Production_Integration_&_Reliability.md)
+- [`Domain_3_Observability_&_Production_Monitoring.md`](./02_domain_modules/Domain_3_Observability_&_Production_Monitoring.md)
+- [`Domain_4_Advanced_Debugging_&_Incident_Response.md`](./02_domain_modules/Domain_4_Advanced_Debugging_&_Incident_Response.md)
+- [`Domain_5_Evaluation_Engineering_&_QA.md`](./02_domain_modules/Domain_5_Evaluation_Engineering_&_QA.md)
+- [`Domain_6_Runtime_Guardrails_&_Security.md`](./02_domain_modules/Domain_6_Runtime_Guardrails_&_Security.md)
+- [`Domain_7_Cost_&_Latency_Optimization.md`](./02_domain_modules/Domain_7_Cost_&_Latency_Optimization.md)
+- [`Domain_8_Agent_Fleet_Operations.md`](./02_domain_modules/Domain_8_Agent_Fleet_Operations.md)
+
+### 3. Study aids
+
+[`03_study_aids_&_cheatsheet/`](./03_study_aids_&_cheatsheet/) includes:
+
+- [`CCDV-P_Master_CheatSheet.md`](./03_study_aids_&_cheatsheet/CCDV-P_Master_CheatSheet.md)
+- [`Study_Notes_&_Key_Takeaways.md`](./03_study_aids_&_cheatsheet/Study_Notes_&_Key_Takeaways.md)
+
+### 4. Practice exams
+
+[`04_practice_exams/`](./04_practice_exams/) includes:
+
+- [`70_Question_Full_Mock_Exam_with_Answers.md`](./04_practice_exams/70_Question_Full_Mock_Exam_with_Answers.md)
+- [`Mock_Exam_Suite.md`](./04_practice_exams/Mock_Exam_Suite.md)
+- [`Practice_Questions_Bank_25Q.md`](./04_practice_exams/Practice_Questions_Bank_25Q.md)
+- [`ccdv-p-full-practice-exam.md`](./04_practice_exams/ccdv-p-full-practice-exam.md)
 
 ---
 
-## 🎯 How to Use This Repository
+## Suggested study order
 
-1. **Start with `01_official_guide/`**: Understand the blueprint domains and weightings.
-2. **Review `02_domain_modules/`**: Focus study time proportionally based on domain weightings (Domains 1 & 2 account for 37% of the total score).
-3. **Use `03_study_aids_&_cheatsheet/`**: Refresh key concepts, architectural patterns, and error handling codes.
-4. **Test Yourself with `04_practice_exams/`**: Take the full 70-question exam under timed conditions (120 minutes) and use the detailed answer key to identify knowledge gaps.
-
-*Good luck with your CCDV-P certification!*
+1. Read the exam logistics and domain overview.
+2. Work through the eight domain modules in numerical order.
+3. Review the master cheat sheet and key takeaways.
+4. Complete the practice bank and mock exams.
+5. Revisit the domain modules for incorrect answers.
