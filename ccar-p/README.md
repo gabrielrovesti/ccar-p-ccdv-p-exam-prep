@@ -1,59 +1,40 @@
-# Claude Certified Architect — Professional (CCAR-P)
+# CCAR-P: Claude Certified Architect – Professional
 
-Unofficial study materials for the **Claude Certified Architect — Professional (CCAR-P)** certification. The repository covers seven architecture domains, 22 deep-dive modules, practice exams, and quick references.
+Based on the exam guide effective 7 December 2026.
 
-## Repository structure
+## 1. Guide
 
-```text
-ccar-p/
-├── 01-official-guide-and-domains/
-├── 02-deep-dive-modules/
-├── 03-practice-exams-and-mocks/
-└── 04-cheatsheets-and-notes/
-```
+- [Official exam guide](./1-guide/exam-guide.pdf)
+- [Coverage map](./1-guide/coverage-map.md): each blueprint skill and the deep dive that covers it
+- [Course outline](./1-guide/course-outline.txt): table of contents of the official prep modules
 
-## 1. Official guide and domains
+## 2. Domains
 
-[`01-official-guide-and-domains/`](./01-official-guide-and-domains/) contains the seven domain guides plus a coverage map, cheat sheet, and glossary:
+| # | Domain | Weight |
+| --- | --- | --- |
+| 1 | [Solution Design and Architecture](./2-domains/domain-1-solution-design-and-architecture.md) | 18% |
+| 2 | [Claude Models, Prompting, and Context Engineering](./2-domains/domain-2-models-prompting-and-context.md) | 13% |
+| 3 | [Integration](./2-domains/domain-3-integration.md) | 21% |
+| 4 | [Evaluation, Testing, and Optimization](./2-domains/domain-4-evaluation-testing-and-optimization.md) | 17% |
+| 5 | [Governance, Safety, and Risk Management](./2-domains/domain-5-governance-safety-and-risk.md) | 16% |
+| 6 | [Stakeholder Communication and Lifecycle Management](./2-domains/domain-6-stakeholder-communication-and-lifecycle.md) | 7% |
+| 7 | [Developer Productivity and Operational Enablement](./2-domains/domain-7-developer-productivity-and-enablement.md) | 8% |
 
-- [`domain-1-architecture-framing.md`](./01-official-guide-and-domains/domain-1-architecture-framing.md)
-- [`domain-2-context-and-prompts.md`](./01-official-guide-and-domains/domain-2-context-and-prompts.md)
-- [`domain-3-retrieval-and-rag.md`](./01-official-guide-and-domains/domain-3-retrieval-and-rag.md)
-- [`domain-4-observability-and-evals.md`](./01-official-guide-and-domains/domain-4-observability-and-evals.md)
-- [`domain-5-safety-and-guardrails.md`](./01-official-guide-and-domains/domain-5-safety-and-guardrails.md)
-- [`domain-6-human-in-the-loop.md`](./01-official-guide-and-domains/domain-6-human-in-the-loop.md)
-- [`domain-7-production-readiness.md`](./01-official-guide-and-domains/domain-7-production-readiness.md)
-- [`cheat-sheet.md`](./01-official-guide-and-domains/cheat-sheet.md)
-- [`95-coverage-map.md`](./01-official-guide-and-domains/95-coverage-map.md)
-- [`96-glossary.md`](./01-official-guide-and-domains/96-glossary.md)
+## Deep dives
 
-## 2. Deep-dive modules
+[22 chapters](./deep-dives/), starting with the [preface](./deep-dives/00-preface.md). Short on time? Read the closing list of each chapter first.
 
-[`02-deep-dive-modules/`](./02-deep-dive-modules/) contains 22 modules numbered `00-preface.md` through `21-team-enablement-and-debugging.md`. Start with the preface, then progress numerically through discovery, architecture, RAG, context strategy, evaluation, safety, operations, and team enablement.
+## 3. Practice
 
-## 3. Practice exams and mocks
+| File | Questions |
+| --- | --- |
+| [Question bank](./3-practice/question-bank-35q.md) | 35, answers inline |
+| [Short mock 1](./3-practice/short-mock-1-15q.md), [2](./3-practice/short-mock-2-15q.md), [3](./3-practice/short-mock-3-15q.md) | 15 each, 30 minutes |
+| [Full mock](./3-practice/full-mock-70q.md) | 70, 120 minutes |
 
-[`03-practice-exams-and-mocks/`](./03-practice-exams-and-mocks/) includes:
+## 4. Review
 
-- [`ccar-p-full-practice-exam.md`](./03-practice-exams-and-mocks/ccar-p-full-practice-exam.md) — complete practice exam.
-- `exam-1-questions.md` and `exam-1-answers.md`
-- `exam-2-questions.md` and `exam-2-answers.md`
-- `exam-3-answers.md`
-- [`mock-exam-set-1.md`](./03-practice-exams-and-mocks/mock-exam-set-1.md)
-- [`mock-exam-set-2.md`](./03-practice-exams-and-mocks/mock-exam-set-2.md)
-- [`mock-exam-set-3.md`](./03-practice-exams-and-mocks/mock-exam-set-3.md)
-- [`practice-questions-bank.md`](./03-practice-exams-and-mocks/practice-questions-bank.md)
-
-There is no `exam-3-questions.md` in the current repository; use the available question and answer sets together with the mock exams and question bank.
-
-## 4. Cheatsheets and notes
-
-[`04-cheatsheets-and-notes/`](./04-cheatsheets-and-notes/) contains [`architectural-notes.md`](./04-cheatsheets-and-notes/architectural-notes.md) for final review.
-
-## Suggested study flow
-
-1. Read all seven domain guides.
-2. Use the coverage map and glossary to identify weak areas.
-3. Work through the deep-dive modules in numerical order.
-4. Complete practice questions and mock exams under timed conditions.
-5. Compare selections with the answer explanations and return to the relevant domain or module.
+- [Cheat sheet](./4-review/cheat-sheet.md), [study notes](./4-review/study-notes.md), [glossary](./4-review/glossary.md), [mind map](./4-review/mind-map.png)
+- [Study guide (HTML)](./4-review/study-guide.html), [passbook (PDF)](./4-review/passbook.pdf)
+- In Italian: [guida di ripasso](./4-review/guida-ripasso-it.md), [prontuario (PDF)](./4-review/prontuario-it.pdf)
+- [Decision rules](../decision-rules.md), [pacing plan](../pacing-plan.md)

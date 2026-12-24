@@ -1,62 +1,39 @@
-# Claude Certified Developer — Professional (CCDV-P)
+# CCDV-P: Claude Certified Developer – Professional
 
-Study materials for the **Claude Certified Developer — Professional (CCDV-P)** certification, organized into an exam guide, eight domain modules, concise study aids, and practice exams.
+Based on exam guide version 1.0, effective November 2026.
 
----
+## 1. Guide
 
-## Repository map
+- [Official exam guide](./1-guide/exam-guide.pdf)
+- [Logistics and domain weights](./1-guide/logistics-and-domains.md)
 
-```text
-ccdv-p/
-├── 01_official_guide/
-├── 02_domain_modules/
-├── 03_study_aids_&_cheatsheet/
-└── 04_practice_exams/
-```
+## 2. Domains
 
----
+| # | Domain | Weight |
+| --- | --- | --- |
+| 1 | [Advanced Agent Architecture and Orchestration](./2-domains/domain-1-advanced-agent-architecture.md) | 17% |
+| 2 | [Production Integration, Reliability, and Knowledge Grounding](./2-domains/domain-2-integration-reliability-and-grounding.md) | 20% |
+| 3 | [Observability and Production Monitoring](./2-domains/domain-3-observability-and-monitoring.md) | 12% |
+| 4 | [Advanced Debugging and Incident Response](./2-domains/domain-4-debugging-and-incident-response.md) | 10% |
+| 5 | [Evaluation Engineering and Quality Assurance](./2-domains/domain-5-evaluation-and-quality.md) | 12% |
+| 6 | [Cost and Latency Optimization at Scale](./2-domains/domain-6-cost-and-latency.md) | 8% |
+| 7 | [Runtime Guardrails and Production Security](./2-domains/domain-7-guardrails-and-security.md) | 11% |
+| 8 | [Agent Fleet Operations for Software Delivery](./2-domains/domain-8-agent-fleet-operations.md) | 10% |
 
-## 📂 Repository Structure & Navigation
+These notes are short. For more depth, read the CCAR-P [deep dives](../ccar-p/deep-dives/) on [retrieval](../ccar-p/deep-dives/09-chunking-indexing-retrieval.md), [observability](../ccar-p/deep-dives/12-observability-at-scale.md), [evals](../ccar-p/deep-dives/13-evals-as-acceptance-criteria.md) and [safety](../ccar-p/deep-dives/15-the-safety-stack-and-guardrail-placement.md).
 
-### 1. Exam guide
+## 3. Practice
 
-[`01_official_guide/EXAM_LOGISTICS_&_DOMAINS.md`](./01_official_guide/EXAM_LOGISTICS_&_DOMAINS.md) contains the logistics, domain overview, and study structure.
+| File | Questions |
+| --- | --- |
+| [Question bank](./3-practice/question-bank-30q.md) | 30, answers inline |
+| [Short mock](./3-practice/short-mock-1-15q.md) | 15, 30 minutes |
+| [Medium mock](./3-practice/mock-30q.md) | 30 |
+| [Full mock](./3-practice/full-mock-70q.md) | 70, 120 minutes |
 
-### 2. Domain modules
+## 4. Review
 
-[`02_domain_modules/`](./02_domain_modules/) contains eight modules:
-
-- [`Domain_1_Advanced_Agent_Architecture.md`](./02_domain_modules/Domain_1_Advanced_Agent_Architecture.md)
-- [`Domain_2_Production_Integration_&_Reliability.md`](./02_domain_modules/Domain_2_Production_Integration_&_Reliability.md)
-- [`Domain_3_Observability_&_Production_Monitoring.md`](./02_domain_modules/Domain_3_Observability_&_Production_Monitoring.md)
-- [`Domain_4_Advanced_Debugging_&_Incident_Response.md`](./02_domain_modules/Domain_4_Advanced_Debugging_&_Incident_Response.md)
-- [`Domain_5_Evaluation_Engineering_&_QA.md`](./02_domain_modules/Domain_5_Evaluation_Engineering_&_QA.md)
-- [`Domain_6_Runtime_Guardrails_&_Security.md`](./02_domain_modules/Domain_6_Runtime_Guardrails_&_Security.md)
-- [`Domain_7_Cost_&_Latency_Optimization.md`](./02_domain_modules/Domain_7_Cost_&_Latency_Optimization.md)
-- [`Domain_8_Agent_Fleet_Operations.md`](./02_domain_modules/Domain_8_Agent_Fleet_Operations.md)
-
-### 3. Study aids
-
-[`03_study_aids_&_cheatsheet/`](./03_study_aids_&_cheatsheet/) includes:
-
-- [`CCDV-P_Master_CheatSheet.md`](./03_study_aids_&_cheatsheet/CCDV-P_Master_CheatSheet.md)
-- [`Study_Notes_&_Key_Takeaways.md`](./03_study_aids_&_cheatsheet/Study_Notes_&_Key_Takeaways.md)
-
-### 4. Practice exams
-
-[`04_practice_exams/`](./04_practice_exams/) includes:
-
-- [`70_Question_Full_Mock_Exam_with_Answers.md`](./04_practice_exams/70_Question_Full_Mock_Exam_with_Answers.md)
-- [`Mock_Exam_Suite.md`](./04_practice_exams/Mock_Exam_Suite.md)
-- [`Practice_Questions_Bank_25Q.md`](./04_practice_exams/Practice_Questions_Bank_25Q.md)
-- [`ccdv-p-full-practice-exam.md`](./04_practice_exams/ccdv-p-full-practice-exam.md)
-
----
-
-## Suggested study order
-
-1. Read the exam logistics and domain overview.
-2. Work through the eight domain modules in numerical order.
-3. Review the master cheat sheet and key takeaways.
-4. Complete the practice bank and mock exams.
-5. Revisit the domain modules for incorrect answers.
+- [Cheat sheet](./4-review/cheat-sheet.md), [study notes](./4-review/study-notes.md), [mind map](./4-review/mind-map.png)
+- [Study guide (HTML)](./4-review/study-guide.html), [passbook (PDF)](./4-review/passbook.pdf)
+- In Italian: [guida di ripasso](./4-review/guida-ripasso-it.md), [prontuario (PDF)](./4-review/prontuario-it.pdf)
+- [Decision rules](../decision-rules.md), [pacing plan](../pacing-plan.md)

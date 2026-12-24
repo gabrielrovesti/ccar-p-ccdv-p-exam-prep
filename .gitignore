@@ -1,0 +1,7 @@
+# Paid or third-party material that must never be published
+private/
+
+# OS / editor
+Thumbs.db
+desktop.ini
+.DS_Store

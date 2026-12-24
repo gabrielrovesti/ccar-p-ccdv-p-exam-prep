@@ -1,77 +1,45 @@
-# Claude Partner Certification Preparation
+# Claude Professional certification prep
 
-Unofficial study materials for Anthropic's two professional certification tracks:
+Unofficial study materials for Anthropic's two professional exams.
 
-| Certification | Open this section | Main focus |
+| Exam | Start here | Heaviest domains |
 | --- | --- | --- |
-| **CCDV-P** — Claude Certified Developer Professional | [ccdv-p/](./ccdv-p/) | Agent architecture, production integration, observability, debugging, evaluation, security, cost, and fleet operations |
-| **CCAR-P** — Claude Certified Architect Professional | [ccar-p/](./ccar-p/) | Architecture framing, context, RAG, observability, safety, human review, and production readiness |
+| **CCAR-P**: Claude Certified Architect – Professional | [ccar-p/](./ccar-p/) | Integration 21%, Solution Design 18%, Evaluation 17% |
+| **CCDV-P**: Claude Certified Developer – Professional | [ccdv-p/](./ccdv-p/) | Production Integration 20%, Agent Architecture 17% |
 
-## Repository contents
+Both exams have 70 items (60 scored), last 120 minutes and pass at a scaled 720.
+
+## Layout
 
 ```text
-.
-├── ccdv-p/
-│   ├── 01_official_guide/
-│   ├── 02_domain_modules/
-│   ├── 03_study_aids_&_cheatsheet/
-│   └── 04_practice_exams/
-├── ccar-p/
-│   ├── 01-official-guide-and-domains/
-│   ├── 02-deep-dive-modules/
-│   ├── 03-practice-exams-and-mocks/
-│   └── 04-cheatsheets-and-notes/
-└── Other resources/
-    ├── scholarly360's certification-domains/
-    ├── certification guide PDFs
-    └── master passbook PDFs
+ccar-p/ and ccdv-p/
+├── 1-guide/      official exam guide and blueprint
+├── 2-domains/    one file per official domain, same numbering
+├── 3-practice/   mocks and question banks
+└── 4-review/     cheat sheet, notes, mind map, Italian review guides
+ccar-p/deep-dives/   22 longer chapters on architecture decisions
+foundations/         CCAR-F mock exams (a different exam)
+resources/           third-party guides, credits and licences
 ```
 
-## CCDV-P: Developer Professional
+## How to study
 
-Start in [`ccdv-p/`](./ccdv-p/) and follow the numbered directories:
+1. Read the blueprint in `1-guide/` and rate yourself on each skill.
+2. Work through `2-domains/`, heaviest domains first.
+3. Take a full mock under time, following the [pacing plan](./pacing-plan.md).
+4. For each miss, reread the domain file and check [decision rules](./decision-rules.md).
+5. In the last days, use only `4-review/`.
 
-1. [`01_official_guide/`](./ccdv-p/01_official_guide/) — exam logistics and domain overview.
-2. [`02_domain_modules/`](./ccdv-p/02_domain_modules/) — detailed notes for all eight developer domains.
-3. [`03_study_aids_&_cheatsheet/`](./ccdv-p/03_study_aids_&_cheatsheet/) — the master cheat sheet and key takeaways.
-4. [`04_practice_exams/`](./ccdv-p/04_practice_exams/) — a 70-question mock, a smaller question bank, and additional mock-exam material.
+## External practice
 
-## CCAR-P: Architect Professional
+- [CertSafari](https://www.certsafari.com/anthropic)
+- [AICertificates developer simulations](https://aicertificates.study/developers)
+- [Timo practice tests](https://www.timolabs.dev/mock-exams/ccdv-p)
+- [Utkarsh Agarwal's CCAR-P mocks](https://github.com/utkarsh1agarwal/claude-architect-exam-guide/tree/HEAD/professional/mock-exam)
+- [Preporato's CCAR-P and CCDV-P guides](https://github.com/preporato/claude-certification-guide)
 
-Start in [`ccar-p/`](./ccar-p/) and follow the numbered directories:
+## Credits and disclaimer
 
-1. [`01-official-guide-and-domains/`](./ccar-p/01-official-guide-and-domains/) — seven domain guides, a cheat sheet, coverage map, and glossary.
-2. [`02-deep-dive-modules/`](./ccar-p/02-deep-dive-modules/) — 22 focused modules on architectural decisions and tradeoffs.
-3. [`03-practice-exams-and-mocks/`](./ccar-p/03-practice-exams-and-mocks/) — three exam pairs, a full mock, and a question bank.
-4. [`04-cheatsheets-and-notes/`](./ccar-p/04-cheatsheets-and-notes/) — architectural notes for final review.
+Several files come from other authors: see [credits](./resources/CREDITS.md).
 
-## Suggested study flow
-
-1. Read the certification-specific README.
-2. Review the exam guide and domain-weight information.
-3. Study the domain modules or deep dives.
-4. Use the cheat sheets and notes for spaced review.
-5. Complete the practice questions under timed conditions.
-6. Revisit weak domains and check the answer explanations.
-
-## Additional resources
-
-[`Other resources/`](./Other%20resources/) contains supplementary PDFs and seven domain summaries. Examples include:
-
-- [Matthew Purcell CCAR-P Guide](./Other%20resources/Matthew%20Purcell%20CCAR-P%20Guide.pdf)
-- [Matthew Purcell CCDV-P Guide](./Other%20resources/Matthew%20Purcell%20CCDV-P%20Guide.pdf)
-- [CCAR-P Architect Master Passbook](./Other%20resources/ccar-p-architect-master-passbook.pdf)
-- [CCDV-P Developer Master Passbook](./Other%20resources/ccdv-p-developer-master-passbook.pdf)
-- [Diliplp CCAR-P Cheat Sheet](./Other%20resources/diliplp's%20CCAR-P%20Cheat%20Sheet.pdf)
-- [`scholarly360's certification-domains/`](./Other%20resources/scholarly360's%20certification-domains/)
-
-## External practice websites
-
-- [CertSafari Anthropic certification resources](https://www.certsafari.com/anthropic)
-- [AICertificates Developer exam simulations](https://aicertificates.study/developers)
-
-## Disclaimer
-
-This is an unofficial, community-maintained study repository. It is not affiliated with or endorsed by Anthropic. The Markdown and PDF materials may contain summaries, personal interpretations, or practice questions; they are not official exam dumps and should not be treated as guarantees of exam accuracy or outcomes.
-
-Anthropic, Claude, CCAR-P, and CCDV-P are trademarks or certification names belonging to their respective owners. Always confirm the current exam format, topics, policies, and passing requirements against Anthropic's official certification documentation.
+This repository is not affiliated with or endorsed by Anthropic. Much of it was written with AI tools, so check facts against the official documentation. Practice questions are unofficial; please report anything that looks like live exam content.
