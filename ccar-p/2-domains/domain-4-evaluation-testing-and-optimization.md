@@ -201,7 +201,7 @@ Optimize only **after** you have a quality baseline. Every optimization has to b
 
 | Lever | Saves | Key facts | Use when |
 |---|---|---|---|
-| ⭐ **Prompt caching** | Cost (up to ~90% on cached input) and latency (TTFT) | Cache **read = 0.1× base input price**. **Write = 1.25×** (5-min TTL) or **2×** (1-hour TTL). Default TTL is **5 min**, refreshed on each hit. **Up to 4 breakpoints** (`cache_control`). Prefix order: **tools → system → messages**. Any change invalidates the cache downstream. Minimum cacheable length 🔄 is about 1024–4096 tokens depending on model. | A large stable prefix reused across calls: system prompt, documents, tool definitions, few-shot examples, long multi-turn chats |
+| ⭐ **Prompt caching** | Cost (up to ~90% on cached input) and latency (TTFT) | Cache **read = 0.1× on most models, 0.05× on Opus/Sonnet 5.5 and 5.6, 0.025× on Fable 5.1 and 5.2 of base input price**. **Write = 1.25×** (5-min TTL) or **2×** (1-hour TTL). Default TTL is **5 min**, refreshed on each hit. **Up to 4 breakpoints** (`cache_control`). Prefix order: **tools → system → messages**. Any change invalidates the cache downstream. Minimum cacheable length 🔄 is 512 tokens on current models, more on older ones. | A large stable prefix reused across calls: system prompt, documents, tool definitions, few-shot examples, long multi-turn chats |
 | ⭐ **Message Batches API** | **50% off** | Async. Most batches finish within 1 hour, max **24 h**. Up to **100,000 requests / 256 MB** per batch. Results kept **29 days**. Can be combined with caching. | Non-real-time bulk work: evals, classification backfills, nightly reports |
 | **Model selection / routing** | Cost and latency | Haiku (fast and cheap) → Sonnet (balanced) → Opus (most capable) | Route easy requests to small models. Escalate hard ones. |
 | **Streaming** | *Perceived* latency | Improves time to first token for users. Total compute is unchanged. | Chat UIs, long outputs |
@@ -310,7 +310,7 @@ Production traffic → log (prompt version, model ID, usage, latency) → sample
 
 | Item | Value |
 |---|---|
-| ⭐ Cache read | 0.1× base input |
+| ⭐ Cache read | 0.1× on most models, 0.05× on Opus/Sonnet 5.5 and 5.6, 0.025× on Fable 5.1 and 5.2 of base input |
 | ⭐ Cache write | 1.25× (5-min TTL), 2× (1-h TTL) |
 | Cache breakpoints | Max 4 |
 | Cache prefix order | tools → system → messages |
@@ -367,7 +367,7 @@ Production traffic → log (prompt version, model ID, usage, latency) → sample
 - C. Enable streaming
 - D. Put the current timestamp and user ID at the start of the system prompt, then cache the system prompt
 
-**Answer: B.** It caches a large, stable, often-reused prefix. Reads cost 0.1×, which cuts both cost and TTFT.
+**Answer: B.** It caches a large, stable, often-reused prefix. Reads cost 0.1× or less, which cuts both cost and TTFT.
 - **A is wrong:** batch takes up to 24 h, which isn't acceptable for interactive use.
 - **C is wrong:** it improves perceived latency only, not cost.
 - **D is wrong:** dynamic content at the start invalidates the cache on every request.
@@ -409,7 +409,7 @@ Production traffic → log (prompt version, model ID, usage, latency) → sample
   - Instructions ignored → fix the prompt or use structured outputs.
   - Still fails → use a stronger model.
 - ⭐ Hallucination fixes: quotes first, "I don't know", citations. Never temperature alone.
-- ⭐ Caching: static prefix first. Read 0.1×, write 1.25× or 2×. 4 breakpoints. 5-min default TTL.
+- ⭐ Caching: static prefix first. Read 0.1× or less (varies by model), write 1.25× or 2×. 4 breakpoints. 5-min default TTL.
 - ⭐ Batch: 50% off, ≤24 h, async only.
 - Streaming improves perceived latency only, not cost.
 - Agents: grade outcomes. Use pass^k for reliability and pass@k when one success is enough.

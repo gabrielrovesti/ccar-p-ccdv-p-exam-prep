@@ -7,7 +7,7 @@ The **Claude Certified Developer – Professional (CCDV-P)** certification valid
 ### Examination Parameters
 * **Format**: 30 high-stakes scenario-based questions (modeling the official 70-question blueprint proportions)
 * **Question Types**: Single-select multiple choice (1 point) and multi-select (Select TWO, requires all correct options)
-* **Passing Threshold**: 720 on a 100–1,000 scaled score (~72% correct)
+* **Passing Threshold**: 720 on a 100–1,000 scaled score (Anthropic publishes no equivalent percentage)
 * **Domain Blueprint Weightings**:
 
 | Domain ID | Content Domain | Blueprint Weight | Questions in Test |
@@ -323,7 +323,7 @@ Security governance requires that all developer instances of Claude Code connect
 *Domain 8 · Task 8.3*  
 An automated CI job executes `claude -p` on a headless runner. The job exhibits non-deterministic failures, and logs reveal that it occasionally loads unvetted plugins, hooks, and local settings left in the runner's home directory from previous jobs. Which CLI configuration ensures clean execution?
 
-* **A.** Execute the CLI with the `--bare` flag to skip locally discovered settings, plugins, and hooks, passing all required flags explicitly in the pipeline script.
+* **A.** Execute the CLI with the `--bare` flag to skip locally discovered hooks, plugins, MCP servers, and `CLAUDE.md`, passing all required flags explicitly in the pipeline script.
 * **B.** Execute the CLI with `--continue` to preserve prior runner state.
 * **C.** Run `rm -rf ~` after every job completion.
 * **D.** Use `bypassPermissions` mode on all unattended runs.

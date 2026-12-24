@@ -126,7 +126,7 @@ Progressive: load index/metadata → fetch details on demand
 ### Latency and cost levers
 | Lever | Effect |
 |---|---|
-| ⭐ Prompt caching | Cache reads cost about 0.1× input price. 🔶 TTL is 5 min by default, with a 1-hour option. Up to 4 breakpoints. Put stable content first. |
+| ⭐ Prompt caching | Cache read price: 0.1× on most models, 0.05× on Opus/Sonnet 5.5 and 5.6, 0.025× on Fable 5.1 and 5.2 of input. 🔶 TTL is 5 min by default, with a 1-hour option. Up to 4 breakpoints. Put stable content first. |
 | Streaming | Lower *perceived* latency (time to first token) |
 | Model routing (Haiku → Sonnet → Opus) | Cheap and fast model for simple steps, escalate when hard |
 | Parallel tool calls / parallel subagents | Lower wall-clock time, higher token use |
@@ -198,7 +198,7 @@ Progressive: load index/metadata → fetch details on demand
 | MCP transports | stdio (local), Streamable HTTP (remote) |
 | Tool Search | `defer_loading: true`. 🔶 Consider it at >10 tools / >10K tokens of definitions. Keep 3–5 core tools loaded. |
 | Skills | Three-level progressive disclosure: metadata → SKILL.md → files |
-| Cache pricing 🔶 | Read 0.1×, write 1.25× (5-min) / 2× (1-hr). Max 4 breakpoints. Minimum cacheable length varies by model. |
+| Cache pricing 🔶 | Read 0.1× or less (varies by model), write 1.25× (5-min) / 2× (1-hr). Max 4 breakpoints. Minimum cacheable length varies by model. |
 | Batch API | ~50% off, ≤24h, asynchronous |
 | Errors | 429 rate limit (honor `retry-after`), 529 overloaded |
 

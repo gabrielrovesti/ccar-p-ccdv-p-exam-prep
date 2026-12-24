@@ -18,6 +18,7 @@ ccar-p/ and ccdv-p/
 ├── 3-practice/   mocks and question banks
 └── 4-review/     cheat sheet, notes, mind map, Italian review guides
 ccar-p/deep-dives/   22 longer chapters on architecture decisions
+original-mocks/      new questions for both exams, timed pages, prompts
 foundations/         CCAR-F mock exams (a different exam)
 resources/           third-party guides, credits and licences
 ```
@@ -26,7 +27,7 @@ resources/           third-party guides, credits and licences
 
 1. Read the blueprint in `1-guide/` and rate yourself on each skill.
 2. Work through `2-domains/`, heaviest domains first.
-3. Take a full mock under time, following the [pacing plan](./pacing-plan.md).
+3. Take a mock under time, for example from [original mocks](./original-mocks/), following the [pacing plan](./pacing-plan.md).
 4. For each miss, reread the domain file and check [decision rules](./decision-rules.md).
 5. In the last days, use only `4-review/`.
 

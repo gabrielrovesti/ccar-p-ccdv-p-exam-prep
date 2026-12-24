@@ -34,7 +34,7 @@ The caching arithmetic is worth memorizing because it produces a clean decision 
 
 | Operation | Rate against base input | Consequence |
 |---|---|---|
-| Cache read | 0.1x | Cheap enough that reads dominate the economics |
+| Cache read | 0.1x (0.05x on Opus/Sonnet 5.5 and 5.6, 0.025x on Fable 5.1 and 5.2) | Cheap enough that reads dominate the economics |
 | 5-minute cache write | 1.25x | **Pays off after one read** |
 | 1-hour cache write | 2x | **Pays off after two reads** |
 
@@ -140,7 +140,7 @@ The habit worth carrying: before optimizing anything, find the **two requests th
 - **Measure which part of the workload carries the cost** before choosing a lever. Every alternative commits to a technique **without evidence it touches the dominant term**. The **load-bearing control** is the **one input that actually moves the number**.
 - Spend is **not evenly distributed**: **2 problems carried 43**% of a documented 20-problem run. Compare models on the **hardest tenth of tasks**, because a failed task **bills its tokens and then bills the retry**.
 - **Caching and batching** change what a request costs **without altering a byte of what the model reads**. Every other saving hands over a **smaller amount of material**, **different material**, or a **different model**, and all three endanger an accuracy commitment.
-- Cache reads cost **0.1x base input**; a **5-minute write** costs **1.25x** and **pays off after one read**; a **1-hour write** costs **2x** and **pays off after two**.
+- Cache reads cost **0.1x base input or less**, depending on the model; a **5-minute write** costs **1.25x** and **pays off after one read**; a **1-hour write** costs **2x** and **pays off after two**.
 - Pinning inference to the US on Claude 4.6 and later applies **1.1x to every pricing category**, cache reads and writes included.
 - The tool use system prompt adds **286 tokens** on Opus 5 for automatic or no tool choice, **406 when a tool is required**; the computer toolset adds about **4,500 input tokens** and the browser toolset about **6,600**.
 - Batch processing runs at **50% of standard prices**, **mostly finishes inside an hour**, does **not bill requests that reach the 24-hour expiration**, and **keeps results for 29 days**.

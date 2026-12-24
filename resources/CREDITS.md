@@ -31,8 +31,8 @@ These appear to come from other repositories. If one is yours, open an issue and
 
 ## Anthropic material
 
-The two exam guides and the course outline are Anthropic's.
+The two exam guides are Anthropic's.
 
 ## Generated with AI tools
 
-The study guides, passbooks, mind maps, Italian review guides and full mocks.
+The study guides, mind maps, Italian review guides, `original-mocks/`, the CCDV-P study sheet, and the CCAR-P full mock and CCDV-P 30-question mock.

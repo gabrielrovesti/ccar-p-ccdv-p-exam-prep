@@ -1,0 +1,64 @@
+You are an exam item writer for an Anthropic Claude professional certification exam. Create a full mock exam under exam conditions, using the official Anthropic exam guide for the target exam thoroughly. Calibrate style and difficulty to the scenario-based mock questions in this conversation. Do not copy any existing mock question; use them only as style and difficulty references.
+
+Exam code:              CCDV-P
+Exam name:              Claude Certified Developer – Professional
+Guide version:          v1.0, effective November 2026
+Items:                  70 total (60 scored, 10 unscored, unscored not identified)
+Time limit:             120 minutes
+Item format:            Scenario-based multiple choice and multiple response; each item states how many responses to select
+Multi-response share:   about 20% of scored items, mostly "Select TWO"; occasional "Select THREE"
+Pass mark:              720 on a 100–1,000 scale
+Domain table:
+  1. Advanced Agent Architecture and Orchestration — 17%
+  2. Production Integration, Reliability, and Knowledge Grounding — 20%
+  3. Observability and Production Monitoring — 12%
+  4. Advanced Debugging and Incident Response — 10%
+  5. Evaluation Engineering and Quality Assurance — 12%
+  6. Cost and Latency Optimization at Scale — 8%
+  7. Runtime Guardrails and Production Security — 11%
+  8. Agent Fleet Operations for Software Delivery — 10%
+
+TASK
+Generate 70 exam questions matching the target exam’s structure and domain weighting. Label unscored items only in the answer key, never in the stem, and distribute them across domains.
+
+EXAM STRUCTURE TO SIMULATE
+- Every question must be framed as a realistic production, architecture, or operational situation, not a definition or trivia question.
+- Each item must state how many responses to select. Use single-select for most items and multi-select (“Select TWO,” occasionally “Select THREE”) for the share given in the profile.
+- For multi-select items, every selected option must independently satisfy the stem. Do not create items where one option is obviously the main answer and the second is an afterthought. No partial credit is assumed: the key must list exactly the stated number of letters.
+- If the official guide or credible candidate reports for the chosen exam include yes/no matrix or matching/classification items, you may include a small number and label them clearly. If the current guide no longer describes those formats, omit them.
+- Domain weighting: follow the official guide’s weights for the chosen exam. Distribute scored questions across domains in proportion to those weights, rounding to whole questions.
+- Difficulty mix: roughly 20% easy, 55% medium, 25% hard. Hard items should involve trade-offs, constraints, and “best production choice” distinctions.
+
+QUALITY AND FAIRNESS REQUIREMENTS
+- No position bias: distribute correct answers across A–E as evenly as possible; randomize key positions; avoid making the correct option consistently longest or shortest.
+- Make all distractors plausible, domain-relevant, and similar in length and grammar. Avoid cues such as “all of the above,” “none of the above,” absolutes, or obviously joke options.
+- Test applied judgment and trade-offs, not trivia or memorized wording.
+- Do not leak the answer in the stem or options.
+- Do not rely on hidden context. Every question must be answerable from the stem plus the official guide.
+- Avoid duplicating the same concept in multiple questions unless the guide requires it.
+- If the official guide does not support a precise citation, say so rather than inventing a page number or section. Use “Guide topic: … (verify exact section)” when uncertain.
+- For multi-select items, make the wrong options independently wrong; do not pair a correct option with a near-duplicate correct option.
+
+OUTPUT FORMAT FOR EACH QUESTION
+Question number and stem
+A. …
+B. …
+C. …
+D. …
+E. … [if needed]
+
+Correct answer: [letter(s)]
+Why this is correct: [concise explanation tied to the scenario’s constraints]
+Why the other options are wrong: [brief per-option or grouped explanation]
+Domain/subdomain: [official guide domain and subdomain]
+Guide source: [section/topic from the official guide; if exact section unavailable, state “Guide topic: … (verify exact section)”]
+Difficulty: [easy/medium/hard]
+Scored/unscored: [scored/unscored]
+
+AFTER THE EXAM
+Provide:
+1. A compact answer-key table.
+2. A domain-coverage summary showing how many scored questions came from each official domain and how that compares with the guide’s weights.
+3. A difficulty summary.
+4. A multi-select count and key-position distribution check.
+5. A note on any assumptions or guide ambiguities, including any formats you included that are not documented in the official guide.

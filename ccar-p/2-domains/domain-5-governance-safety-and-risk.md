@@ -156,7 +156,7 @@
 | Fact | Value |
 |---|---|
 | Domain 5 weight | 14% |
-| Format | 63 items, 120 min, pass 720/1000 |
+| Format | 70 items (60 scored), 120 min, pass 720/1000 |
 | Sub-domains | Guardrails & risk controls · Human oversight · Compliance & ethical AI |
 | Content update | Dec 7, 2026 (new guide from Nov 17) ⚠️ |
 

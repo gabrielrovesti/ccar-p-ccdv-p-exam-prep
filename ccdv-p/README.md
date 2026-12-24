@@ -29,11 +29,13 @@ These notes are short. For more depth, read the CCAR-P [deep dives](../ccar-p/de
 | [Question bank](./3-practice/question-bank-30q.md) | 30, answers inline |
 | [Short mock](./3-practice/short-mock-1-15q.md) | 15, 30 minutes |
 | [Medium mock](./3-practice/mock-30q.md) | 30 |
-| [Full mock](./3-practice/full-mock-70q.md) | 70, 120 minutes |
+| [Original mock](../original-mocks/ccdv-p.md) | 29, new scenarios |
+
+For a full 70-question sitting, use the free [Timo practice test](https://www.timolabs.dev/mock-exams/ccdv-p).
 
 ## 4. Review
 
-- [Cheat sheet](./4-review/cheat-sheet.md), [study notes](./4-review/study-notes.md), [mind map](./4-review/mind-map.png)
-- [Study guide (HTML)](./4-review/study-guide.html), [passbook (PDF)](./4-review/passbook.pdf)
-- In Italian: [guida di ripasso](./4-review/guida-ripasso-it.md), [prontuario (PDF)](./4-review/prontuario-it.pdf)
+- [Study sheet](./4-review/study-sheet.md), [cheat sheet](./4-review/cheat-sheet.md), [study notes](./4-review/study-notes.md), [mind map](./4-review/mind-map.png)
+- [Study guide (HTML)](./4-review/study-guide.html)
+- In Italian: [guida di ripasso](./4-review/guida-ripasso-it.md)
 - [Decision rules](../decision-rules.md), [pacing plan](../pacing-plan.md)

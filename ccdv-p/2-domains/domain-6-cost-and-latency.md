@@ -19,11 +19,11 @@ fleet cost       = Σ tasks × volume, by model, route and tenant
 
 **Judge cost per completed task, not per request.** A cheaper model that needs more turns, retries or human escalations can cost more overall.
 
-Prices vary a lot across the Claude family. At the time of writing, for example: Opus 5.5 is $4 in / $20 out per million tokens, Sonnet 5.5 is $2 / $10, and Haiku 5.5 is $0.10 / $0.50. Always check current pricing. Output tokens cost about 5× input, so verbose outputs and long reasoning are expensive.
+Prices vary a lot across the Claude family. At the time of writing, for example: Opus 5.5 is $4 in / $20 out per million tokens, Sonnet 5.5 is $2 / $10, and Haiku 5.5 is $0.10 / $0.50 for prompts up to 100,000 tokens ($0.50 / $2.50 above that). Always check current pricing. Output tokens cost about 5× input, so verbose outputs and long reasoning are expensive.
 
 ### The levers, in order (free wins first)
 
-1. **Prompt caching.** Cache the stable prefix (tools, system prompt, large documents, conversation history). Cache reads cost about 10% of base input. Requirements: a byte-identical prefix, stable tool order, volatile content after the last breakpoint. **Verify** with `usage.cache_read_input_tokens`. If it's zero across repeated requests, something is invalidating the prefix.
+1. **Prompt caching.** Cache the stable prefix (tools, system prompt, large documents, conversation history). Cache reads cost a fraction of base input: 0.1× on most models, 0.05× on Opus/Sonnet 5.5 and 5.6, 0.025× on Fable 5.1 and 5.2. Requirements: a byte-identical prefix, stable tool order, volatile content after the last breakpoint. **Verify** with `usage.cache_read_input_tokens`. If it's zero across repeated requests, something is invalidating the prefix.
 2. **Input hygiene.** Trim tool outputs, retrieve fewer and better chunks, clear old tool results, defer large tool catalogs.
 3. **Output hygiene.** Ask for concise outputs; set sensible `max_tokens`; use structured outputs instead of prose.
 4. **Batch.** The Message Batches API is about 50% cheaper for anything that can wait (up to 24 h): nightly enrichment, evals, backfills.

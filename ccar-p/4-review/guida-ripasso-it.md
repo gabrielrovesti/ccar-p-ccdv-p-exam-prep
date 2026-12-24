@@ -76,7 +76,7 @@ Il calcolo dello hash della cache segue una sequenza byte-per-byte accumulata da
 *   **Moltiplicatori di Prezzo** :
     *  Scrittura in cache 5 minuti (default):  **1.25×**  il prezzo base di input (rientra del costo dal  **2° utilizzo** ).
     *  Scrittura in cache 1 ora:  **2.0×**  il prezzo base di input (rientra del costo dal  **3° utilizzo** ; ideale per batch job).
-    *  Lettura da cache ( *Cache Read* ):  **0.1×**  del prezzo base di input (sconto del 90%).
+    *  Lettura da cache ( *Cache Read* ):  **0.1×**  del prezzo base di input sulla maggior parte dei modelli; **0.05×** su Opus/Sonnet 5.5 e 5.6, **0.025×** su Fable 5.1 e 5.2.
 *   **Soglia minima di Token** :  **512 token**  sui modelli correnti. I prefissi inferiori a 512 token vengono elaborati normalmente senza segnalare errori, ma i campi cache_creation_input_tokens e cache_read_input_tokens rimarranno a zero.
 *   **Limite Breakpoint** : Massimo  **4 breakpoint espliciti**  ("cache_control": {"type": "ephemeral"}) per singola API request.
 *   **Regola d'oro del Contesto** :  **Il Prompt Caching NON riduce l'occupazione della Context Window.**  I token in cache contano al 100% ai fini del raggiungimento del limite massimo della finestra di contesto del modello.

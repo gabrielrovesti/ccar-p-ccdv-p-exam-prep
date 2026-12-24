@@ -138,7 +138,7 @@ The **working-memory cliff** (ch. 7). The point where adding context stops helpi
 
 **Programmatic tool calling** (ch. 4). Model-written code that calls your tools from inside a code execution container, replacing a round trip per invocation.
 
-**Prompt caching** (ch. 8, 11). Reuse of an identical prefix. Prefixes build tools, then system, then messages, so editing tool definitions invalidates everything. Reads cost 0.1x base input; a 5-minute write costs 1.25x and a 1-hour write 2x.
+**Prompt caching** (ch. 8, 11). Reuse of an identical prefix. Prefixes build tools, then system, then messages, so editing tool definitions invalidates everything. Reads cost 0.1x base input or less, depending on the model; a 5-minute write costs 1.25x and a 1-hour write 2x.
 
 **Ramp limit** (ch. 10). A cap on how fast an organization's token usage on a model may grow, separate from the per-minute ceilings. Produces a rate limit error while the minute's totals are legal, and is answered by stepping load up gradually rather than by waiting for a reset.
 

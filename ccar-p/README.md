@@ -6,7 +6,6 @@ Based on the exam guide effective 7 December 2026.
 
 - [Official exam guide](./1-guide/exam-guide.pdf)
 - [Coverage map](./1-guide/coverage-map.md): each blueprint skill and the deep dive that covers it
-- [Course outline](./1-guide/course-outline.txt): table of contents of the official prep modules
 
 ## 2. Domains
 
@@ -31,10 +30,11 @@ Based on the exam guide effective 7 December 2026.
 | [Question bank](./3-practice/question-bank-35q.md) | 35, answers inline |
 | [Short mock 1](./3-practice/short-mock-1-15q.md), [2](./3-practice/short-mock-2-15q.md), [3](./3-practice/short-mock-3-15q.md) | 15 each, 30 minutes |
 | [Full mock](./3-practice/full-mock-70q.md) | 70, 120 minutes |
+| [Original mock](../original-mocks/ccar-p.md) | 68, new scenarios |
 
 ## 4. Review
 
 - [Cheat sheet](./4-review/cheat-sheet.md), [study notes](./4-review/study-notes.md), [glossary](./4-review/glossary.md), [mind map](./4-review/mind-map.png)
-- [Study guide (HTML)](./4-review/study-guide.html), [passbook (PDF)](./4-review/passbook.pdf)
-- In Italian: [guida di ripasso](./4-review/guida-ripasso-it.md), [prontuario (PDF)](./4-review/prontuario-it.pdf)
+- [Study guide (HTML)](./4-review/study-guide.html)
+- In Italian: [guida di ripasso](./4-review/guida-ripasso-it.md)
 - [Decision rules](../decision-rules.md), [pacing plan](../pacing-plan.md)
