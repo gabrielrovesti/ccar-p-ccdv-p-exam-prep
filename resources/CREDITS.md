@@ -8,10 +8,17 @@
 | `foundations/` (links updated) | [utkarsh1agarwal/claude-architect-exam-guide](https://github.com/utkarsh1agarwal/claude-architect-exam-guide) | [text](./licenses/utkarsh1agarwal-LICENSE.txt) |
 | `ccdv-p/3-practice/question-bank-30q.md` (links updated) | [preporato/claude-certification-guide](https://github.com/preporato/claude-certification-guide) | [text](./licenses/preporato-LICENSE.txt) |
 
-## Third-party guides, licence not confirmed
+## Included under CC BY-NC 4.0
 
-- [Matthew Purcell, CCAR-P guide](./guides/matthew-purcell-ccar-p-guide.pdf) and [CCDV-P guide](./guides/matthew-purcell-ccdv-p-guide.pdf), found on LinkedIn
-- [diliplp, CCAR-P cheat sheet](./guides/diliplp-ccar-p-cheat-sheet.pdf), found on Reddit
+By [Matthew Purcell](https://www.linkedin.com/in/purcellmatthew), unmodified except for the file names, under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Non-commercial use only.
+
+- [CCAR-P guide](./guides/matthew-purcell-ccar-p-guide.pdf)
+- [CCDV-P guide](./guides/matthew-purcell-ccdv-p-guide.pdf)
+
+## Used for study, not included
+
+- diliplp's CCAR-P cheat sheet, shared on Reddit
+- [CertSafari](https://www.certsafari.com/anthropic) free questions
 
 ## Source still to be identified
 
