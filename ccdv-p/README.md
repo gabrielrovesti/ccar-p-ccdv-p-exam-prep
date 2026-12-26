@@ -31,6 +31,7 @@ These notes are short. For more depth, read the CCAR-P [deep dives](../ccar-p/de
 | [Medium mock](./3-practice/mock-30q.md) | 30 |
 | [Original mock](../original-mocks/ccdv-p.md) | 29, on seven shared scenarios |
 | [Original full mock](../original-mocks/ccdv-p-full.md) | 70, 120 minutes |
+| [Gap drill](../original-mocks/gap-drill.md) | 16 on easily missed details |
 
 ## 4. Review
 

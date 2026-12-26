@@ -25,7 +25,7 @@ By V. Korostyshevskiy, from [vkorost/claude-certified-architect-professional-gui
 ## Used for study, not included
 
 - diliplp's CCAR-P cheat sheet, shared on Reddit
-- [CertSafari](https://www.certsafari.com/anthropic) free questions
+- [CertSafari](https://www.certsafari.com/anthropic) free questions, which showed which topics needed more practice; no question text is used
 
 ## Source still to be identified
 

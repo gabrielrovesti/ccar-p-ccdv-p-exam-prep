@@ -14,6 +14,8 @@ What scenario questions on both exams tend to test, as "you see this, choose tha
 | A release breaks paused runs | A schema version in each checkpoint, tested against old ones | Holding releases |
 | An agent waits hours for a result | Save state, release the compute, resume on an event | Polling from an idle container |
 | A step helps only one class of input | Route only that class through it | Removing it, or running it on everything |
+| A rule disappears after compaction | Put it in the system prompt and enforce it in the tool | Starting compaction later |
+| Each day's session starts empty | A progress file read first and updated last, or the memory tool | A larger context window |
 
 ## Approvals and responsibility
 
@@ -37,6 +39,10 @@ What scenario questions on both exams tend to test, as "you see this, choose tha
 | An MCP server accepts any company token | Check the token's audience and exchange it for the downstream API | Forwarding the same token |
 | Sessions fail behind a load balancer | A shared store or stateless calls | Client retries |
 | Two prompt versions mix in one conversation | Assign the whole conversation to one version | A larger test share |
+| One laptop uses a local MCP server; now many clients need it | A hosted server over streamable HTTP; stdio is for local processes | Copying the server to every machine |
+| A headless run finishes without its MCP tools | Check server status at the start and stop the run | Judging by report length |
+| A Claude model on Amazon Bedrock is being retired | Dates and tests from Bedrock itself | Anthropic's own deprecation dates |
+| A long shared prefix in a batch job | Batch plus the one-hour cache; the discounts add up, but hits are not guaranteed | Assuming batches can't use the cache |
 
 ## Retrieval and context
 
@@ -50,6 +56,7 @@ What scenario questions on both exams tend to test, as "you see this, choose tha
 | Large tool results fill the context | Return the needed fields plus a reference to the full result | Caching, which lowers the price but not the size |
 | Permissions change mid-conversation | Append a system message at the end | Editing the system prompt, which breaks the cache |
 | A memory note contradicts policy | Read rules from the system of record; keep memory for experience | Dating the notes |
+| Readers must check quotations | Citations that point to the source passage | Asking for word-for-word copies |
 
 ## Evaluation
 
@@ -63,6 +70,8 @@ What scenario questions on both exams tend to test, as "you see this, choose tha
 | The judge likes the answers, but the action failed | Check the final state in the target system | A second judge |
 | Results depend on task order | A fresh starting state for each task | Fixing the order |
 | A rare but important class | Recall on that class, plus the workload it creates | Overall accuracy |
+| One pass mark for all test sets | Regression set: near 100% and blocking. Capability set: low at first, tracked for progress | One merged score |
+| Is it the attribute or the data? | Identical inputs that differ only in that attribute | Comparing real groups |
 
 ## Monitoring and incidents
 
@@ -74,6 +83,10 @@ What scenario questions on both exams tend to test, as "you see this, choose tha
 | Quality moved: service or users? | A fixed daily probe set, with versions logged | Scoring more live traffic |
 | Rolling back is blocked by new data | Stop writes, convert the data, restore, then review those affected | Rolling back and ignoring the data |
 | A provider outage with no end time | Say what is affected, the workaround and the next update time | Waiting, or guessing an end time |
+| Tools return HTTP 200 with nothing useful | Alert on the empty-result rate per tool | Error-rate alerts |
+| Success looks fine, but users wait | Count retries and calls per request | Final outcome only |
+| Logs show a command ran, but not which one | Turn on tool details; prompt logging is a separate switch | Logging everything |
+| Caching helped the first token, not the total | Shorten the output | A longer cache lifetime |
 
 ## Security
 
@@ -86,6 +99,19 @@ What scenario questions on both exams tend to test, as "you see this, choose tha
 | An answer cache shared between tenants | Put the verified tenant ID in the key | Trusting the retrieval filter |
 | The agent writes its own audit log | The backend writes to an append-only store | Signing by the agent |
 | An API key in a mobile app | Calls go through your server; revoke the key | Better encryption in the app |
+| The guard itself fails | Make it fail closed: hooks that error usually let the action through unless set to block | A prompt rule |
+| Replies are filtered, but data still leaves | Check tool arguments too | A stricter reply filter |
+| One team needs a model with 30-day retention | Enable it for that team's workspace only | Enabling it for the organization |
+
+## Coding agents
+
+| You see | Choose | Trap |
+| --- | --- | --- |
+| Changes pass alone and break main together | A merge queue that tests the combined result | More tests on each branch |
+| An agent claims that the tests passed | Required checks on a runner it can't change | Asking for the test output |
+| A new plugin version should reach a pilot group first | Two marketplaces on different refs, assigned through managed settings | Asking people to wait |
+| An unattended run loops overnight | Limits on spend and turns at launch, plus an alert | "Work economically" in the prompt |
+| A split by layer means nothing compiles alone | Split by service, each part complete | Rebasing more often |
 
 ## Sums worth practising
 
