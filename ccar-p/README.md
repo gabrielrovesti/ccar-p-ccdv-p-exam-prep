@@ -30,11 +30,12 @@ Based on the exam guide effective 7 December 2026.
 | [Question bank](./3-practice/question-bank-35q.md) | 35, answers inline |
 | [Short mock 1](./3-practice/short-mock-1-15q.md), [2](./3-practice/short-mock-2-15q.md), [3](./3-practice/short-mock-3-15q.md) | 15 each, 30 minutes |
 | [Full mock](./3-practice/full-mock-70q.md) | 70, 120 minutes |
-| [Original mock](../original-mocks/ccar-p.md) | 68, new scenarios |
+| [Original mock, form 1](../original-mocks/ccar-p.md) | 68, new scenarios |
+| [Original mock, form 2](../original-mocks/ccar-p-form-2.md) | 70, 120 minutes |
 
 ## 4. Review
 
 - [Cheat sheet](./4-review/cheat-sheet.md), [study notes](./4-review/study-notes.md), [glossary](./4-review/glossary.md), [mind map](./4-review/mind-map.png)
 - [Study guide (HTML)](./4-review/study-guide.html)
 - In Italian: [guida di ripasso](./4-review/guida-ripasso-it.md)
-- [Decision rules](../decision-rules.md), [pacing plan](../pacing-plan.md)
+- [Scenario patterns](../scenario-patterns.md), [decision rules](../decision-rules.md), [pacing plan](../pacing-plan.md)

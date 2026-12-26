@@ -4,8 +4,10 @@ New scenario questions written with Claude Projects. They are separate from the 
 
 | Exam | Read here | Timed version |
 | --- | --- | --- |
-| CCAR-P | [68 questions](./ccar-p.md) | [ccar-p.html](./ccar-p.html) |
-| CCDV-P | [29 questions](./ccdv-p.md) | [ccdv-p.html](./ccdv-p.html) |
+| CCAR-P, form 1 | [68 questions](./ccar-p.md) | [ccar-p.html](./ccar-p.html) |
+| CCAR-P, form 2 | [70 questions](./ccar-p-form-2.md) | [ccar-p-form-2.html](./ccar-p-form-2.html) |
+| CCDV-P, full | [70 questions](./ccdv-p-full.md) | [ccdv-p-full.html](./ccdv-p-full.html) |
+| CCDV-P, shared scenarios | [29 questions](./ccdv-p.md) | [ccdv-p.html](./ccdv-p.html) |
 
 The timed versions are single files: download one and open it in a browser. Your answers stay in that browser.
 

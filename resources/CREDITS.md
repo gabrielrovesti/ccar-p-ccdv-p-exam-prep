@@ -15,6 +15,13 @@ By [Matthew Purcell](https://www.linkedin.com/in/purcellmatthew), unmodified exc
 - [CCAR-P guide](./guides/matthew-purcell-ccar-p-guide.pdf)
 - [CCDV-P guide](./guides/matthew-purcell-ccdv-p-guide.pdf)
 
+## Included under CC BY-NC-SA 4.0
+
+By V. Korostyshevskiy, from [vkorost/claude-certified-architect-professional-guide](https://github.com/vkorost/claude-certified-architect-professional-guide) ([text](./licenses/vkorost-LICENSE.txt)). Non-commercial use only; adaptations must carry the same licence.
+
+- `ccar-p/deep-dives/`: chapter 11 was changed to update cache read prices
+- `ccar-p/1-guide/coverage-map.md` and `ccar-p/4-review/glossary.md`: renamed, with links and formatting adjusted; the glossary's cache price was updated
+
 ## Used for study, not included
 
 - diliplp's CCAR-P cheat sheet, shared on Reddit
@@ -26,7 +33,6 @@ These appear to come from other repositories. If one is yours, open an issue and
 
 - `ccar-p/3-practice/short-mock-*.md`, `ccar-p/3-practice/question-bank-35q.md`, `ccar-p/4-review/cheat-sheet.md`, `ccar-p/4-review/study-notes.md`
 - `ccdv-p/3-practice/short-mock-1-15q.md`, `ccdv-p/4-review/study-notes.md`
-- `ccar-p/deep-dives/`, `ccar-p/1-guide/coverage-map.md`, `ccar-p/4-review/glossary.md`
 - `ccdv-p/2-domains/`, `ccdv-p/4-review/cheat-sheet.md`
 
 ## Anthropic material
@@ -35,4 +41,4 @@ The two exam guides are Anthropic's.
 
 ## Generated with AI tools
 
-The study guides, mind maps, Italian review guides, `original-mocks/`, the CCDV-P study sheet, and the CCAR-P full mock and CCDV-P 30-question mock.
+The study guides, mind maps, Italian review guides, `original-mocks/`, `scenario-patterns.md`, the CCDV-P study sheet, and the CCAR-P full mock and CCDV-P 30-question mock.
