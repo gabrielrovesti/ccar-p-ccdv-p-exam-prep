@@ -5,7 +5,6 @@
 | Files | Source | Licence |
 | --- | --- | --- |
 | `ccar-p/2-domains/` (renamed; domains 6 and 7 cleaned up) | [scholarly360/claude-certified-architect-professional](https://github.com/scholarly360/claude-certified-architect-professional) | [text](./licenses/scholarly360-LICENSE.txt) |
-| `foundations/` (links updated) | [utkarsh1agarwal/claude-architect-exam-guide](https://github.com/utkarsh1agarwal/claude-architect-exam-guide) | [text](./licenses/utkarsh1agarwal-LICENSE.txt) |
 | `ccdv-p/3-practice/question-bank-30q.md` (links updated) | [preporato/claude-certification-guide](https://github.com/preporato/claude-certification-guide) | [text](./licenses/preporato-LICENSE.txt) |
 
 ## Included under CC BY-NC 4.0

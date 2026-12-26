@@ -19,7 +19,6 @@ ccar-p/ and ccdv-p/
 └── 4-review/     cheat sheet, notes, mind map, Italian review guides
 ccar-p/deep-dives/   22 longer chapters on architecture decisions
 original-mocks/      new questions for both exams, timed pages, prompts
-foundations/         CCAR-F mock exams (a different exam)
 resources/           third-party guides, credits and licences
 ```
 
