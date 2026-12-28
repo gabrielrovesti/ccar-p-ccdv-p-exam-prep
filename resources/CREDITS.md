@@ -40,4 +40,4 @@ The two exam guides are Anthropic's.
 
 ## Generated with AI tools
 
-The study guides, mind maps, Italian review guides, `original-mocks/`, `scenario-patterns.md`, the CCDV-P study sheet, and the CCAR-P full mock and CCDV-P 30-question mock.
+The study guides, mind maps, Italian review guides, `original-mocks/`, `scenario-patterns.md`, the CCDV-P study sheet and read-through, and the CCAR-P full mock and CCDV-P 30-question mock.

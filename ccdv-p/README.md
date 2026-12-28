@@ -35,6 +35,7 @@ These notes are short. For more depth, read the CCAR-P [deep dives](../ccar-p/de
 
 ## 4. Review
 
+- [Read-through](./4-review/read-through.md): 131 short concepts, about 30 minutes ([web page](./4-review/read-through.html))
 - [Study sheet](./4-review/study-sheet.md), [cheat sheet](./4-review/cheat-sheet.md), [study notes](./4-review/study-notes.md), [mind map](./4-review/mind-map.png)
 - [Study guide (HTML)](./4-review/study-guide.html)
 - In Italian: [guida di ripasso](./4-review/guida-ripasso-it.md)
