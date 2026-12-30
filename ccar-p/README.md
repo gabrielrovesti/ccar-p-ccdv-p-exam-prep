@@ -32,6 +32,8 @@ Based on the exam guide effective 7 December 2026.
 | [Full mock](./3-practice/full-mock-70q.md) | 70, 120 minutes |
 | [Original mock, form 1](../original-mocks/ccar-p.md) | 68, new scenarios |
 | [Original mock, form 2](../original-mocks/ccar-p-form-2.md) | 70, 120 minutes |
+| [Original mock, form 3](../original-mocks/ccar-p-form-3.html) | 70, 120 minutes, shared cases (download and open) |
+| [Original mock, form 4](../original-mocks/ccar-p-form-4.html) | 70, 120 minutes, harder (download and open) |
 | [Gap drill](../original-mocks/gap-drill.md) | 16 on easily missed details |
 
 ## 4. Review

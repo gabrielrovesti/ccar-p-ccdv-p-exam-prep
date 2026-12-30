@@ -31,10 +31,12 @@ These notes are short. For more depth, read the CCAR-P [deep dives](../ccar-p/de
 | [Medium mock](./3-practice/mock-30q.md) | 30 |
 | [Original mock](../original-mocks/ccdv-p.md) | 29, on seven shared scenarios |
 | [Original full mock](../original-mocks/ccdv-p-full.md) | 70, 120 minutes |
+| [Split-screen mock](../original-mocks/ccdv-p-split-screen.html) | 70, 120 minutes, shared scenarios (download and open) |
 | [Gap drill](../original-mocks/gap-drill.md) | 16 on easily missed details |
 
 ## 4. Review
 
+- [Exam-day notes](./exam-day-notes.md): timing and preparation
 - [Read-through](./4-review/read-through.md): 131 short concepts, about 30 minutes ([web page](./4-review/read-through.html))
 - [Study sheet](./4-review/study-sheet.md), [cheat sheet](./4-review/cheat-sheet.md), [study notes](./4-review/study-notes.md), [mind map](./4-review/mind-map.png)
 - [Study guide (HTML)](./4-review/study-guide.html)

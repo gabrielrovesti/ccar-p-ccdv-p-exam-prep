@@ -6,9 +6,14 @@ New scenario questions written with Claude Projects. They are separate from the 
 | --- | --- | --- |
 | CCAR-P, form 1 | [68 questions](./ccar-p.md) | [ccar-p.html](./ccar-p.html) |
 | CCAR-P, form 2 | [70 questions](./ccar-p-form-2.md) | [ccar-p-form-2.html](./ccar-p-form-2.html) |
+| CCAR-P, form 3 | 70 questions on 10 shared cases | [ccar-p-form-3.html](./ccar-p-form-3.html) |
+| CCAR-P, form 4, hard | 70 questions on 12 shared cases | [ccar-p-form-4.html](./ccar-p-form-4.html) |
 | CCDV-P, full | [70 questions](./ccdv-p-full.md) | [ccdv-p-full.html](./ccdv-p-full.html) |
 | Gap drill, both exams | [16 questions](./gap-drill.md) | [gap-drill.html](./gap-drill.html) |
 | CCDV-P, shared scenarios | [29 questions](./ccdv-p.md) | [ccdv-p.html](./ccdv-p.html) |
+| CCDV-P, split screen | 70 questions on 10 shared scenarios | [ccdv-p-split-screen.html](./ccdv-p-split-screen.html) |
+
+The questions are invented and based on the public exam guides. This is unofficial material, not affiliated with or endorsed by Anthropic.
 
 The timed versions are single files: download one and open it in a browser. Your answers stay in that browser.
 
